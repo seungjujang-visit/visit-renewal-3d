@@ -92,15 +92,14 @@ h1,h2,h3,p,dl,dd{margin:0}
 /* 추천 경로 */
 .path{margin-top:12px;border-radius:24px;border:1px solid var(--line);padding:22px 24px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;background:#fff}
 .path[hidden]{display:none}
-.path .t{font-size:14px;color:var(--mute)}
-.path .t b{color:var(--ink)}
-.steps{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.steps{margin:0;padding:0;list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .steps li{display:flex;align-items:center;gap:8px}
 .steps li+li::before{content:"";width:18px;height:1px;background:var(--line2)}
 .steps a{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border-radius:999px;background:var(--soft);font-weight:700;font-size:15px;transition:background .2s}
 .steps a:hover{background:var(--soft2)}
 .steps a i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#fff;font:600 12px var(--en);font-style:normal;color:var(--redt)}
 .path .cta{display:flex;gap:8px;flex-wrap:wrap}
+.path .cta:empty{display:none}
 .hint{margin-top:12px;border-radius:24px;border:1px dashed var(--line2);padding:20px 24px;font-size:15px;color:var(--sub)}
 .hint[hidden]{display:none}
 
@@ -296,7 +295,6 @@ h1,h2,h3,p,dl,dd{margin:0}
       <p class="hint" id="hint">아직 고르지 않으셨다면 아래에서 전체 내용을 순서대로 볼 수 있습니다.</p>
       <div class="path" id="path" hidden aria-live="polite">
         <div>
-          <p class="t" id="pathT"></p>
           <ol class="steps" id="steps"></ol>
         </div>
         <div class="cta" id="pathCta"></div>
@@ -423,8 +421,8 @@ h1,h2,h3,p,dl,dd{margin:0}
       cta: [['제휴 문의하기', '#contact', 'pri'], ['회사 소개서 받기', IR, 'line', true]], types: ['domestic'] },
     invest: { name: '투자 정보', steps: [['핵심 수치', '#numbers'], ['회사와 연혁', 'sub/business.html'], ['최신 뉴스', '#news']],
       cta: [['투자 문의하기', '#contact', 'pri'], ['회사 소개서 받기', IR, 'line', true]], types: ['invest'] },
-    app: { name: '라운드픽 써 보기', steps: [['라운드픽 기능', 'sub/shop.html'], ['촬영 카메라', 'sub/store.html'], ['웹에서 보기', 'https://roundpic.io/', true]],
-      cta: [['App Store', 'https://apps.apple.com/kr/app/id1585278536', 'pri', true], ['Google Play', 'https://play.google.com/store/apps/details?id=vr.co.visit.roundpic', 'line', true]], types: [] },
+    app: { name: '라운드픽 써 보기', steps: [['웹에서 보기', 'https://roundpic.io/', true], ['라운드픽 기능', 'sub/shop.html']],
+      cta: [], types: [] },
     job: { name: '채용', steps: [['회사 이야기', 'sub/business.html'], ['팀 문화와 공고', 'sub/team.html'], ['커피챗 신청', 'https://visitinc.kr/coffeechat', true]],
       cta: [['채용 공고 보기', 'sub/team.html', 'pri']], types: [] },
   };
@@ -440,7 +438,6 @@ h1,h2,h3,p,dl,dd{margin:0}
     const G = GOALS[goal];
     $('#hint').hidden = !!G; $('#path').hidden = !G;
     if (G) {
-      $('#pathT').innerHTML = `<b>${G.name}</b>이라면 이 순서를 추천합니다.`;
       $('#steps').innerHTML = G.steps.map((s, i) => `<li><a href="${s[1]}"${ext(s[2])}><i>${i + 1}</i>${s[0]}</a></li>`).join('');
       $('#pathCta').innerHTML = G.cta.map(c => `<a class="hb ${c[2]}" href="${c[1]}"${ext(c[3])}>${c[0]}</a>`).join('');
       setTypes(G.types);
