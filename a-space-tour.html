@@ -4,6 +4,10 @@
 <meta charset="utf-8">
 <title>VISIT 메인 — 360 공간 투어</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<script>
+/* 폰 폭에서는 모바일 화면으로 넘깁니다. 주소 뒤에 ?pc=1 을 붙이면 넘기지 않습니다. */
+if (window.matchMedia("(max-width: 860px)").matches && !/[?&]pc=1/.test(location.search)) location.replace("./a-space-tour-mobile.html");
+</script>
 <script src="./dc-lite.js"></script>
 </head>
 <body>
