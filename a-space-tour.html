@@ -20,9 +20,9 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
 .vrise{animation:vrise .8s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){.vrise{animation:none}}
 .gnb{display:flex;gap:4px;align-items:center}
-.gnb>a,.gnb .dd>button{font:500 16px Poppins,sans-serif;color:#fff;background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
-.gnb>a:hover,.gnb .dd>button:hover,.gnb .dd:focus-within>button{opacity:1;background:rgba(255,255,255,.08)}
-.gnb>a.on,.gnb .dd>button.on,.gnb>a.on:hover{opacity:1;color:#FF004D}
+.gnb>a,.gnb .dd>a{font:500 16px Poppins,sans-serif;color:#fff;background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+.gnb>a:hover,.gnb .dd>a:hover,.gnb .dd:focus-within>button{opacity:1;background:rgba(255,255,255,.08)}
+.gnb>a.on,.gnb .dd>a.on,.gnb>a.on:hover{opacity:1;color:#FF004D}
 .dd{position:relative}
 .dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;transform:translate(-50%,-6px);min-width:150px;background:#111317;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:.2s}
 .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
@@ -43,18 +43,18 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
       <img src="./visit-logo-white.svg" alt="VISIT" style="height: 30px; width: auto; display: block">
     </a>
     <nav class="v-hide-sm gnb" aria-label="주 메뉴" style="pointer-events: auto">
-      <a href="#" class="{{ gnb.onMain }}" onClick="{{ gnb.main }}">Main</a>
-      <a href="#" class="{{ gnb.onBiz }}" onClick="{{ gnb.biz }}">Business</a>
+      <a href="#" class="on" onClick="{{ gnb.main }}">Main</a>
+      <a href="sub/business.html">Business</a>
       <div class="dd">
-        <button type="button" class="{{ gnb.onShop }}" onClick="{{ gnb.shop }}" aria-haspopup="true">Shop</button>
+        <a href="sub/shop.html" aria-haspopup="true">Shop</a>
         <div class="dd-menu">
-          <a href="#" onClick="{{ gnb.shop }}">Product</a>
-          <a href="#" onClick="{{ gnb.tech }}">Tech</a>
-          <a href="#" onClick="{{ gnb.shop }}">Store</a>
+          <a href="sub/shop.html">Product</a>
+          <a href="sub/tech.html">Tech</a>
+          <a href="sub/store.html">Store</a>
         </div>
       </div>
-      <a href="#" class="{{ gnb.onNews }}" onClick="{{ gnb.news }}">Newsroom</a>
-      <a href="#" class="{{ gnb.onTeam }}" onClick="{{ gnb.team }}">Team</a>
+      <a href="sub/news.html">Newsroom</a>
+      <a href="sub/team.html">Team</a>
     </nav>
     <div class="v-hide-sm lang" style="pointer-events: auto"><b>KR</b>|<span>EN</span></div>
   </header>
@@ -76,7 +76,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
         <h1 style="margin: 0; font-size: clamp(38px, 4.8vw, 68px); line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
         <p style="margin: 0; max-width: 460px; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
         <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 20px; pointer-events: auto">
-          <a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #ffffff; color: #212324; font-weight: 700; font-size: 18px"><span style="color: #D6003F">360VR</span> 서비스 보러가기</a>
+          <a href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 52px; padding: 0 28px; border-radius: 999px; background: #ffffff; color: #212324; font-weight: 700; font-size: 18px"><span style="color: #D6003F">360VR</span> 서비스 보러가기</a>
           <span style="display: inline-flex; align-items: center; gap: 10px; font-size: 15px; color: #979797">
             <svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="9" ry="3.6"></ellipse><path d="M12 3v18"></path></svg>
             드래그해 둘러보고, 핫스팟을 눌러 이동하세요
@@ -90,7 +90,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
         <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 18px; line-height: 27px; font-weight: 600; color: {{accent}}">We're</h2>
         <p style="margin: 0; font-size: clamp(34px, 4vw, 56px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">공간과 데이터가<br>만나다.</p>
         <p style="margin: 0; max-width: 520px; color: rgba(255,255,255,0.82)">비지트는 공간을 다양한 데이터와 연계하여 새로운 공간정보의 가치를 창출해 내고자 합니다. 실내와 실외, 공간에 대한 경계를 허물어 다양한 정보를 제공할 수 있도록 도와주는 지도 제작 플랫폼을 제공합니다.</p>
-        <div style="pointer-events: auto"><a href="#" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
+        <div style="pointer-events: auto"><a href="sub/business.html" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
       </section>
     </sc-if>
 
@@ -104,7 +104,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
           <li style="padding: 6px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px">SINGAPORE</li>
           <li style="padding: 6px 14px; border: 1px solid rgba(255,255,255,0.4); border-radius: 999px">THAILAND</li>
         </ul>
-        <div style="pointer-events: auto"><a href="#" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
+        <div style="pointer-events: auto"><a href="sub/shop.html" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
       </section>
     </sc-if>
 
@@ -117,7 +117,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
           <span style="font-size: 56px; line-height: 1; font-weight: 700">28<span style="font-size: 24px">개</span></span>
           <span style="font-size: 15px; color: #979797">국내외 기술 특허 등록 · Google Map 공식 Provider</span>
         </div>
-        <div style="pointer-events: auto"><a href="#" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
+        <div style="pointer-events: auto"><a href="sub/tech.html" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
       </section>
     </sc-if>
 
@@ -151,11 +151,11 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
         <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 18px; line-height: 27px; font-weight: 600; color: {{accent}}">Newsroom</h2>
         <p style="margin: 0; font-size: clamp(30px, 3.4vw, 48px); line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">VISIT의 최신 소식을<br>공유합니다.</p>
         <ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; pointer-events: auto">
-          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="#" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.11.20</span><span style="font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span></a></li>
-          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="#" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.11.06</span><span style="font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span></a></li>
-          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="#" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.09.08</span><span style="font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span></a></li>
+          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250201" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.11.20</span><span style="font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span></a></li>
+          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=249282" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.11.06</span><span style="font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span></a></li>
+          <li style="border-top: 1px solid rgba(255,255,255,0.22)"><a href="https://www.bizwnews.com/news/articleView.html?idxno=145645" target="_blank" rel="noopener" style="display: flex; flex-direction: column; gap: 2px; padding: 14px 0"><span style="font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px; color: #979797">2026.09.08</span><span style="font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span></a></li>
         </ul>
-        <div style="pointer-events: auto"><a href="#" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
+        <div style="pointer-events: auto"><a href="sub/news.html" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">더보기</a></div>
       </section>
     </sc-if>
 
@@ -164,8 +164,8 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
         <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 18px; line-height: 27px; font-weight: 600; color: {{accent}}">Contact</h2>
         <p style="margin: 0; font-family: Poppins, sans-serif; font-size: clamp(30px, 3.8vw, 54px); line-height: 1.2; font-weight: 600; pointer-events: auto"><a href="mailto:info@visitinc.kr">info@visitinc.kr</a></p>
         <div style="display: flex; flex-wrap: wrap; gap: 12px; pointer-events: auto">
-          <a href="#" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">1:1 문의하기</a>
-          <a href="#" style="display: inline-flex; align-items: center; gap: 6px; min-height: 51px; padding: 0 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.6); font-weight: 700; font-size: 18px">360VR 서비스 보러가기</a>
+          <a href="https://visitinc.kr/contact" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; min-height: 51px; padding: 0 24px; border-radius: 8px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 18px">1:1 문의하기</a>
+          <a href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 6px; min-height: 51px; padding: 0 24px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.6); font-weight: 700; font-size: 18px">360VR 서비스 보러가기</a>
         </div>
         <address style="margin: 8px 0 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; font-style: normal; font-size: 14px; line-height: 21px; color: rgba(255,255,255,0.82)">
           <div style="display: flex; flex-direction: column; gap: 6px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.22)"><strong style="color: #ffffff">본사</strong><span>강원특별자치도 원주시 지정면 신평석화로 236-1, 1동</span></div>
