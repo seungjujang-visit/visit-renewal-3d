@@ -227,6 +227,7 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
   .note{right:12px;left:12px;bottom:10px;width:auto}
   .hs,.hs.flip{padding:0;font-size:0;gap:0;background:transparent;box-shadow:none;transform:translateZ(var(--z,8px)) scale(var(--ik)) translate(-22px,-50%)}
   .hs::before,.hs.flip::before{width:18px;height:18px;margin:0 13px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,6,12,.35);animation:none}
+  .hs::after{content:"";position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;border:2px solid var(--accent);opacity:0;animation:ring 2.2s ease-out infinite;pointer-events:none}
   .hs:hover,.hs[aria-pressed="true"]{background:transparent}
   .hs[aria-pressed="true"]::before{background:var(--ink)}
   .bar{gap:12px;padding:10px 20px calc(12px + env(safe-area-inset-bottom))}
@@ -237,6 +238,11 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
   .plan button{padding:0}
   .arrows button{width:48px;height:48px}
 }
+@media (max-width: 599px){
+  .plate .row{flex-wrap:nowrap}
+  .plate .row .btn{flex:1 1 auto;min-width:0;min-height:48px;padding:0 12px;font-size:15px}
+}
+@keyframes ring{0%{opacity:.8;transform:scale(1)}70%,100%{opacity:0;transform:scale(2.4)}}
 @media (min-width: 600px) and (max-width: 960px){
   .stage{height:min(48vh,70vw)}
   @supports (height:100dvh){.stage{height:min(48dvh,70vw)}}
@@ -245,7 +251,7 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
   .addr div{grid-template-columns:96px 1fr}
 }
 @media (prefers-reduced-motion: reduce){
-  .hs::before,.hint .drag{animation:none}
+  .hs::before,.hs::after,.hint .drag{animation:none}
   .plate > *{animation:none}
   .note,.menu{transition:none}
 }

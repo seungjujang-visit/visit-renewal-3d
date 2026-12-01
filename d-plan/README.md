@@ -40,3 +40,8 @@ python3 -m http.server 8768 --directory visit-renewal-d
 - 폰트(Pretendard, Poppins)는 CDN에서 불러옵니다. 오프라인에서는 시스템 글꼴로 보입니다.
 - 3D는 CSS transform 만 사용합니다. 외부 JS 라이브러리는 없습니다.
 - 모바일에서는 전시물 라벨이 빨간 점으로만 보입니다(글자는 스크린리더용으로 남아 있음).
+
+## 모바일 버전
+
+- `mobile.html`: PC에서는 폰 틀(390×844) 안에 시안을 보여주고, 폰에서는 화면 전체로 엽니다.
+- 공개 주소: https://seungjujang-visit.github.io/visit-renewal-3d/d-plan/mobile.html

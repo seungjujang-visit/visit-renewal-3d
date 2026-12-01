@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>VISIT 메인 D안 — 모바일</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:#E9E7E3;color:#212324;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;display:grid;place-items:center;overflow:hidden}
+.wrap{display:flex;align-items:center;gap:56px;padding:24px}
+.info{max-width:300px}
+.info p.eyebrow{margin:0 0 12px;font:600 14px Poppins,sans-serif;letter-spacing:.08em;color:#D6003F}
+.info h1{margin:0 0 14px;font-size:30px;line-height:1.3;word-break:keep-all}
+.info ul{margin:0;padding:0 0 0 18px;color:#55595C;font-size:15px;line-height:1.7;word-break:keep-all}
+.info a{display:inline-flex;align-items:center;min-height:44px;margin-top:18px;padding:0 18px;border:1px solid rgba(33,35,36,.45);border-radius:8px;color:#212324;text-decoration:none;font-weight:700;font-size:15px}
+.info a:hover{background:rgba(33,35,36,.06)}
+.phone{flex:none;width:414px;height:868px;padding:12px;border-radius:56px;background:#1b1d1f;box-shadow:0 0 0 2px #2c2f32,0 30px 70px rgba(0,6,12,.28);transform-origin:center;transform:scale(var(--k,1))}
+.phone iframe{display:block;width:390px;height:844px;border:0;border-radius:44px;background:#F7F6F3}
+@media (max-width: 900px){.info{display:none}.wrap{padding:0}}
+@media (max-width: 500px){
+  body{display:block;background:#F7F6F3}
+  .wrap{display:block;height:100%}
+  .phone{width:100%;height:100%;padding:0;border-radius:0;box-shadow:none;transform:none;background:none}
+  .phone iframe{width:100%;height:100%;border-radius:0}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="info">
+    <p class="eyebrow">D · MOBILE 390 × 844</p>
+    <h1>걸어가며 보는 쇼룸 모바일</h1>
+    <ul>
+      <li>위쪽 쇼룸을 옆으로 밀면 다음 부스로 걸어갑니다.</li>
+      <li>빨간 점을 누르면 전시 설명이 뜹니다.</li>
+      <li>아래 전시 안내도와 화살표로 부스를 옮깁니다.</li>
+      <li>오른쪽 위 메뉴 버튼으로 전체 메뉴를 엽니다.</li>
+    </ul>
+    <a href="./index.html">데스크톱 버전 보기</a>
+  </div>
+  <div class="phone" id="phone"><iframe src="./index.html" title="VISIT D안 모바일 화면"></iframe></div>
+</div>
+<script>
+(() => {
+  const phone = document.getElementById('phone');
+  const q = location.search;
+  if (q) phone.querySelector('iframe').src = './index.html' + q;
+  function fit() {
+    if (innerWidth <= 500) { phone.style.removeProperty('--k'); return; }
+    phone.style.setProperty('--k', Math.min(1, (innerHeight - 32) / 868).toFixed(3));
+  }
+  addEventListener('resize', fit); fit();
+})();
+</script>
+</body>
+</html>
