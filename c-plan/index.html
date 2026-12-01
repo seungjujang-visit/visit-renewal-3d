@@ -177,6 +177,13 @@ body.explore .exit{display:inline-flex}
 @media (prefers-reduced-motion:reduce){.hs::before,.hint .drag{animation:none}.copy > *{animation:none}}
 .hright{display:flex;align-items:center;gap:16px}.hcta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF004D;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hcta:hover{background:#E00044;color:#fff}
 .goals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:auto}.goals span{flex-basis:100%;font-size:14px;color:rgba(255,255,255,.75)}.goals a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(0,6,12,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;font-size:15px;line-height:1.3;color:#fff}.goals a small{font-weight:500;font-size:12px;color:rgba(255,255,255,.68)}.goals a:hover{background:rgba(255,255,255,.14);color:#fff}
+.hint{display:none}
+.look{position:fixed;left:50%;top:84px;z-index:6;transform:translateX(-50%);display:inline-flex;align-items:center;gap:10px;min-height:40px;padding:0 18px 0 12px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(0,6,12,.5);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);font-size:14px;font-weight:600;color:#fff;white-space:nowrap;pointer-events:none;animation:lookfloat 3.2s ease-in-out infinite}
+.look svg{flex:none;animation:looknudge 1.8s ease-in-out infinite}
+@keyframes lookfloat{0%,100%{transform:translate(-50%,0)}50%{transform:translate(-50%,-5px)}}
+@keyframes looknudge{0%,100%{transform:translateX(-3px)}50%{transform:translateX(3px)}}
+@media (max-width:860px){.look{top:66px;min-height:36px;font-size:13px;padding:0 14px 0 10px}.badge{display:none}.goals{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.goals::-webkit-scrollbar{display:none}.goals span{display:none}.goals a{flex:none}}
+@media (prefers-reduced-motion:reduce){.look,.look svg{animation:none}}
 </style>
 </head>
 <body class="hero">
@@ -222,6 +229,7 @@ body.explore .exit{display:inline-flex}
 </div>
 
 <span class="badge">디자인 시안</span>
+<div class="look" role="note"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg><span>화면을 드래그해서 360도로 둘러보세요</span></div>
 <div class="hint"><span class="drag" aria-hidden="true">Drag</span><span>드래그해서 360도로 둘러보세요</span></div>
 <button type="button" class="btn ghost exit" id="exit">둘러보기 종료</button>
 
