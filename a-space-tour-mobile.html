@@ -23,9 +23,10 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
 @media (prefers-reduced-motion:reduce){.vrise,.vfade{animation:none}}
 .hright{display:flex;align-items:center;gap:16px}.hcta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF004D;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hcta:hover{background:#E00044;color:#fff}
 .goals{display:flex;flex-wrap:wrap;align-items:center;gap:8px;pointer-events:auto}.goals span{flex-basis:100%;font-size:14px;color:rgba(255,255,255,.75)}.goals a{display:flex;flex-direction:column;justify-content:center;min-height:52px;padding:6px 16px;border-radius:12px;border:1px solid rgba(255,255,255,.32);background:rgba(0,6,12,.4);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font-weight:700;font-size:15px;line-height:1.3;color:#fff}.goals a small{font-weight:500;font-size:12px;color:rgba(255,255,255,.68)}.goals a:hover{background:rgba(255,255,255,.14);color:#fff}
+@media (max-height:760px){.goals{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:-20px;padding-right:20px}.goals::-webkit-scrollbar{display:none}.goals span{display:none}.goals a{flex:none}.m-hint{display:none !important}}
 </style>
 </helmet>
-<div style="position: relative; margin: 0 auto; width: 390px; max-width: 100%; height: 844px; overflow: hidden; background: #00060C; color: #ffffff; font-family: Pretendard, 'Pretendard Variable', 'Noto Sans KR', sans-serif; font-size: 16px; line-height: 24px">
+<div style="position: relative; margin: 0 auto; width: 390px; max-width: 100%; height: 100vh; height: 100dvh; min-height: 620px; overflow: hidden; background: #00060C; color: #ffffff; font-family: Pretendard, 'Pretendard Variable', 'Noto Sans KR', sans-serif; font-size: 16px; line-height: 24px">
 
   <canvas data-stage="visit-m" ref="{{ setCanvas }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerLeave="{{ onLeave }}" role="img" aria-label="다면체로 이루어진 360도 가상 공간. 드래그해 둘러보고 핫스팟을 눌러 섹션으로 이동합니다." style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; display: block; touch-action: none"></canvas>
 
@@ -36,7 +37,7 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
         <h1 style="margin: 0; font-size: 36px; line-height: 1.25; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
         <p style="margin: 0; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
         <a href="https://roundpic.io/" target="_blank" rel="noopener" style="display: flex; align-items: center; justify-content: center; gap: 6px; min-height: 52px; border-radius: 999px; background: #ffffff; color: #212324; font-weight: 700; font-size: 17px; pointer-events: auto"><span style="color: #D6003F">360VR</span> 서비스 보러가기</a>
-        <span style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #979797">
+        <span class="m-hint" style="display: flex; align-items: center; justify-content: center; gap: 8px; font-size: 13px; color: #979797">
           <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"></circle><ellipse cx="12" cy="12" rx="9" ry="3.6"></ellipse><path d="M12 3v18"></path></svg>
           밀어서 둘러보고, 핫스팟을 눌러 이동하세요
         </span>
