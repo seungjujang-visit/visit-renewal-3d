@@ -4,6 +4,8 @@
 
 > 디자인 시안이며 실제 서비스 화면이 아닙니다. 버튼과 메뉴 링크는 연결되어 있지 않습니다.
 
+공개 주소: https://seungjujang-visit.github.io/visit-renewal-3d/c-plan/
+
 ## 구성
 
 | 번호 | 방 | 방 안의 내용 |
