@@ -18,9 +18,9 @@
       <a href="${home()}">Main</a>
       <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
       <div class="dd">
-        <a href="shop.html"${on(shop)} aria-haspopup="true">Shop</a>
+        <a href="shop.html"${on(shop)} aria-haspopup="true">Product</a>
         <div class="dd-menu">
-          <a href="shop.html"${on(p==='shop')}>Product</a>
+          <a href="shop.html"${on(p==='shop')}>RoundPic</a>
           <a href="tech.html"${on(p==='tech')}>Tech</a>
           <a href="store.html"${on(p==='store')}>Store</a>
         </div>
@@ -28,14 +28,14 @@
       <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="team.html"${on(p==='team')}>Team</a>
     </nav>
-    <div class="lang"><b>KR</b>|<span>EN</span></div>
+    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="https://visitinc.kr/contact" target="_blank" rel="noopener">문의하기</a></div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
   <a href="${home()}">Main</a>
   <a href="business.html"${on(p==='business')}>Business</a>
-  <div class="mgrp"><a href="shop.html"${on(shop)}>Shop</a><div class="msub"><a href="shop.html"${on(p==='shop')}>Product</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
+  <div class="mgrp"><a href="shop.html"${on(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="team.html"${on(p==='team')}>Team</a>
 </nav>`);
