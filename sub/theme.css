@@ -14,7 +14,10 @@
 .hdr .lang{font:500 14px Poppins,sans-serif;color:var(--g-mfg);display:flex;gap:8px;align-items:center;margin:0}
 .hdr .lang b{color:var(--g-fg);font-weight:500}
 .logo img{height:26px}
+.hright{display:flex;align-items:center;gap:16px}.hcta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF004D;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hcta:hover{background:#E00044;color:#fff}
+.hdr .burger{margin-left:0}
 @media (max-width:900px){.gnb,.hdr .lang{display:none}}
+@media (max-width:900px){.hright{margin-left:auto}.hcta{min-height:40px;padding:0 14px;font-size:14px}}
 .mnav a.on{color:var(--accent)}
 /* 페이지 이동 바 / 목록 공통 */
 .pbar a,.pidx a{text-decoration:none}
