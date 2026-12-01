@@ -1,0 +1,752 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>VISIT 메인 D안 — 쇼룸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+:root{
+  --bg:#FAFAF8; --ink:#212324; --sub:#63676A; --line:rgba(33,35,36,.14);
+  --accent:#FF004D; --accent-text:#D6003F; --dark:#00060C;
+  --wall:#F3F2EF; --floor:#ECEAE6; --ik:1;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;font-size:17px;line-height:1.65;overflow:hidden;-webkit-font-smoothing:antialiased}
+@supports (height:100dvh){body{height:100dvh}}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit}
+.en{font-family:Poppins,sans-serif;font-weight:500}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+
+.app{position:relative;display:grid;grid-template-rows:auto minmax(0,1fr) auto;height:100%;min-height:0}
+
+/* ---------- header ---------- */
+header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px clamp(20px,4vw,56px);background:var(--bg);border-bottom:1px solid var(--line)}
+header .logo{display:flex;align-items:center;min-height:44px}
+header .logo img{height:26px;width:auto;display:block}
+header nav{display:flex;align-items:center;gap:36px;font-size:16px}
+header nav a{padding:10px 0;color:var(--ink)}
+header nav a:hover{color:var(--accent-text)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;border:0;cursor:pointer;white-space:nowrap}
+.btn:hover{background:#E00044}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(33,35,36,.45)}
+.btn.ghost:hover{background:rgba(33,35,36,.06)}
+.btn.pill{border-radius:999px;background:var(--ink);min-height:52px;padding:0 28px}
+.btn.pill:hover{background:#000}
+.btn.pill b{color:#FF6F98}
+
+/* ---------- main: hall + caption plate ---------- */
+main{position:relative;min-height:0;overflow:hidden}
+.stage{position:absolute;inset:0;overflow:hidden;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none;
+  background:linear-gradient(180deg,var(--wall) 0 62%,var(--floor) 62% 100%)}
+.stage.dragging{cursor:grabbing}
+.scene{position:absolute;left:0;top:0;height:760px;transform-origin:0 0;perspective:1800px;perspective-origin:50% 200px}
+.hall,.booth{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.hall{will-change:transform}
+.booth{width:1800px;height:760px}
+.booth.off{visibility:hidden}
+.booth > *, .fl > *{position:absolute}
+.stage img{-webkit-user-drag:none;user-select:none;pointer-events:none}
+.f{backface-visibility:hidden;-webkit-backface-visibility:hidden}
+
+.wall{left:0;top:-500px;width:1801px;height:1060px;transform:translateZ(0);
+  background:
+    radial-gradient(ellipse 300px 560px at 600px 430px,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),
+    radial-gradient(ellipse 300px 560px at 900px 430px,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),
+    radial-gradient(ellipse 300px 560px at 1200px 430px,rgba(255,255,255,.95),rgba(255,255,255,0) 72%),
+    linear-gradient(180deg,#EFEEEA 0,#F3F2EF 55%,#EDEBE7 98.6%,#D9D6D0 98.6%,#E4E1DC 100%)}
+.fl{left:0;top:560px;width:1801px;height:1000px;transform-origin:50% 0;transform:rotateX(90deg);
+  background:
+    radial-gradient(ellipse 220px 300px at 600px 150px,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 220px 300px at 900px 150px,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+    radial-gradient(ellipse 220px 300px at 1200px 150px,rgba(255,255,255,.85),rgba(255,255,255,0) 70%),
+    linear-gradient(180deg,#CFCCC6 0,#E2E0DB 5%,#E9E7E3 35%,#F2F1EE 100%)}
+.refl{top:0;transform:scaleY(-1);opacity:.22;background-size:cover;background-position:50% 100%;
+  -webkit-mask-image:linear-gradient(0deg,#000,transparent 85%);mask-image:linear-gradient(0deg,#000,transparent 85%)}
+.sh{background:radial-gradient(closest-side,rgba(0,6,12,.2),rgba(0,6,12,0))}
+.fin{background:linear-gradient(90deg,#E9E7E2,#DCD9D3)}
+.track{height:7px;border-radius:2px;background:#2B2D2F}
+.lamp{width:22px;height:36px;border-radius:3px 3px 9px 9px;background:linear-gradient(90deg,#2B2D2F,#4A4D50 60%,#2B2D2F);box-shadow:0 10px 18px 2px rgba(255,255,255,.9)}
+
+/* exhibits */
+.sign{display:flex;align-items:center;gap:10px;font:600 13px/1 Poppins,sans-serif;letter-spacing:.16em;color:var(--sub);white-space:nowrap}
+.sign b{font-size:13px;color:var(--accent-text)}
+.sign i{width:26px;height:2px;background:var(--accent)}
+.frame{background:#fff;border:5px solid #1D1F20;box-shadow:0 22px 34px -14px rgba(0,6,12,.32),0 2px 5px rgba(0,6,12,.14)}
+.frame.mat{padding:14px}
+.frame .pic{width:100%;height:100%;background-size:cover;background-position:50% 50%;background-color:#E9E7E3}
+.frame svg{display:block;width:100%;height:100%}
+.letter{white-space:nowrap;color:var(--ink)}
+.plq{display:flex;align-items:center;gap:10px;padding:0 16px;background:#fff;border:1px solid rgba(33,35,36,.16);border-radius:3px;box-shadow:0 6px 12px -6px rgba(0,6,12,.22);font:600 15px/1 Poppins,sans-serif;letter-spacing:.14em;color:var(--ink)}
+.plq::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--accent)}
+.office{padding:14px 16px;background:#fff;border:1px solid rgba(33,35,36,.16);border-radius:3px;box-shadow:0 8px 14px -8px rgba(0,6,12,.22);font-size:14px;line-height:1.5;color:var(--sub);word-break:keep-all}
+.office strong{display:block;margin-bottom:4px;font-size:16px;color:var(--ink)}
+.office strong::before{content:"";display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:var(--accent);vertical-align:2px}
+.cert{background:
+    radial-gradient(circle at 76% 80%,var(--accent) 0 4.5px,transparent 5.5px),
+    linear-gradient(#C9C6C0,#C9C6C0) 50% 26%/52% 3px no-repeat,
+    linear-gradient(#DDDAD5,#DDDAD5) 50% 42%/64% 2px no-repeat,
+    linear-gradient(#DDDAD5,#DDDAD5) 50% 52%/64% 2px no-repeat,
+    linear-gradient(#DDDAD5,#DDDAD5) 34% 62%/40% 2px no-repeat,
+    #fff;border:3px solid #2B2D2F;box-shadow:0 8px 10px -6px rgba(0,6,12,.3)}
+.card{border-radius:16px;background-color:#8A93A8;background-size:100% auto;background-position:50% 0;background-repeat:no-repeat;box-shadow:0 18px 26px -12px rgba(0,6,12,.35)}
+.poster{display:flex;flex-direction:column;background:#fff;border:5px solid #1D1F20;box-shadow:0 22px 34px -14px rgba(0,6,12,.32),0 2px 5px rgba(0,6,12,.14)}
+.poster .ph{flex:none;height:168px;background-size:cover;background-position:50% 30%}
+.poster .ph.type{display:grid;place-items:center;background:var(--accent);color:#fff;font:600 34px/1.1 Poppins,sans-serif;letter-spacing:.02em;text-align:center}
+.poster .tx{padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.poster .tx span{font:500 13px/1 Poppins,sans-serif;letter-spacing:.06em;color:var(--sub)}
+.poster .tx b{font-size:17px;line-height:1.45;font-weight:700;word-break:keep-all}
+.fig dt{font-size:16px;color:var(--sub);white-space:nowrap}
+.fig dd{margin:2px 0 0;font:600 78px/1.05 Poppins,'Pretendard Variable',sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ink)}
+.fig dd small{font-size:.42em;font-weight:700;letter-spacing:0;margin-left:4px;font-family:'Pretendard Variable',Pretendard,sans-serif}
+.fig dd.ko{font-family:'Pretendard Variable',Pretendard,sans-serif;font-weight:700;letter-spacing:0}
+.globe{border-radius:50%;background-size:auto 128%;background-position:38% 30%;box-shadow:inset -14px -18px 30px rgba(0,6,12,.45),inset 8px 10px 22px rgba(255,255,255,.45),0 14px 18px -8px rgba(0,6,12,.35)}
+
+/* hotspots */
+.hs{transform-origin:0 0;transform:translateZ(var(--z,8px)) scale(var(--ik)) translate(-22px,-50%);display:inline-flex;align-items:center;gap:6px;min-height:44px;min-width:44px;padding:0 16px 0 0;border:0;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,6,12,.2);font-size:14px;font-weight:700;cursor:pointer;color:var(--ink);white-space:nowrap}
+.hs.flip{flex-direction:row-reverse;padding:0 0 0 16px;transform:translateZ(var(--z,8px)) scale(var(--ik)) translate(calc(-100% + 22px),-50%)}
+.hs.flip::before{margin-left:0;margin-right:15px}
+.hs::before{content:"";flex:none;width:14px;height:14px;margin-left:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,0,77,.5);animation:pulse 2s ease-out infinite}
+.hs:hover,.hs[aria-pressed="true"]{background:var(--ink);color:#fff}
+@keyframes pulse{to{box-shadow:0 0 0 12px rgba(255,0,77,0)}}
+
+/* overlays on the hall */
+.badge{position:absolute;right:clamp(16px,4vw,56px);top:10px;font-size:12px;color:var(--sub);pointer-events:none}
+.hint{position:absolute;right:clamp(16px,4vw,56px);bottom:18px;display:flex;align-items:center;gap:10px;font-size:14px;color:var(--sub);pointer-events:none;transition:opacity .4s}
+.hint .drag{display:grid;place-items:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(33,35,36,.35);background:#fff;color:var(--ink);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(-8px)}}
+.stage.touched .hint{opacity:0}
+.note{position:absolute;right:clamp(16px,4vw,56px);bottom:18px;z-index:2;width:min(320px,calc(100% - 32px));padding:16px 18px;border-radius:4px;border:1px solid var(--line);border-top:2px solid var(--accent);background:#fff;box-shadow:0 12px 34px rgba(0,6,12,.16);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s;cursor:auto}
+.note.show{opacity:1;transform:none;pointer-events:auto}
+.note h3{margin:0 40px 4px 0;font-size:16px;word-break:keep-all}
+.note p{margin:0;font-size:14px;line-height:1.55;color:var(--sub);word-break:keep-all}
+.note button{position:absolute;right:2px;top:2px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-size:20px;line-height:1;color:var(--sub)}
+
+/* caption plate (copy) */
+.plate{position:absolute;z-index:1;left:clamp(20px,4vw,56px);bottom:24px;width:min(440px,36vw);max-height:calc(100% - 48px);overflow:auto;
+  display:flex;flex-direction:column;gap:16px;padding:20px 26px 26px;background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:4px;
+  box-shadow:0 24px 44px -24px rgba(0,6,12,.28),0 1px 2px rgba(0,6,12,.06)}
+.plate > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
+.plate > *:nth-child(2){animation-delay:.05s}
+.plate > *:nth-child(3){animation-delay:.1s}
+.plate > *:nth-child(4){animation-delay:.15s}
+.plate > *:nth-child(5){animation-delay:.2s}
+.plate > *:nth-child(6){animation-delay:.25s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.plate-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0;padding-bottom:12px;border-bottom:1px solid var(--line);font-size:13px;color:var(--sub)}
+.plate-head b{font:600 30px/1 Poppins,sans-serif;color:var(--ink)}
+.plate-head b small{font-size:13px;font-weight:500;color:var(--sub);margin-left:6px}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-size:15px;font-weight:600;color:var(--accent-text)}
+.eyebrow i{display:block;width:28px;height:2px;background:var(--accent)}
+.plate h1,.plate h2{margin:0;font-size:clamp(26px,2.5vw,38px);line-height:1.28;font-weight:700;letter-spacing:-0.01em;text-wrap:balance;word-break:keep-all}
+.plate h1 em,.plate h2 em{font-style:normal;color:var(--accent)}
+.plate h1 br,.plate h2 br{display:none}
+.plate p.body{margin:0;color:var(--sub);word-break:keep-all;font-size:16px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fff}
+.stat{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.stat strong{font-size:48px;line-height:1;font-weight:700}
+.stat strong small{font-size:22px}
+.stat span{font-size:15px;color:var(--sub);word-break:keep-all}
+dl.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 24px;margin:0}
+dl.stats div{padding-top:10px;border-top:1px solid var(--line)}
+dl.stats dt{font-size:14px;color:var(--sub);word-break:keep-all}
+dl.stats dd{margin:0;font-size:30px;line-height:1.2;font-weight:700}
+dl.stats dd small{font-size:.55em}
+ul.news{list-style:none;margin:0;padding:0}
+ul.news li{border-top:1px solid var(--line)}
+ul.news li:last-child{border-bottom:1px solid var(--line)}
+ul.news a{display:flex;flex-direction:column;gap:2px;padding:10px 0;min-height:44px}
+ul.news a:hover b{color:var(--accent-text)}
+ul.news span{font-size:13px;color:var(--sub)}
+ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
+.mail{margin:0;font-size:clamp(26px,2.5vw,36px);line-height:1.2;font-weight:600;overflow-wrap:anywhere}
+.mail a:hover{color:var(--accent-text)}
+.addr{display:grid;gap:8px;margin:0;font-size:14px;line-height:1.55;color:var(--sub)}
+.addr div{display:grid;grid-template-columns:104px 1fr;gap:10px;padding-top:8px;border-top:1px solid var(--line);word-break:keep-all}
+.addr strong{color:var(--ink);font-weight:700}
+
+/* ---------- bottom bar ---------- */
+.bar{position:relative;z-index:3;display:flex;align-items:center;gap:24px;padding:12px clamp(20px,4vw,56px) 16px;border-top:1px solid var(--line);background:var(--bg)}
+.counter{display:flex;align-items:baseline;gap:6px;min-width:92px;font-family:Poppins,sans-serif;font-weight:600}
+.counter b{font-size:30px;line-height:1}
+.counter span{font-size:14px;color:var(--sub)}
+.guide{display:flex;align-items:center;gap:16px;flex:1;min-width:0}
+.guide-t{flex:none;font-size:13px;color:var(--sub)}
+.plan{position:relative;flex:1;min-width:0;max-width:820px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-bottom:8px;border:1px solid rgba(33,35,36,.4);border-radius:3px;background:#fff}
+.plan button{display:flex;align-items:center;justify-content:center;gap:8px;min-width:0;min-height:44px;padding:0 6px;border:0;border-left:1px solid rgba(33,35,36,.2);background:transparent;cursor:pointer;font-size:14px;color:var(--sub);white-space:nowrap;overflow:hidden}
+.plan button:first-child{border-left:0}
+.plan button b{font:600 11px/1 Poppins,sans-serif;color:var(--accent-text)}
+.plan button:hover{background:rgba(33,35,36,.06);color:var(--ink)}
+.plan button[aria-current="true"]{background:var(--ink);color:#fff}
+.plan button[aria-current="true"] b{color:#FF8FAE}
+.plan .you{position:absolute;left:0;bottom:-10px;width:12px;height:12px;margin-left:-6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--bg),0 0 0 4px rgba(255,0,77,.35);pointer-events:none}
+.arrows{display:flex;gap:10px}
+.arrows button{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(33,35,36,.5);background:transparent;cursor:pointer}
+.arrows button:hover{background:rgba(33,35,36,.06)}
+.arrows button.next{border-color:var(--accent);background:var(--accent);color:#fff}
+.arrows button.next:hover{background:#E00044}
+
+/* ---------- mobile menu ---------- */
+.menu-btn{display:none;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(33,35,36,.3);border-radius:50%;background:transparent;cursor:pointer}
+.menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:16px;padding:calc(12px + env(safe-area-inset-top)) 20px calc(24px + env(safe-area-inset-bottom));background:var(--dark);color:#fff;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s;overflow:auto}
+.menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
+.menu .top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
+.menu .top img{height:22px;width:auto;display:block}
+.menu .top .menu-btn{display:grid;border-color:rgba(255,255,255,.4);color:#fff}
+.menu ol{list-style:none;margin:auto 0;padding:0}
+.menu ol button{display:flex;align-items:baseline;gap:16px;width:100%;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;text-align:left;cursor:pointer}
+.menu ol .n{width:28px;font:500 13px Poppins,sans-serif;color:#FF6F98}
+.menu ol .e{font:600 28px/1.2 Poppins,sans-serif}
+.menu ol .k{margin-left:auto;font-size:14px;color:rgba(255,255,255,.6)}
+.menu ol button[aria-current="true"] .e{color:var(--accent)}
+.menu .btn{width:100%;min-height:54px}
+
+/* ---------- stacked layout (tablet / mobile) ---------- */
+@media (max-width: 960px){
+  body{font-size:16px}
+  header{padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
+  header nav,header > .btn{display:none}
+  header .menu-btn{display:grid}
+  main{display:grid;grid-template-rows:auto minmax(0,1fr)}
+  .stage{position:relative;inset:auto;height:min(40vh,86vw);min-height:230px}
+  @supports (height:100dvh){.stage{height:min(40dvh,86vw)}}
+  .plate{position:static;width:auto;max-height:none;min-height:0;gap:14px;padding:14px 20px 22px;border:0;border-top:1px solid var(--line);border-radius:0;box-shadow:none;background:var(--bg)}
+  .plate-head{padding-bottom:10px}
+  .plate-head b{font-size:24px}
+  .plate h1,.plate h2{font-size:clamp(25px,6.6vw,34px)}
+  .badge{right:12px;top:auto;bottom:8px;font-size:11px}
+  .hint{right:auto;left:12px;bottom:8px;font-size:0;gap:0}
+  .hint .drag{width:36px;height:36px}
+  .note{right:12px;left:12px;bottom:10px;width:auto}
+  .hs,.hs.flip{padding:0;font-size:0;gap:0;background:transparent;box-shadow:none;transform:translateZ(var(--z,8px)) scale(var(--ik)) translate(-22px,-50%)}
+  .hs::before,.hs.flip::before{width:18px;height:18px;margin:0 13px;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,6,12,.35);animation:none}
+  .hs:hover,.hs[aria-pressed="true"]{background:transparent}
+  .hs[aria-pressed="true"]::before{background:var(--ink)}
+  .bar{gap:12px;padding:10px 20px calc(12px + env(safe-area-inset-bottom))}
+  .counter{min-width:64px}
+  .counter b{font-size:26px}
+  .guide-t{display:none}
+  .plan button span{display:none}
+  .plan button{padding:0}
+  .arrows button{width:48px;height:48px}
+}
+@media (min-width: 600px) and (max-width: 960px){
+  .stage{height:min(48vh,70vw)}
+  @supports (height:100dvh){.stage{height:min(48dvh,70vw)}}
+}
+@media (max-width: 420px){
+  .addr div{grid-template-columns:96px 1fr}
+}
+@media (prefers-reduced-motion: reduce){
+  .hs::before,.hint .drag{animation:none}
+  .plate > *{animation:none}
+  .note,.menu{transition:none}
+}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <a class="logo" href="#" aria-label="VISIT 홈" data-go="0"><img src="./assets/logo.png" alt="VISIT"></a>
+    <nav class="en" aria-label="주 메뉴">
+      <a href="#" data-go="1">Business</a>
+      <a href="#" data-go="2">Service</a>
+      <a href="#" data-go="3">Tech</a>
+      <a href="#" data-go="5">News</a>
+      <a href="#" data-go="6">Contact</a>
+    </nav>
+    <a class="btn" href="#" data-go="6">문의하기</a>
+    <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
+  </header>
+
+  <main id="main">
+    <div class="stage" id="stage" role="group" aria-label="옆으로 걸어가며 보는 쇼룸. 좌우 화살표 키, 드래그, 휠로 부스를 이동합니다.">
+      <div class="scene" id="scene"><div class="hall" id="hall"></div></div>
+      <span class="badge">디자인 시안 · 링크는 연결되어 있지 않습니다</span>
+      <div class="hint"><span class="drag" aria-hidden="true"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M3 12h18"/></svg></span>옆으로 드래그해서 쇼룸을 걸어보세요</div>
+      <div class="note" id="note" role="status"><button type="button" aria-label="닫기" id="noteClose">×</button><h3></h3><p></p></div>
+    </div>
+    <section class="plate" id="plate" aria-live="polite"></section>
+  </main>
+
+  <footer class="bar">
+    <div class="counter" aria-label="현재 부스"><b id="cnt">01</b><span>/ 07</span></div>
+    <nav class="guide" aria-label="전시 안내도">
+      <span class="guide-t">전시 안내도</span>
+      <div class="plan en" id="plan"><i class="you" id="you" aria-hidden="true"></i></div>
+    </nav>
+    <div class="arrows">
+      <button type="button" id="prev" aria-label="이전"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <button type="button" id="next" class="next" aria-label="다음"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+    </div>
+  </footer>
+
+  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+    <div class="top"><img src="./assets/logo-white.svg" alt="VISIT"><button type="button" class="menu-btn" id="menuClose" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <ol id="menuList"></ol>
+    <a class="btn" href="#" data-go="6">문의하기</a>
+  </div>
+</div>
+
+<script>
+(() => {
+  const qs = new URLSearchParams(location.search);
+  const accentParam = qs.get('accent');
+  if (accentParam && /^[0-9a-fA-F]{6}$/.test(accentParam)) document.documentElement.style.setProperty('--accent', '#' + accentParam);
+
+  /* ---------- hall geometry (design units) ---------- */
+  const PITCH = 1800, CX = 900, FLOOR = 560, SCENE_H = 760, ZONE_W = 960;
+  const A = './assets/';
+  const hall = document.getElementById('hall');
+  const booths = [];
+
+  function el(parent, cls, css, html) {
+    const d = document.createElement('div');
+    if (cls) d.className = cls;
+    if (css) d.style.cssText = css;
+    if (html) d.innerHTML = html;
+    parent.appendChild(d);
+    return d;
+  }
+  /* flat piece parallel to the wall: x = left edge from booth centre, y = top, z = distance from wall */
+  function put(b, cls, x, y, w, h, z, html, css) {
+    return el(b, cls, `left:${CX + x}px;top:${y}px;${w ? `width:${w}px;` : ''}${h ? `height:${h}px;` : ''}transform:translateZ(${z}px);${css || ''}`, html);
+  }
+  function shade(hex, f) {
+    const n = parseInt(hex.slice(1), 16);
+    const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
+    return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
+  }
+  /* cuboid: x = centre, z = centre depth, y = lift above floor */
+  function box(b, o) {
+    const { x = 0, z = 0, y = 0, w, d, h, c = '#FFFFFF' } = o;
+    const top = FLOOR - y - h, left = CX + x - w / 2;
+    const edge = 'box-shadow:inset 0 0 0 1px rgba(33,35,36,.05);';
+    return {
+      front: el(b, 'f', `left:${left}px;top:${top}px;width:${w}px;height:${h}px;transform:translateZ(${z + d / 2}px);background:linear-gradient(180deg,${shade(c, .985)},${shade(c, .93)});${edge}`),
+      left: el(b, 'f', `left:${CX + x - w / 2 - d / 2}px;top:${top}px;width:${d}px;height:${h}px;transform:translateZ(${z}px) rotateY(-90deg);background:${shade(c, .86)};${edge}`),
+      right: el(b, 'f', `left:${CX + x + w / 2 - d / 2}px;top:${top}px;width:${d}px;height:${h}px;transform:translateZ(${z}px) rotateY(90deg);background:${shade(c, .86)};${edge}`),
+      top: el(b, 'f', `left:${left}px;top:${top - d / 2}px;width:${w}px;height:${d}px;transform:translateZ(${z}px) rotateX(90deg);background:${o.top || c};${edge}`),
+    };
+  }
+  function shadow(b, x, z, w, d) {
+    el(b._fl, 'sh', `left:${CX + x - w / 2}px;top:${z - d / 2}px;width:${w}px;height:${d}px`);
+  }
+  function refl(b, x, w, img, depth) {
+    el(b._fl, 'refl', `left:${CX + x}px;width:${w}px;height:${(depth || 220) * 2.4}px;${img ? `background-image:url(${A}${img})` : 'background:#3a3d40;opacity:.07'}`);
+  }
+  function frame(b, x, y, w, h, img, pos, mat) {
+    const f = put(b, 'frame' + (mat ? ' mat' : ''), x, y, w, h, 4, img ? `<div class="pic" style="background-image:url(${A}${img});${pos || ''}"></div>` : '');
+    return f;
+  }
+  const notes = [];
+  function hotspot(b, x, y, z, label, title, text, flip) {
+    const btn = document.createElement('button');
+    btn.style.cssText = `left:${CX + x}px;top:${y}px;--z:${z + 6}px`;
+    btn.type = 'button'; btn.className = 'hs' + (flip ? ' flip' : ''); btn.textContent = label;
+    btn.setAttribute('aria-pressed', 'false');
+    btn.addEventListener('click', () => {
+      if (b._i !== idx) { go(b._i); return; }
+      showNote(btn, title, text);
+    });
+    b.appendChild(btn);
+    b._hs.push(btn);
+  }
+
+  /* ---------- shell: wall, floor, partition fin, track lights ---------- */
+  const NAMES = ['Lobby', 'Business', 'Service', 'Tech', 'Growth', 'News', 'Contact'];
+  for (let i = -1; i <= 7; i++) {
+    const b = el(hall, 'booth', `left:${i * PITCH}px`);
+    b._i = i; b._hs = [];
+    el(b, 'wall');
+    b._fl = el(b, 'fl');
+    if (i >= 0) el(b, 'fin', `left:-160px;top:-500px;width:320px;height:1060px;transform:translateZ(160px) rotateY(90deg)`);
+    if (i >= 0 && i < 7) {
+      put(b, 'track', -CX, 56, PITCH + 1, 7, 300);
+      [-300, 0, 300].forEach(x => put(b, 'lamp', x - 11, 63, 0, 0, 300));
+      put(b, 'sign', -430, 100, 0, 0, 2, `<i></i><b>${String(i + 1).padStart(2, '0')}</b>${NAMES[i].toUpperCase()}`);
+    }
+    booths.push(b);
+  }
+  const B = i => booths[i + 1];
+
+  /* ---------- 01 Lobby ---------- */
+  (() => {
+    const b = B(0);
+    put(b, '', -430, 132, 180, 39, 2, `<img src="${A}logo.png" alt="" style="display:block;width:100%;height:auto">`);
+    put(b, 'letter', -70, 146, 0, 0, 2, '360 SPATIAL WEB', 'font:500 14px/1 Poppins,sans-serif;letter-spacing:.3em;color:#63676A;width:290px;text-align:right');
+    frame(b, -430, 196, 650, 250, 'camping.jpg', 'background-size:116% auto;background-position:40% 44%');
+    refl(b, -430, 650, 'camping.jpg', 240);
+    box(b, { x: 322, z: 230, w: 150, d: 150, h: 150 });
+    shadow(b, 322, 240, 260, 240);
+    put(b, 'globe', 322 - 62, FLOOR - 150 - 132, 124, 124, 230, '', `background-image:url(${A}gym.jpg)`);
+    hotspot(b, -400, 446, 8, '360 파노라마', '촬영한 장면이 공간이 됩니다', '벽에 걸린 사진은 한 번에 촬영한 360도 파노라마입니다. 이 한 장이 둘러볼 수 있는 공간이 됩니다.');
+    hotspot(b, 350, 262, 236, '360 스피어', '걸음이 닿는 곳을 360도로', '스마트폰이나 360 카메라로 촬영한 이미지가 실내외 공간 정보의 출발점입니다.', true);
+  })();
+
+  /* ---------- 02 Business ---------- */
+  (() => {
+    const b = B(1);
+    const map = `<svg viewBox="0 0 440 300" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <rect width="440" height="300" fill="#F1EFEA"/>
+      <path d="M-10 210 C 80 170 150 250 250 215 S 400 150 460 170 L460 320 L-10 320Z" fill="#DDE6EA"/>
+      <g fill="#E3DFD7"><rect x="30" y="28" width="86" height="54" rx="3"/><rect x="134" y="28" width="60" height="54" rx="3"/><rect x="30" y="100" width="54" height="62" rx="3"/><rect x="102" y="100" width="92" height="62" rx="3"/><rect x="232" y="24" width="74" height="78" rx="3"/><rect x="324" y="24" width="88" height="46" rx="3"/><rect x="324" y="88" width="88" height="52" rx="3"/><rect x="232" y="120" width="74" height="40" rx="3"/></g>
+      <g stroke="#fff" stroke-width="9" fill="none" stroke-linecap="round"><path d="M-10 91H450M213 -10V200M16 -10V190M-10 176 C 90 150 200 190 300 172 S 420 130 460 136"/></g>
+      <path d="M70 132 L70 91 L213 91 L213 60 L268 60" fill="none" stroke="var(--accent)" stroke-width="3" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <g><circle cx="70" cy="132" r="16" fill="var(--accent)" opacity=".16"/><circle cx="70" cy="132" r="7" fill="var(--accent)"/><rect x="84" y="121" width="46" height="22" rx="11" fill="#212324"/><text x="107" y="136" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif">실내</text></g>
+      <g><circle cx="268" cy="60" r="16" fill="var(--accent)" opacity=".16"/><circle cx="268" cy="60" r="7" fill="var(--accent)"/><rect x="282" y="49" width="46" height="22" rx="11" fill="#212324"/><text x="305" y="64" font-size="12" font-weight="700" fill="#fff" text-anchor="middle" font-family="Pretendard Variable,Pretendard,sans-serif">실외</text></g>
+      <g><circle cx="356" cy="236" r="5" fill="#212324"/><circle cx="150" cy="250" r="5" fill="#212324"/></g>
+    </svg>`;
+    put(b, 'frame mat', -430, 136, 470, 330, 4, map);
+    refl(b, -430, 470, null, 200);
+    frame(b, 80, 136, 350, 180, 'roundpic_7.jpg', '', true);
+    box(b, { x: 235, z: 230, w: 290, d: 190, h: 96 });
+    shadow(b, 235, 240, 420, 300);
+    box(b, { x: 150, z: 210, y: 96, w: 60, d: 60, h: 74, c: '#D9D6D0' });
+    box(b, { x: 242, z: 250, y: 96, w: 80, d: 56, h: 40, c: '#2B2D2F' });
+    box(b, { x: 325, z: 205, y: 96, w: 58, d: 58, h: 104, c: '#E9E7E3', top: 'var(--accent)' });
+    hotspot(b, -390, 430, 8, '공간정보', '공간과 데이터가 만나다', '실내와 실외의 경계를 허물고, 공간에 다양한 데이터를 연결해 새로운 가치를 만듭니다.');
+    hotspot(b, 110, 316, 8, '360 공간 뷰', '공간 위에 얹는 정보', '360도 공간 안의 지점에 상품·안내 같은 정보를 연결한 화면 예시입니다.');
+    hotspot(b, 150, 500, 330, '지도 제작 플랫폼', '누구나 만드는 지도', '촬영부터 지도 제작까지 한 플랫폼에서 이어지도록 돕습니다.');
+  })();
+
+  /* ---------- 03 Service ---------- */
+  (() => {
+    const b = B(2);
+    put(b, 'letter', 140, 100, 0, 0, 2, 'ROUNDPIC', 'font:600 14px/1 Poppins,sans-serif;letter-spacing:.3em;color:#63676A;width:290px;text-align:right');
+    box(b, { x: 0, z: 60, y: FLOOR - 436, w: 880, d: 120, h: 14 });
+    el(b._fl, 'sh', `left:${CX - 470}px;top:0;width:940px;height:150px;opacity:.5`);
+    put(b, 'card', -410, 164, 186, 258, 70, '', `background-image:url(${A}roundpic_6_1.png);transform:translateZ(70px) rotateY(9deg)`);
+    put(b, '', -160, 122, 320, 300, 70, `<img src="${A}roundpic_1.png" alt="" style="display:block;width:100%;height:auto;filter:drop-shadow(0 16px 14px rgba(0,6,12,.25))">`);
+    put(b, 'card', 224, 164, 186, 258, 70, '', `background-image:url(${A}roundpic_6_2.png);transform:translateZ(70px) rotateY(-9deg)`);
+    ['KOREA', 'SINGAPORE', 'THAILAND'].forEach((n, k) => put(b, 'plq', -410 + k * 236, 474, 212, 44, 3, n));
+    hotspot(b, -170, 150, 80, '라운드픽', '스마트폰 하나로 360VR 촬영', '전용 장비 없이 스마트폰만으로 누구나 360VR 콘텐츠를 만들 수 있는 서비스입니다.');
+    hotspot(b, -396, 396, 90, '앱 화면', '촬영한 360 이미지를 고르는 화면', '라운드픽 앱 화면 예시입니다. 촬영한 360 이미지를 선택해 콘텐츠로 올립니다.');
+    hotspot(b, 326, 496, 8, '3개국 런칭', '한국 · 싱가포르 · 태국', '세 나라에 서비스를 런칭했고 다국어를 지원합니다.');
+  })();
+
+  /* ---------- 04 Tech ---------- */
+  (() => {
+    const b = B(3);
+    for (let r = 0; r < 4; r++) for (let c = 0; c < 7; c++) put(b, 'cert', -430 + c * 66, 136 + r * 82, 52, 68, 3);
+    frame(b, 70, 136, 360, 270, 'adtag.jpg', 'background-position:50% 40%');
+    refl(b, 70, 360, 'adtag.jpg', 200);
+    box(b, { x: 300, z: 250, w: 130, d: 130, h: 78 });
+    shadow(b, 300, 260, 240, 220);
+    const core = box(b, { x: 300, z: 250, y: 78, w: 70, d: 70, h: 70, c: '#2B2D2F', top: 'var(--accent)' });
+    core.front.style.background = 'repeating-linear-gradient(180deg,transparent 0 12px,rgba(255,255,255,.1) 12px 14px),#2B2D2F';
+    hotspot(b, -420, 484, 8, '특허 28개', '국내외 기술 특허 등록', '벽에 걸린 액자 28개가 등록 특허 수입니다. Google Map 공식 Provider이기도 합니다.');
+    hotspot(b, 100, 408, 8, 'AD TAG', '공간 속 태그 기술', '360 공간 안의 지점에 영상과 정보를 연결하는 태그 화면 예시입니다.');
+    hotspot(b, 322, 522, 316, 'AI · 360VR 연구', '기업부설연구소', '전문 연구개발자들이 AI와 360 VR 기술을 개발하고 있습니다.', true);
+  })();
+
+  /* ---------- 05 Growth ---------- */
+  (() => {
+    const b = B(4);
+    const figs = [
+      [-430, 146, '누적 콘텐츠 · 2026 Q1', '1,219<small>만건</small>', ''],
+      [-40, 146, '누적 투자금액', '11<small>억+</small>', ''],
+      [-430, 300, '작년도 대비 성장률', '130<small>%</small>', ''],
+      [-40, 300, '국내 민간 지도 공급', '최초', 'ko'],
+    ];
+    figs.forEach(([x, y, dt, dd, cls]) => put(b, 'fig', x, y, 0, 0, 2, `<dl style="margin:0"><dt>${dt}</dt><dd class="${cls}">${dd}</dd></dl>`));
+    put(b, '', -430, 120, 860, 400, 3, `<svg viewBox="0 0 860 400" width="860" height="400" aria-hidden="true" style="display:block;overflow:visible">
+      <defs><linearGradient id="gA" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="var(--accent)" stop-opacity="0"/><stop offset=".35" stop-color="var(--accent)" stop-opacity=".55"/><stop offset="1" stop-color="var(--accent)"/></linearGradient></defs>
+      <path d="M0 384 H860" stroke="rgba(33,35,36,.16)" stroke-width="1"/>
+      <path d="M10 372 C 430 372 640 330 790 62" fill="none" stroke="url(#gA)" stroke-width="12" stroke-linecap="round"/>
+      <path d="M760 44 L812 18 L818 78 Z" fill="var(--accent)" stroke="var(--accent)" stroke-width="6" stroke-linejoin="round"/>
+    </svg>`, 'pointer-events:none');
+    box(b, { x: -120, z: 300, w: 440, d: 110, h: 50 });
+    shadow(b, -120, 310, 580, 200);
+    hotspot(b, 270, 330, 8, '성장률 130%', '작년 대비 130% 성장', '화살표는 실제 수치의 비율이 아닌 성장 방향을 나타내는 상징입니다.');
+    hotspot(b, -130, 250, 8, '1,219만건', '누적 콘텐츠 1,219만건', '2026년 1분기 기준 누적 콘텐츠 수입니다.');
+  })();
+
+  /* ---------- 06 News ---------- */
+  (() => {
+    const b = B(5);
+    const items = [
+      ['2026.11.20', '비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결', 'news_69.jpg'],
+      ['2026.11.06', '싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여', 'news_68.jpg'],
+      ['2026.09.08', '강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약', null],
+    ];
+    items.forEach(([date, title, img], k) => {
+      const x = -430 + k * 300;
+      put(b, 'poster', x, 136, 260, 340, 4, `${img ? `<div class="ph" style="background-image:url(${A}${img})"></div>` : `<div class="ph type">SERIES A</div>`}<div class="tx"><span>${date}</span><b>${title}</b></div>`);
+      refl(b, x, 260, img, 180);
+    });
+    hotspot(b, -404, 446, 8, '11.20 MOU', '싱가포르 MANMANHAN과 MOU', '싱가포르 전시 디자인 기업 MANMANHAN과 업무협약을 체결했습니다.');
+    hotspot(b, -104, 446, 8, 'ITB Asia 2026', '싱가포르 ‘ITB Asia 2026’ 참가', '360VR·로봇 기반 공간정보 기술을 선보였습니다.');
+    hotspot(b, 196, 446, 8, '시리즈A', '시리즈A 투자 계약', '강원대기술지주, 트리거투자파트너스 등과 시리즈A 투자 계약을 맺었습니다.');
+  })();
+
+  /* ---------- 07 Contact ---------- */
+  (() => {
+    const b = B(6);
+    put(b, 'letter', -432, 138, 0, 0, 2, 'info@visitinc.kr', 'font:600 82px/1 Poppins,sans-serif;letter-spacing:-.02em');
+    const off = [['본사', '강원특별자치도 원주시 지정면 신평석화로 236-1, 1동'], ['기업부설연구소', '서울 영등포구 여의대로 8, A2002호'], ['싱가폴 법인', '1 Raffles Place, #20-02 One Raffles Place, Singapore']];
+    off.forEach(([n, a], k) => put(b, 'office', -430 + k * 295, 262, 270, 112, 3, `<strong>${n}</strong>${a}`));
+    const desk = box(b, { x: 0, z: 240, w: 720, d: 150, h: 116 });
+    desk.front.innerHTML = `<i style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent)"></i><img src="${A}logo.png" alt="" style="position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%)">`;
+    shadow(b, 0, 250, 900, 260);
+    hotspot(b, 300, 180, 8, '메일 문의', '무엇이든 물어보세요', '도입 상담, 제휴, 채용 문의 모두 메일이나 1:1 문의로 받습니다.');
+    hotspot(b, -400, 396, 8, '오피스 3곳', '원주 · 서울 · 싱가포르', '본사는 원주, 기업부설연구소는 서울, 해외 법인은 싱가포르에 있습니다.');
+  })();
+
+  /* ---------- copy ---------- */
+  const SECTIONS = [
+    { en: 'Lobby', html: `
+      <p class="eyebrow en"><i></i>360 Spatial Web</p>
+      <h1>당신의 모든 이동이 <br>정보가 되는 곳, <em>VISIT</em></h1>
+      <p class="body">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
+      <div class="row"><a class="btn pill" href="#"><b>360VR</b> 서비스 보러가기</a><a class="btn ghost" href="#" data-go="1">쇼룸 둘러보기</a></div>` },
+    { en: 'Business', html: `
+      <p class="eyebrow en"><i></i>Business</p>
+      <h2>공간과 데이터가 <br>만나다.</h2>
+      <p class="body">비지트는 공간을 다양한 데이터와 연계하여 새로운 공간정보의 가치를 창출해 내고자 합니다. 실내와 실외, 공간에 대한 경계를 허물어 다양한 정보를 제공할 수 있도록 도와주는 지도 제작 플랫폼을 제공합니다.</p>
+      <div class="row"><a class="btn" href="#">더보기</a></div>` },
+    { en: 'Service', html: `
+      <p class="eyebrow en"><i></i>Service</p>
+      <h2>스마트폰만으로 제작 가능한 <br>지도 제작 플랫폼</h2>
+      <p class="body">스마트폰 하나만으로 누구나 360VR 촬영이 가능한 ‘라운드픽’ 서비스를 제공합니다. 한국, 싱가포르, 태국 3개국에 서비스를 런칭하였으며 다국어를 지원합니다.</p>
+      <ul class="chips en"><li>KOREA</li><li>SINGAPORE</li><li>THAILAND</li></ul>
+      <div class="row"><a class="btn" href="#">더보기</a></div>` },
+    { en: 'Tech', html: `
+      <p class="eyebrow en"><i></i>Tech</p>
+      <h2>특허 개발과 기술 확보를 위한 <br>끊임없는 노력</h2>
+      <p class="body">국내외 특허를 다량 보유하고 있는 비지트는 기업부설연구소의 전문 연구개발자들과 함께 AI 및 360 VR 기술을 개발하고 있습니다.</p>
+      <div class="stat"><strong>28<small>개</small></strong><span>국내외 기술 특허 등록 · Google Map 공식 Provider</span></div>
+      <div class="row"><a class="btn" href="#">더보기</a></div>` },
+    { en: 'Growth', html: `
+      <p class="eyebrow en"><i></i>Growth</p>
+      <h2>우리는 매일 <br>새로운 내일을 만들어갑니다.</h2>
+      <dl class="stats">
+        <div><dt>누적 콘텐츠 · 2026 Q1</dt><dd>1,219<small>만건</small></dd></div>
+        <div><dt>누적 투자금액</dt><dd>11<small>억+</small></dd></div>
+        <div><dt>작년도 대비 성장률</dt><dd>130<small>%</small></dd></div>
+        <div><dt>국내 민간 지도 공급</dt><dd>최초</dd></div>
+      </dl>` },
+    { en: 'News', html: `
+      <p class="eyebrow en"><i></i>News</p>
+      <h2>VISIT의 최신 소식을 <br>공유합니다.</h2>
+      <ul class="news">
+        <li><a href="#"><span class="en">2026.11.20</span><b>비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</b></a></li>
+        <li><a href="#"><span class="en">2026.11.06</span><b>싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</b></a></li>
+        <li><a href="#"><span class="en">2026.09.08</span><b>강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</b></a></li>
+      </ul>
+      <div class="row"><a class="btn" href="#">더보기</a></div>` },
+    { en: 'Contact', html: `
+      <p class="eyebrow en"><i></i>Contact</p>
+      <p class="mail en"><a href="#">info@visitinc.kr</a></p>
+      <div class="row"><a class="btn" href="#">1:1 문의하기</a><a class="btn ghost" href="#">360VR 서비스 보러가기</a></div>
+      <div class="addr">
+        <div><strong>본사</strong><span>강원특별자치도 원주시 지정면 신평석화로 236-1, 1동</span></div>
+        <div><strong>기업부설연구소</strong><span>서울 영등포구 여의대로 8, A2002호</span></div>
+        <div><strong>싱가폴 법인</strong><span>1 Raffles Place, #20-02 One Raffles Place, Singapore</span></div>
+      </div>` },
+  ];
+  const KO = ['로비', '비즈니스', '서비스', '기술', '성장', '뉴스', '문의'];
+  const N = SECTIONS.length;
+
+  /* ---------- state ---------- */
+  const stage = document.getElementById('stage'), scene = document.getElementById('scene'), main = document.getElementById('main');
+  const plate = document.getElementById('plate'), cnt = document.getElementById('cnt'), plan = document.getElementById('plan'), you = document.getElementById('you');
+  const note = document.getElementById('note');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const stacked = matchMedia('(max-width: 960px)');
+  let idx = -1, pos = 0, k = 1, viewW = 1440, cx = 720;
+  let anim = null, raf = 0, activeHs = null;
+  let down = false, dragging = false, justDragged = false, startX = 0, startY = 0, startPos = 0;
+
+  /* floor guide */
+  const planBtns = SECTIONS.map((s, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML = `<b>${String(i + 1).padStart(2, '0')}</b><span>${s.en}</span>`;
+    b.setAttribute('aria-label', `${i + 1}번 부스 ${s.en} · ${KO[i]}`);
+    b.addEventListener('click', () => go(i));
+    plan.insertBefore(b, you);
+    return b;
+  });
+
+  /* mobile full-screen menu */
+  const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn'), menuList = document.getElementById('menuList');
+  SECTIONS.forEach((s, i) => {
+    const li = document.createElement('li');
+    li.innerHTML = `<button type="button"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="e">${s.en}</span><span class="k">${KO[i]}</span></button>`;
+    li.firstChild.addEventListener('click', () => go(i));
+    menuList.appendChild(li);
+  });
+  function setMenu(open) {
+    const was = menu.classList.contains('open');
+    menu.classList.toggle('open', open);
+    menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    if (open) document.getElementById('menuClose').focus();
+    else if (was && document.activeElement && menu.contains(document.activeElement)) menuBtn.focus();
+  }
+  menuBtn.addEventListener('click', () => setMenu(true));
+  document.getElementById('menuClose').addEventListener('click', () => setMenu(false));
+
+  /* notes */
+  function hideNote() {
+    note.classList.remove('show');
+    if (activeHs) { activeHs.setAttribute('aria-pressed', 'false'); activeHs = null; }
+  }
+  function showNote(btn, title, text) {
+    if (activeHs === btn) return hideNote();
+    hideNote();
+    activeHs = btn; btn.setAttribute('aria-pressed', 'true');
+    note.querySelector('h3').textContent = title;
+    note.querySelector('p').textContent = text;
+    note.classList.add('show');
+    stage.classList.add('touched');
+  }
+  document.getElementById('noteClose').addEventListener('click', hideNote);
+
+  /* ---------- camera ---------- */
+  function render() {
+    const tx = cx - (pos * PITCH + CX);
+    hall.style.transform = `translate3d(${tx.toFixed(1)}px,0,0)`;
+    you.style.left = (Math.max(0, Math.min(N - 1, pos)) + 0.5) / N * 100 + '%';
+    const reach = viewW / 2 + 1500;
+    for (const b of booths) {
+      const off = Math.abs(b._i * PITCH + CX + tx - viewW / 2) > reach;
+      if (off !== b._off) { b._off = off; b.classList.toggle('off', off); }
+    }
+  }
+  function layout() {
+    const W = stage.clientWidth, H = stage.clientHeight;
+    if (!W || !H) return;
+    let left = 0;
+    if (!stacked.matches) left = plate.offsetLeft + plate.offsetWidth;
+    const avail = W - left - (left ? 40 : 0);
+    k = Math.max(0.2, Math.min(H / SCENE_H, avail / (left ? ZONE_W : 980)));
+    viewW = W / k;
+    cx = (left + (W - left) / 2) / k;
+    const top = Math.max(0, (H - SCENE_H * k) * 0.4);
+    scene.style.width = viewW + 'px';
+    scene.style.perspectiveOrigin = `${cx.toFixed(1)}px 200px`;
+    scene.style.transform = `translate(0,${top.toFixed(1)}px) scale(${k.toFixed(4)})`;
+    document.documentElement.style.setProperty('--ik', (1 / k).toFixed(3));
+    render();
+  }
+  function setActive(i) {
+    if (i === idx) return;
+    idx = i;
+    const num = String(idx + 1).padStart(2, '0');
+    plate.innerHTML = `<p class="plate-head"><b class="en">${num}<small>/ 07</small></b><span>${SECTIONS[idx].en} · ${KO[idx]}</span></p>` + SECTIONS[idx].html;
+    plate.scrollTop = 0;
+    cnt.textContent = num;
+    planBtns.forEach((b, n) => b.setAttribute('aria-current', n === idx ? 'true' : 'false'));
+    [...menuList.children].forEach((li, n) => li.firstChild.setAttribute('aria-current', n === idx ? 'true' : 'false'));
+    booths.forEach(b => b._hs.forEach(h => { h.tabIndex = b._i === idx ? 0 : -1; }));
+    hideNote();
+  }
+  const ease = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  function tick(now) {
+    raf = 0;
+    if (!anim) return;
+    const t = Math.min(1, (now - anim.t0) / anim.dur);
+    pos = anim.from + (anim.to - anim.from) * ease(t);
+    render();
+    if (t < 1) raf = requestAnimationFrame(tick); else anim = null;
+  }
+  function go(i, instant) {
+    const to = ((i % N) + N) % N;
+    setMenu(false);
+    setActive(to);
+    if (instant || reduce) { anim = null; pos = to; render(); return; }
+    const dist = Math.abs(to - pos);
+    if (dist < 0.001) { pos = to; render(); return; }
+    anim = { from: pos, to, t0: performance.now(), dur: Math.min(1500, 650 + dist * 220) };
+    if (!raf) raf = requestAnimationFrame(tick);
+  }
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx + 1));
+  document.addEventListener('click', e => {
+    if (justDragged) { e.preventDefault(); e.stopPropagation(); return; }
+    const a = e.target.closest('[data-go]');
+    if (a) { e.preventDefault(); go(+a.dataset.go); }
+    else if (e.target.closest('a[href="#"]')) e.preventDefault();
+  }, true);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') { hideNote(); setMenu(false); return; }
+    if (menu.classList.contains('open')) return;
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(idx + 1); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); go(idx - 1); }
+  });
+
+  /* wheel: one booth per gesture */
+  let wheelAcc = 0, wheelLock = 0, wheelT = 0;
+  main.addEventListener('wheel', e => {
+    if (plate.contains(e.target) && plate.scrollHeight > plate.clientHeight + 1) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelLock) return;
+    if (now - wheelT > 300) wheelAcc = 0;
+    wheelT = now;
+    wheelAcc += Math.abs(e.deltaX) > Math.abs(e.deltaY) ? e.deltaX : e.deltaY;
+    if (Math.abs(wheelAcc) > 60) { go(idx + (wheelAcc > 0 ? 1 : -1)); wheelAcc = 0; wheelLock = now + 900; stage.classList.add('touched'); }
+  }, { passive: false });
+
+  /* drag the hall sideways: free pan, then snap */
+  stage.addEventListener('pointerdown', e => {
+    if (e.button || note.contains(e.target)) return;
+    down = true; dragging = false; startX = e.clientX; startY = e.clientY; startPos = pos;
+  });
+  window.addEventListener('pointermove', e => {
+    if (!down) return;
+    const dx = e.clientX - startX, dy = e.clientY - startY;
+    if (!dragging) {
+      if (Math.abs(dx) < 6 || Math.abs(dx) < Math.abs(dy)) return;
+      dragging = true; anim = null; startPos = pos; startX = e.clientX;
+      stage.classList.add('dragging', 'touched');
+      return;
+    }
+    pos = Math.max(-0.3, Math.min(N - 0.7, startPos - dx / (PITCH * k)));
+    render();
+  });
+  function endDrag() {
+    if (!down) return;
+    down = false;
+    if (!dragging) return;
+    dragging = false;
+    stage.classList.remove('dragging');
+    justDragged = true; setTimeout(() => { justDragged = false; }, 0);
+    const d = pos - idx;
+    let to = Math.round(pos);
+    if (to === idx && Math.abs(d) > 0.1) to = idx + (d > 0 ? 1 : -1);
+    to = Math.max(0, Math.min(N - 1, to));
+    go(to);
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  stage.addEventListener('dragstart', e => e.preventDefault());
+
+  /* touch: swipe the copy area left / right */
+  let sx = 0, sy = 0;
+  plate.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  plate.addEventListener('touchend', e => {
+    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(idx + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  /* ---------- init ---------- */
+  const s0 = parseInt(qs.get('s'), 10);
+  go(s0 >= 1 && s0 <= N ? s0 - 1 : 0, true);
+  layout();
+  new ResizeObserver(layout).observe(main);
+  if (stacked.addEventListener) stacked.addEventListener('change', layout);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(layout);
+})();
+</script>
+</body>
+</html>
