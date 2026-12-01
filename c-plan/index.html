@@ -2,194 +2,178 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<title>VISIT 메인 C안 — 돌려보는 공간 디오라마</title>
+<title>VISIT 메인 C안 — 화면을 감싸는 360 공간</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600&family=Noto+Sans+KR:wght@400;500;700&display=swap">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
-:root{
-  --bg:#F5F3EF; --ink:#212324; --sub:#63676A; --line:rgba(33,35,36,.14);
-  --accent:#FF004D; --accent-text:#D6003F; --dark:#00060C;
-  --wall:#ECE8E1; --floor:#E3DED5;
-}
+:root{--ink:#212324;--accent:#FF004D;--dark:#00060C;--sub:rgba(255,255,255,.84);--line:rgba(255,255,255,.26)}
 *{box-sizing:border-box}
 html,body{height:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;font-size:17px;line-height:1.65;overflow:hidden;-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--dark);color:#fff;font-family:'Pretendard Variable',Pretendard,'Noto Sans KR',sans-serif;font-size:17px;line-height:1.65;overflow:hidden;-webkit-font-smoothing:antialiased}
+@supports (height:100dvh){body{height:100dvh}}
 a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit}
 .en{font-family:Poppins,sans-serif;font-weight:500}
-:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
 
-.app{position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100%;min-height:0}
+/* the 360 photo fills the whole screen */
+#pano{position:fixed;inset:0;width:100%;height:100%;display:block;background:radial-gradient(120% 90% at 50% 40%,#3a3f45,#0b0f14 70%);cursor:grab;touch-action:none}
+body.dragging #pano{cursor:grabbing}
+.scrim{position:fixed;inset:0;pointer-events:none;transition:opacity .6s;
+  background:
+    linear-gradient(180deg,rgba(0,6,12,.62) 0,rgba(0,6,12,0) 22%),
+    linear-gradient(0deg,rgba(0,6,12,.82) 0,rgba(0,6,12,.3) 34%,rgba(0,6,12,0) 58%),
+    radial-gradient(90% 70% at 50% 46%,rgba(0,6,12,.34),rgba(0,6,12,.1) 70%)}
+.scrim.side{background:linear-gradient(90deg,rgba(0,6,12,.72) 0,rgba(0,6,12,.36) 38%,rgba(0,6,12,0) 66%);opacity:0}
+body:not(.hero) .scrim.side{opacity:1}
+body.explore .scrim{opacity:.35}
+body.explore .scrim.side{opacity:0}
 
-/* header */
+.app{position:relative;display:grid;grid-template-rows:auto 1fr auto;height:100%;pointer-events:none}
+.app a,.app button,.app .tabs{pointer-events:auto}
+
 header{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:18px clamp(20px,4vw,56px)}
 header .logo{display:flex;align-items:center;min-height:44px}
-header .logo img{height:26px;width:auto;display:block}
+header .logo img{height:24px;width:auto;display:block}
 header nav{display:flex;align-items:center;gap:36px;font-size:16px}
-header nav a{padding:10px 0;color:var(--ink)}
-header nav a:hover{color:var(--accent-text)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;border:0;cursor:pointer}
+header nav a{padding:10px 0}
+header nav a:hover{color:#FFA2BE}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:50px;padding:0 24px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;border:0;cursor:pointer}
 .btn:hover{background:#E00044}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(33,35,36,.45)}
-.btn.ghost:hover{background:rgba(33,35,36,.06)}
-.btn.pill{border-radius:999px;background:var(--ink);min-height:52px;padding:0 28px}
-.btn.pill:hover{background:#000}
-.btn.pill b{color:#FF6F98}
+.btn.ghost{background:rgba(0,6,12,.28);border:1px solid rgba(255,255,255,.7);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.btn.ghost:hover{background:rgba(255,255,255,.16)}
+.btn.pill{border-radius:999px;background:#fff;color:var(--ink);min-height:56px;padding:0 30px;font-size:17px}
+.btn.pill:hover{background:#F1F1F1}
+.btn.pill svg{flex:none}
 
-/* main */
-main{display:grid;grid-template-columns:minmax(320px,0.82fr) 1.18fr;min-height:0}
-.copy{display:flex;flex-direction:column;justify-content:center;gap:20px;padding:8px 24px 24px clamp(20px,4vw,56px);min-height:0;overflow:auto}
-.copy > *{animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
-.copy > *:nth-child(2){animation-delay:.05s}
-.copy > *:nth-child(3){animation-delay:.1s}
-.copy > *:nth-child(4){animation-delay:.15s}
-.copy > *:nth-child(5){animation-delay:.2s}
-@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
-.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:600;color:var(--accent-text)}
+main{position:relative;display:flex;flex-direction:column;justify-content:flex-end;gap:28px;min-height:0;padding:8px clamp(20px,4vw,56px) 28px;transition:opacity .45s}
+body.hero main{justify-content:center;align-items:center;text-align:center;padding-bottom:8px}
+body.explore main{opacity:0}
+body.explore main *{pointer-events:none !important}
+.copy{display:flex;flex-direction:column;gap:18px;max-width:600px}
+body.hero .copy{align-items:center;max-width:920px;gap:22px}
+.copy > *{animation:rise .6s cubic-bezier(.2,.8,.2,1) both}
+.copy > *:nth-child(2){animation-delay:.06s}.copy > *:nth-child(3){animation-delay:.12s}.copy > *:nth-child(4){animation-delay:.18s}.copy > *:nth-child(5){animation-delay:.24s}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.eyebrow{display:flex;align-items:center;gap:10px;margin:0;font-size:16px;font-weight:600;color:#FF6F98}
 .eyebrow i{display:block;width:28px;height:2px;background:var(--accent)}
-.copy h1,.copy h2{margin:0;font-size:clamp(30px,3.5vw,54px);line-height:1.24;font-weight:700;letter-spacing:-0.01em;text-wrap:balance;word-break:keep-all}
-.copy h1 em,.copy h2 em{font-style:normal;color:var(--accent)}
-.copy p.body{margin:0;max-width:480px;color:var(--sub);word-break:keep-all}
-@media (max-width:1180px){.copy h1 br,.copy h2 br{display:none}}
+.copy h1{margin:0;font-size:clamp(38px,6.2vw,96px);line-height:1.14;font-weight:700;letter-spacing:-0.02em;word-break:keep-all;text-wrap:balance;text-shadow:0 2px 30px rgba(0,6,12,.45)}
+.copy h2{margin:0;font-size:clamp(30px,3.8vw,58px);line-height:1.22;font-weight:700;letter-spacing:-0.01em;word-break:keep-all;text-wrap:balance;text-shadow:0 2px 24px rgba(0,6,12,.4)}
+.copy h1 em{font-style:normal;color:var(--accent)}
+.copy p.body{margin:0;max-width:520px;color:var(--sub);word-break:keep-all;text-shadow:0 1px 12px rgba(0,6,12,.5)}
+body.hero .copy p.body{font-size:clamp(17px,1.5vw,21px);max-width:620px}
 .row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+body.hero .row{justify-content:center}
+.seg{display:inline-flex;padding:4px;border-radius:999px;background:rgba(0,6,12,.42);border:1px solid var(--line);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px)}
+.seg button{min-height:40px;padding:0 18px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:14px;font-weight:700;color:rgba(255,255,255,.8)}
+.seg button[aria-pressed="true"]{background:#fff;color:var(--ink)}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin:0;padding:0;list-style:none}
-.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:#fff}
-.stat{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.stat strong{font-size:56px;line-height:1;font-weight:700}
-.stat strong small{font-size:24px}
-.stat span{font-size:15px;color:var(--sub)}
-dl.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 28px;margin:0;max-width:460px}
-dl.stats div{padding-top:10px;border-top:1px solid var(--line)}
-dl.stats dt{font-size:14px;color:var(--sub)}
-dl.stats dd{margin:0;font-size:clamp(30px,2.8vw,42px);line-height:1.15;font-weight:700}
-dl.stats dd small{font-size:.5em}
-ul.news{list-style:none;margin:0;padding:0;max-width:500px}
+.chips li{padding:6px 14px;border:1px solid var(--line);border-radius:999px;font-size:13px;letter-spacing:.06em;background:rgba(0,6,12,.3)}
+ul.news{list-style:none;margin:0;padding:0;max-width:540px}
 ul.news li{border-top:1px solid var(--line)}
 ul.news li:last-child{border-bottom:1px solid var(--line)}
 ul.news a{display:flex;flex-direction:column;gap:2px;padding:12px 0}
-ul.news a:hover b{color:var(--accent-text)}
-ul.news span{font-size:13px;color:var(--sub)}
+ul.news a:hover b{color:#FFA2BE}
+ul.news span{font-size:13px;color:rgba(255,255,255,.7)}
 ul.news b{font-weight:500}
-.mail{margin:0;font-size:clamp(28px,3.2vw,48px);line-height:1.2;font-weight:600}
-.mail a:hover{color:var(--accent-text)}
-.addr{display:grid;gap:10px;margin:0;max-width:480px;font-size:15px;color:var(--sub)}
+.mail{margin:0;font-size:clamp(30px,4.2vw,64px);line-height:1.15;font-weight:600}
+.mail a:hover{color:#FFA2BE}
+.addr{display:grid;gap:10px;margin:0;max-width:520px;font-size:15px;color:var(--sub)}
 .addr div{display:grid;grid-template-columns:110px 1fr;gap:10px;padding-top:10px;border-top:1px solid var(--line)}
-.addr strong{color:var(--ink);font-weight:700}
+.addr strong{color:#fff;font-weight:700}
 
-/* stage */
-.stage{position:relative;min-height:0;overflow:hidden;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none}
-.stage.dragging{cursor:grabbing}
-.scene{position:absolute;inset:0;perspective:1900px;perspective-origin:50% 38%}
-.rig,.world,.room,.obj,.grp{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.rig{left:50%;top:66%}
-.world{transform:rotateX(var(--rx,-24deg)) rotateY(var(--ry,-35deg))}
-.f{position:absolute;left:0;top:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
-.p{position:absolute;left:0;top:0}
-.bb{position:absolute;left:0;top:0;width:0;height:0;transform-style:preserve-3d}
-.bb > *{position:absolute;left:0;top:0;transform:translate(-50%,-50%);white-space:nowrap}
-.obj{transition:transform .75s cubic-bezier(.2,.9,.2,1);transition-delay:calc(var(--i,0) * 55ms)}
-.room{transition:visibility 0s}
-.room:not(.on){visibility:hidden;transition:visibility 0s .45s}
-.room:not(.on) .obj{transform:scale3d(.55,.0001,.55);transition-duration:.4s;transition-delay:0s}
-.spin{animation:spin 48s linear infinite}
-@keyframes spin{to{transform:rotateY(360deg)}}
+/* spec row: a few large figures under the copy */
+.specs{display:flex;flex-wrap:wrap;gap:8px clamp(28px,5vw,72px);margin:0}
+body.hero .specs{justify-content:center}
+.specs div{display:flex;flex-direction:column;min-width:96px}
+.specs dt{order:2;font-size:14px;color:rgba(255,255,255,.76)}
+.specs dd{margin:0;font-size:clamp(28px,3vw,44px);line-height:1.15;font-weight:700;font-family:Poppins,'Pretendard Variable',sans-serif}
+.specs dd small{font-size:.5em;font-family:'Pretendard Variable',Pretendard,sans-serif}
 
-.wallface{background:linear-gradient(180deg,#EFEBE4,#E4DFD6);box-shadow:inset 0 0 0 1px rgba(33,35,36,.08)}
-.wallface.alt{background:linear-gradient(180deg,#E6E1D9,#DAD4CA)}
-.wallface::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 54px,rgba(33,35,36,.045) 54px 55px)}
-.floorgrid{background-image:linear-gradient(rgba(33,35,36,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(33,35,36,.07) 1px,transparent 1px);background-size:44px 44px}
-.shadow{background:radial-gradient(closest-side,rgba(0,6,12,.2),rgba(0,6,12,0) 72%)}
+/* hotspots pinned to directions inside the photo */
+#hs{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.hs{position:absolute;left:0;top:0;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px 0 8px;border:0;border-radius:999px;background:rgba(255,255,255,.94);color:var(--ink);box-shadow:0 8px 24px rgba(0,6,12,.3);font-size:14px;font-weight:700;cursor:pointer;pointer-events:auto;white-space:nowrap;will-change:transform}
+.hs::before{content:"";width:14px;height:14px;margin-left:6px;border-radius:50%;background:var(--accent);animation:pulse 2s ease-out infinite}
+.hs:hover{background:var(--ink);color:#fff}
+.hs[hidden]{display:none}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(255,0,77,.55)}100%{box-shadow:0 0 0 12px rgba(255,0,77,0)}}
 
-.tag{display:inline-block;padding:4px 10px;border-radius:999px;background:var(--ink);color:#fff;font:500 12px/1.4 Poppins,'Pretendard Variable',sans-serif;letter-spacing:.04em}
-.tag.red{background:var(--accent)}
-.tag.light{background:#fff;color:var(--ink);box-shadow:0 2px 10px rgba(0,6,12,.14)}
-.dot{width:26px;height:26px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 5px rgba(255,0,77,.18)}
-.num{font:600 34px/1 Poppins,sans-serif;color:var(--ink)}
-.num small{font-size:.5em}
+.hint{position:fixed;left:50%;bottom:112px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.86);pointer-events:none;transition:opacity .4s;white-space:nowrap}
+.hint .drag{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);font:600 13px Poppins,sans-serif;box-shadow:0 8px 22px rgba(255,0,77,.4);animation:nudge 2.4s ease-in-out infinite}
+@keyframes nudge{0%,100%{transform:translateX(-6px)}50%{transform:translateX(6px)}}
+.hint{opacity:0}
+body.explore .hint{opacity:1}
+.exit{position:fixed;left:50%;top:84px;transform:translateX(-50%);display:none}
+body.explore .exit{display:inline-flex}
+.badge{position:fixed;right:clamp(20px,4vw,56px);top:76px;font-size:12px;color:rgba(255,255,255,.7);pointer-events:none}
 
-/* hotspots */
-.hs{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 14px 0 6px;border:0;border-radius:999px;background:#fff;box-shadow:0 6px 20px rgba(0,6,12,.16);font-size:14px;font-weight:700;cursor:pointer;color:var(--ink)}
-.hs::before{content:"";width:14px;height:14px;margin:0 2px 0 6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(255,0,77,.5);animation:pulse 2s ease-out infinite}
-.hs:hover,.hs[aria-pressed="true"]{background:var(--ink);color:#fff}
-@keyframes pulse{to{box-shadow:0 0 0 12px rgba(255,0,77,0)}}
-
-.hint{position:absolute;left:24px;bottom:20px;display:flex;align-items:center;gap:12px;font-size:14px;color:var(--sub);pointer-events:none;transition:opacity .4s}
-.hint .drag{display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--accent);color:#fff;font:600 13px Poppins,sans-serif;box-shadow:0 8px 22px rgba(255,0,77,.3);animation:nudge 2.4s ease-in-out infinite}
-@keyframes nudge{0%,100%{transform:translateX(0)}50%{transform:translateX(12px)}}
-.stage.touched .hint{opacity:0}
-.note{position:absolute;right:24px;bottom:20px;width:min(320px,calc(100% - 48px));padding:16px 18px;border-radius:14px;background:#fff;box-shadow:0 12px 34px rgba(0,6,12,.16);opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .3s,transform .3s}
-.note.show{opacity:1;transform:none;pointer-events:auto}
-.note h3{margin:0 0 4px;font-size:16px}
-.note p{margin:0;font-size:14px;line-height:1.55;color:var(--sub)}
-.note button{position:absolute;right:4px;top:4px;width:44px;height:44px;border:0;background:transparent;cursor:pointer;font-size:20px;line-height:1;color:var(--sub)}
-.badge{position:absolute;right:24px;top:8px;font-size:12px;color:var(--sub)}
-
-/* bottom bar */
-.bar{display:flex;align-items:center;gap:24px;padding:14px clamp(20px,4vw,56px) 20px;border-top:1px solid var(--line)}
+.bar{display:flex;align-items:center;gap:24px;padding:14px clamp(20px,4vw,56px) calc(18px + env(safe-area-inset-bottom));border-top:1px solid var(--line)}
 .counter{display:flex;align-items:baseline;gap:6px;min-width:92px;font-family:Poppins,sans-serif;font-weight:600}
 .counter b{font-size:30px;line-height:1}
-.counter span{font-size:14px;color:var(--sub)}
+.counter span{font-size:14px;color:rgba(255,255,255,.7)}
 .tabs{display:flex;gap:4px;flex:1;min-width:0;overflow:auto;padding:4px;scrollbar-width:none}
 .tabs::-webkit-scrollbar{display:none}
-.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:15px;color:var(--sub)}
-.tabs button:hover{color:var(--ink);background:rgba(33,35,36,.06)}
-.tabs button[aria-current="true"]{background:var(--ink);color:#fff}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border:0;border-radius:999px;background:transparent;cursor:pointer;font-size:15px;color:rgba(255,255,255,.76)}
+.tabs button:hover{color:#fff;background:rgba(255,255,255,.12)}
+.tabs button[aria-current="true"]{background:#fff;color:var(--ink)}
 .arrows{display:flex;gap:10px}
-.arrows button{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(33,35,36,.5);background:transparent;cursor:pointer}
-.arrows button:hover{background:rgba(33,35,36,.06)}
-.arrows button.next{border-color:var(--accent);background:var(--accent);color:#fff}
+.arrows button{display:grid;place-items:center;width:52px;height:52px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.7);background:rgba(0,6,12,.25);cursor:pointer}
+.arrows button:hover{background:rgba(255,255,255,.16)}
+.arrows button.next{border-color:var(--accent);background:var(--accent)}
 .arrows button.next:hover{background:#E00044}
 
-.menu-btn{display:none;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(33,35,36,.3);border-radius:50%;background:transparent;cursor:pointer}
-.menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:16px;padding:12px 20px calc(24px + env(safe-area-inset-bottom));background:var(--dark);color:#fff;opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s;overflow:auto}
+.menu-btn{display:none;place-items:center;width:48px;height:48px;padding:0;border:1px solid rgba(255,255,255,.6);border-radius:50%;background:rgba(0,6,12,.25);cursor:pointer}
+.menu{position:fixed;inset:0;z-index:20;display:flex;flex-direction:column;gap:16px;padding:12px 20px calc(24px + env(safe-area-inset-bottom));background:var(--dark);opacity:0;visibility:hidden;transform:translateY(-12px);transition:opacity .3s,transform .3s,visibility 0s .3s;overflow:auto}
 .menu.open{opacity:1;visibility:visible;transform:none;transition:opacity .3s,transform .3s}
 .menu .top{display:flex;align-items:center;justify-content:space-between;min-height:48px}
 .menu .top span{font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.6)}
-.menu .top .menu-btn{display:grid;border-color:rgba(255,255,255,.4);color:#fff}
+.menu .top .menu-btn{display:grid}
 .menu ol{list-style:none;margin:auto 0;padding:0}
-.menu ol button{display:flex;align-items:baseline;gap:16px;width:100%;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:transparent;color:#fff;text-align:left;cursor:pointer}
+.menu ol button{display:flex;align-items:baseline;gap:16px;width:100%;min-height:62px;padding:8px 0;border:0;border-bottom:1px solid rgba(255,255,255,.14);background:transparent;text-align:left;cursor:pointer}
 .menu ol .n{width:28px;font:500 13px Poppins,sans-serif;color:#FF6F98}
 .menu ol .e{font:600 28px/1.2 Poppins,sans-serif}
 .menu ol .k{margin-left:auto;font-size:14px;color:rgba(255,255,255,.6)}
 .menu ol button[aria-current="true"] .e{color:var(--accent)}
 .menu .btn{width:100%;min-height:54px}
-@supports (height:100dvh){body{height:100dvh}}
 
-@media (max-width: 860px){
+@media (max-width:1180px){.copy h2 br{display:none}}
+@media (max-width:860px){
   body{font-size:16px}
   header{padding:12px 20px}
   header nav,header > .btn{display:none}
   header .menu-btn{display:grid}
-  .bar{padding-bottom:calc(14px + env(safe-area-inset-bottom)) !important}
-  main{grid-template-columns:1fr;grid-template-rows:minmax(250px,44%) 1fr}
-  .stage{order:-1}
-  .copy{justify-content:flex-start;gap:14px;padding:6px 20px 20px}
-  .stat strong{font-size:44px}
-  .hint{left:12px;bottom:8px;font-size:0;gap:0}
-  .hint .drag{font-size:12px}
-  .rig{top:60%}
-  .badge{font-size:11px;top:2px}
-  .hint .drag{width:48px;height:48px}
-  .note{right:12px;bottom:10px}
-  .badge{right:16px}
-  .bar{gap:12px;padding:10px 20px 14px}
+  main{padding:4px 20px 18px;gap:18px}
+  body.hero main{justify-content:flex-end;align-items:flex-start;text-align:left;padding-bottom:18px}
+  body.hero .copy{align-items:flex-start;gap:16px}
+  body.hero .row,body.hero .specs{justify-content:flex-start}
+  .copy h1 br{display:none}
+  .specs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 20px;width:100%}
+  .btn.pill{min-height:52px;padding:0 24px;font-size:16px}
+  .hint{bottom:auto;top:30%;font-size:13px}
+  .badge{right:20px;top:66px;font-size:11px}
+  .exit{top:72px}
+  .bar{gap:12px;padding:10px 20px calc(14px + env(safe-area-inset-bottom))}
   .tabs{display:none}
   .counter{flex:1}
   .arrows button{width:48px;height:48px}
+  .scrim{background:linear-gradient(180deg,rgba(0,6,12,.6) 0,rgba(0,6,12,0) 20%),linear-gradient(0deg,rgba(0,6,12,.92) 0,rgba(0,6,12,.66) 40%,rgba(0,6,12,0) 72%)}
+  .scrim.side{display:none}
 }
-@media (prefers-reduced-motion: reduce){
-  .spin,.hs::before,.hint .drag{animation:none}
-  .obj{transition-duration:.01s;transition-delay:0s}
-  .copy > *{animation:none}
-}
+@media (max-height:700px) and (min-width:861px){.copy h1{font-size:clamp(34px,5vw,64px)}main{gap:18px}.specs dd{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.hs::before,.hint .drag{animation:none}.copy > *{animation:none}}
 </style>
 </head>
-<body>
+<body class="hero">
+<canvas id="pano" role="img" aria-label="화면 전체를 감싸는 360도 사진. 드래그해서 둘러볼 수 있습니다."></canvas>
+<div class="scrim"></div>
+<div class="scrim side"></div>
+<div id="hs"></div>
+
 <div class="app">
   <header>
-    <a class="logo" href="#" aria-label="VISIT 홈"><img src="./visit-logo.png" alt="VISIT"></a>
+    <a class="logo" href="#" data-go="0" aria-label="VISIT 홈"><img src="./assets/visit-logo-white.svg" alt="VISIT"></a>
     <nav class="en" aria-label="주 메뉴">
       <a href="#" data-go="1">Business</a>
       <a href="#" data-go="2">Service</a>
@@ -203,12 +187,7 @@ ul.news b{font-weight:500}
 
   <main>
     <section class="copy" id="copy" aria-live="polite"></section>
-    <div class="stage" id="stage" role="img" aria-label="드래그해서 돌려볼 수 있는 3D 공간 모형. 섹션마다 방 안의 내용이 바뀝니다.">
-      <div class="scene"><div class="rig" id="rig"><div class="world" id="world"></div></div></div>
-      <span class="badge">디자인 시안 · 링크는 연결되어 있지 않습니다</span>
-      <div class="hint"><span class="drag" aria-hidden="true">Drag</span>드래그해서 공간을 돌려보세요</div>
-      <div class="note" id="note" role="status"><button type="button" aria-label="닫기" id="noteClose">×</button><h3></h3><p></p></div>
-    </div>
+    <dl class="specs" id="specs"></dl>
   </main>
 
   <footer class="bar">
@@ -219,282 +198,58 @@ ul.news b{font-weight:500}
       <button type="button" id="next" class="next" aria-label="다음"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
     </div>
   </footer>
+</div>
 
-  <div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
-    <div class="top"><span class="en">MENU</span><button type="button" class="menu-btn" id="menuClose" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
-    <ol id="menuList"></ol>
-    <a class="btn" href="#" data-go="6">문의하기</a>
-  </div>
+<span class="badge">디자인 시안 · 링크는 연결되어 있지 않습니다</span>
+<div class="hint"><span class="drag" aria-hidden="true">Drag</span><span>드래그해서 360도로 둘러보세요</span></div>
+<button type="button" class="btn ghost exit" id="exit">둘러보기 종료</button>
+
+<div class="menu" id="menu" role="dialog" aria-modal="true" aria-label="전체 메뉴">
+  <div class="top"><span class="en">MENU</span><button type="button" class="menu-btn" id="menuClose" aria-label="메뉴 닫기"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <ol id="menuList"></ol>
+  <a class="btn" href="#" data-go="6">문의하기</a>
 </div>
 
 <script>
 (() => {
-  const accentParam = new URLSearchParams(location.search).get('accent');
+  const qs = new URLSearchParams(location.search);
+  const accentParam = qs.get('accent');
   if (accentParam && /^[0-9a-fA-F]{6}$/.test(accentParam)) document.documentElement.style.setProperty('--accent', '#' + accentParam);
-  const ACCENT = getComputedStyle(document.documentElement).getPropertyValue('--accent').trim() || '#FF004D';
-  const INK = '#212324', WHITE = '#FFFFFF', STONE = '#CFC9BE', SAND = '#E3DED5';
-  const S = 440, H = 240;
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const D = Math.PI / 180;
 
-  /* ---------- 3D helpers ---------- */
-  const world = document.getElementById('world');
-  function shade(hex, f) {
-    const n = parseInt(hex.slice(1), 16);
-    const c = v => Math.max(0, Math.min(255, Math.round(v * f)));
-    return `rgb(${c(n >> 16)},${c((n >> 8) & 255)},${c(n & 255)})`;
-  }
-  function div(parent, cls, css) {
-    const d = document.createElement('div');
-    if (cls) d.className = cls;
-    if (css) d.style.cssText = css;
-    parent.appendChild(d);
-    return d;
-  }
-  function face(parent, w, h, tf, bg, cls) {
-    return div(parent, 'f' + (cls ? ' ' + cls : ''), `width:${w}px;height:${h}px;margin:${-h / 2}px 0 0 ${-w / 2}px;transform:${tf};background:${bg};`);
-  }
-  function box(g, o) {
-    const { x = 0, z = 0, y = 0, w, d, h, c } = o;
-    const cy = -(y + h / 2);
-    return {
-      front: face(g, w, h, `translate3d(${x}px,${cy}px,${z + d / 2}px)`, shade(c, .93)),
-      back: face(g, w, h, `translate3d(${x}px,${cy}px,${z - d / 2}px) rotateY(180deg)`, shade(c, .8)),
-      right: face(g, d, h, `translate3d(${x + w / 2}px,${cy}px,${z}px) rotateY(90deg)`, shade(c, .86)),
-      left: face(g, d, h, `translate3d(${x - w / 2}px,${cy}px,${z}px) rotateY(-90deg)`, shade(c, .74)),
-      top: face(g, w, d, `translate3d(${x}px,${-(y + h)}px,${z}px) rotateX(90deg)`, o.top || c),
-    };
-  }
-  function grp(parent, x = 0, z = 0, ry = 0, y = 0) {
-    return div(parent, 'grp', `transform:translate3d(${x}px,${-y}px,${z}px) rotateY(${ry}deg)`);
-  }
-  function bb(g, x, y, z, html) {
-    const b = div(g, 'bb', `transform:translate3d(${x}px,${-y}px,${z}px) rotateY(calc(var(--ry) * -1 - var(--rr, 0deg))) rotateX(calc(var(--rx) * -1))`);
-    b.innerHTML = html;
-    return b;
-  }
-  function hotspot(g, x, y, z, label, title, text) {
-    const b = bb(g, x, y, z, `<button type="button" class="hs" aria-pressed="false">${label}</button>`);
-    const btn = b.firstChild;
-    btn.addEventListener('click', () => { if (!moved) showNote(btn, title, text); });
-    return b;
-  }
-
-  /* ---------- shell: slab, walls, shadow ---------- */
-  const shell = div(world, 'grp');
-  face(shell, S * 1.7, S * 1.7, `translate3d(0,26px,0) rotateX(90deg)`, 'none', 'shadow').style.backfaceVisibility = 'visible';
-  const slab = box(shell, { y: -16, h: 16, w: S, d: S, c: SAND });
-  slab.top.classList.add('floorgrid');
-  for (let k = 0; k < 4; k++) {
-    const g = grp(shell, 0, 0, k * 90);
-    face(g, S, H, `translate3d(0,${-H / 2}px,${-S / 2}px)`, '', 'wallface' + (k % 2 ? ' alt' : ''));
-  }
-
-  /* ---------- rooms ---------- */
-  const rooms = [];
-  function room() { const r = div(world, 'room'); r._n = 0; rooms.push(r); return r; }
-  function obj(r) { const o = div(r, 'obj'); o.style.setProperty('--i', r._n++); return o; }
-  function pin(g, x, z, h, label) {
-    box(g, { x, z, w: 4, d: 4, h, c: INK });
-    bb(g, x, h + 10, z, `<span class="dot"></span>`);
-    if (label) bb(g, x, h + 40, z, `<span class="tag">${label}</span>`);
-  }
-
-  // 0. Lobby — 360 camera + panorama halo
-  (() => {
-    const r = room();
-    let o = obj(r);
-    box(o, { w: 150, d: 150, h: 8, c: WHITE });
-    box(o, { y: 8, w: 70, d: 70, h: 6, c: STONE });
-    o = obj(r);
-    box(o, { y: 14, w: 9, d: 9, h: 96, c: INK });
-    box(o, { y: 110, w: 40, d: 40, h: 46, c: INK, top: ACCENT });
-    bb(o, 0, 134, 21, `<span style="display:block;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8fb7ff,#0b1d3a 60%);box-shadow:0 0 0 3px #3a3d40"></span>`);
-    o = obj(r);
-    const ring = div(o, 'grp spin');
-    const N = 14, R = 168;
-    for (let i = 0; i < N; i++) {
-      const a = i * 360 / N;
-      const hue = (i * 26) % 360;
-      div(ring, 'p', `width:64px;height:52px;margin:-26px 0 0 -32px;border-radius:6px;opacity:.94;transform:rotateY(${a}deg) translate3d(0,-204px,${R}px);background:linear-gradient(180deg,hsl(${200 + (i % 3) * 8} 70% ${78 - (i % 4) * 4}%) 0 52%,#fff 52% 56%,hsl(${28 + (hue % 20)} 30% ${62 - (i % 3) * 6}%) 56%);box-shadow:0 0 0 2px #fff`);
-    }
-    o = obj(r);
-    box(o, { x: -150, z: 130, w: 60, d: 60, h: 34, c: WHITE });
-    box(o, { x: 150, z: -140, w: 80, d: 50, h: 52, c: STONE });
-    hotspot(o, 78, 104, 40, '360 카메라', '걸음이 닿는 곳을 360도로', '스마트폰이나 360 카메라로 촬영한 이미지가 실내외 공간 정보의 출발점입니다.');
-    hotspot(o, -150, 70, 130, '파노라마', '촬영한 장면이 공간이 됩니다', '카메라 위를 도는 조각들이 한 장의 파노라마로 이어져 둘러볼 수 있는 공간이 됩니다.');
-  })();
-
-  // 1. Business — map with pins and data cards
-  (() => {
-    const r = room();
-    let o = obj(r);
-    const map = box(o, { w: 330, d: 330, h: 8, c: WHITE });
-    map.top.style.backgroundImage = `linear-gradient(90deg,transparent 46%,${SAND} 46% 54%,transparent 54%),linear-gradient(transparent 30%,${SAND} 30% 36%,transparent 36% 68%,${SAND} 68% 73%,transparent 73%)`;
-    o = obj(r);
-    box(o, { x: -100, z: -100, y: 8, w: 70, d: 70, h: 90, c: STONE });
-    box(o, { x: 90, z: -105, y: 8, w: 90, d: 60, h: 54, c: INK });
-    o = obj(r);
-    box(o, { x: -105, z: 95, y: 8, w: 60, d: 80, h: 40, c: INK });
-    box(o, { x: 100, z: 100, y: 8, w: 80, d: 80, h: 120, c: STONE, top: ACCENT });
-    o = obj(r);
-    pin(o, -100, -100, 150, '실내');
-    
-    pin(o, 90, -105, 112, '실외');
-    o = obj(r);
-    const card = grp(o, 10, 20, 20, 138);
-    const cf = box(card, { w: 120, d: 5, h: 78, c: WHITE });
-    cf.front.innerHTML = `<div style="padding:10px 12px;font:600 11px Poppins,sans-serif;color:${INK}">SPATIAL DATA<div style="margin-top:8px;height:6px;border-radius:3px;background:${ACCENT};width:78%"></div><div style="margin-top:6px;height:6px;border-radius:3px;background:${STONE};width:56%"></div><div style="margin-top:6px;height:6px;border-radius:3px;background:${STONE};width:66%"></div></div>`;
-    hotspot(o, 100, 172, 100, '공간정보', '공간과 데이터가 만나다', '실내와 실외의 경계를 허물고, 공간에 다양한 데이터를 연결해 새로운 가치를 만듭니다.');
-    hotspot(o, -105, 86, 95, '지도 제작 플랫폼', '누구나 만드는 지도', '촬영부터 지도 제작까지 한 플랫폼에서 이어지도록 돕습니다.');
-  })();
-
-  // 2. Service — RoundPic phone + three countries
-  (() => {
-    const r = room();
-    let o = obj(r);
-    box(o, { w: 170, d: 110, h: 12, c: WHITE });
-    o = obj(r);
-    const ph = box(o, { y: 12, w: 112, d: 14, h: 206, c: INK });
-    ph.front.innerHTML = `<div style="position:absolute;inset:7px;border-radius:10px;overflow:hidden;background:linear-gradient(180deg,#9cc7ff 0 44%,#fff 44% 47%,#c9b79f 47%)"><div style="position:absolute;left:0;right:0;top:10px;text-align:center;font:600 12px Poppins,sans-serif;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.35)">RoundPic</div><div style="position:absolute;left:50%;bottom:14px;width:34px;height:34px;margin-left:-17px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px ${ACCENT}"></div><div style="position:absolute;left:50%;top:50%;width:54px;height:54px;margin:-27px 0 0 -27px;border-radius:50%;border:2px dashed rgba(255,255,255,.9)"></div></div>`;
-    const spots = [['KOREA', -150, 110, 44], ['SINGAPORE', 150, 110, 70], ['THAILAND', 140, -130, 56]];
-    spots.forEach(([n, x, z, h]) => {
-      o = obj(r);
-      box(o, { x, z, w: 74, d: 74, h, c: STONE, top: ACCENT });
-      bb(o, x, h + 26, z, `<span class="tag">${n}</span>`);
-    });
-    o = obj(r);
-    box(o, { x: -140, z: -130, w: 90, d: 60, h: 30, c: WHITE });
-    hotspot(o, 0, 244, 0, '라운드픽', '스마트폰 하나로 360VR 촬영', '전용 장비 없이 스마트폰만으로 누구나 360VR 콘텐츠를 만들 수 있는 서비스입니다.');
-    hotspot(o, 150, 156, 110, '3개국 런칭', '한국 · 싱가포르 · 태국', '세 나라에 서비스를 런칭했고 다국어를 지원합니다.');
-  })();
-
-  // 3. Tech — 28 patent frames on the walls + research core
-  (() => {
-    const r = room();
-    for (let k = 0; k < 4; k++) {
-      const o = obj(r);
-      const g = grp(o, 0, 0, k * 90);
-      for (let i = 0; i < 7; i++) {
-        const tx = -S / 2 + 50 + i * 57, ty = -(i % 2 ? 150 : 118);
-        const t = face(g, 40, 52, `translate3d(${tx}px,${ty}px,${-S / 2 + 2}px)`, WHITE);
-        t.style.boxShadow = '0 3px 8px rgba(0,6,12,.16)';
-        t.innerHTML = `<i style="position:absolute;left:8px;right:8px;top:10px;height:3px;background:${STONE}"></i><i style="position:absolute;left:8px;right:14px;top:18px;height:3px;background:${STONE}"></i><i style="position:absolute;right:7px;bottom:7px;width:10px;height:10px;border-radius:50%;background:${ACCENT}"></i>`;
-      }
-    }
-    let o = obj(r);
-    box(o, { w: 150, d: 150, h: 10, c: WHITE });
-    o = obj(r);
-    const core = box(o, { y: 10, w: 96, d: 96, h: 96, c: INK });
-    const stripes = `repeating-linear-gradient(180deg,transparent 0 14px,rgba(255,255,255,.1) 14px 16px)`;
-    [core.front, core.right, core.left, core.back].forEach(f => { f.style.backgroundImage = stripes; });
-    core.front.innerHTML = `<i style="position:absolute;left:12px;top:12px;width:8px;height:8px;border-radius:50%;background:${ACCENT};box-shadow:14px 0 0 #6ee7a0,28px 0 0 #fff"></i>`;
-    o = obj(r);
-    box(o, { y: 106, w: 54, d: 54, h: 20, c: ACCENT });
-    o = obj(r);
-    box(o, { x: -140, z: 130, w: 60, d: 60, h: 46, c: STONE });
-    box(o, { x: 140, z: 130, w: 60, d: 60, h: 28, c: STONE });
-    hotspot(o, 0, 160, 0, '특허 28개', '국내외 기술 특허 등록', '벽에 걸린 액자 28개가 등록 특허 수입니다. Google Map 공식 Provider이기도 합니다.');
-    hotspot(o, -140, 82, 130, 'AI · 360VR 연구', '기업부설연구소', '전문 연구개발자들이 AI와 360 VR 기술을 개발하고 있습니다.');
-  })();
-
-  // 4. Growth — a rising arrow
-  (() => {
-    const r = room();
-    let o = obj(r);
-    box(o, { w: 360, d: 150, h: 8, c: WHITE });
-    o = obj(r);
-    const ang = 27, L = 270, yc = 104, ox = -34;
-    const rad = ang * Math.PI / 180;
-    div(o, 'p', `width:${L}px;height:64px;margin:-32px 0 0 ${-L / 2}px;transform:translate3d(${ox}px,${-yc}px,0) rotateZ(${-ang}deg) rotateX(90deg);background:linear-gradient(90deg,rgba(255,0,77,.28),${ACCENT});border-radius:4px`);
-    const W = L * Math.cos(rad), y1 = yc - L / 2 * Math.sin(rad), y2 = yc + L / 2 * Math.sin(rad);
-    div(o, 'p', `width:${W}px;height:${y2}px;margin:${-y2 / 2}px 0 0 ${-W / 2}px;transform:translate3d(${ox}px,${-(8 + y2 / 2)}px,0);background:linear-gradient(180deg,rgba(255,0,77,.26),rgba(255,0,77,0));clip-path:polygon(0 100%,0 ${(1 - y1 / y2) * 100}%,100% 0,100% 100%)`);
-    const hx = ox + (L / 2 + 52) * Math.cos(rad), hy = yc + (L / 2 + 52) * Math.sin(rad);
-    div(o, 'p', `width:110px;height:150px;margin:-75px 0 0 -55px;transform:translate3d(${hx}px,${-hy}px,0) rotateZ(${-ang}deg) rotateX(90deg);background:${ACCENT};clip-path:polygon(0 0,100% 50%,0 100%)`);
-    div(o, 'p', `width:${L + 90}px;height:64px;margin:-32px 0 0 ${-(L + 90) / 2}px;transform:translate3d(${ox + 30}px,-9px,0) rotateX(90deg);background:linear-gradient(90deg,rgba(0,6,12,0),rgba(0,6,12,.16));border-radius:30px;filter:blur(6px)`);
-    o = obj(r);
-    o = obj(r);
-    box(o, { x: -150, z: 140, w: 70, d: 50, h: 26, c: STONE });
-    box(o, { x: 140, z: -140, w: 70, d: 70, h: 60, c: INK });
-    bb(o, 140, 96, -140, `<span class="tag light">국내 민간 지도 공급 최초</span>`);
-    hotspot(o, hx, hy + 44, 0, '성장률 130%', '작년 대비 130% 성장', '화살표는 실제 수치의 비율이 아닌 성장 방향을 나타내는 상징입니다.');
-    hotspot(o, -150, 66, 140, '1,219만건', '누적 콘텐츠 1,219만건', '2026년 1분기 기준 누적 콘텐츠 수입니다.');
-  })();
-
-  // 5. News — three standing boards
-  (() => {
-    const r = room();
-    const items = [
-      ['2026.11.20', 'MANMANHAN과<br>MOU 체결', -118, 118, 56],
-      ['2026.11.06', 'ITB Asia 2026<br>참가', 0, 0, 45],
-      ['2026.09.08', '시리즈A<br>투자 계약', 118, -118, 34],
-    ];
-    let o = obj(r);
-    box(o, { w: 330, d: 330, h: 8, c: WHITE });
-    items.forEach(([date, title, x, z, ry], i) => {
-      o = obj(r);
-      const g = grp(o, x, z, ry);
-      box(g, { y: 8, w: 8, d: 8, h: 50, c: INK });
-      const b = box(g, { y: 58, w: 124, d: 8, h: 132, c: WHITE });
-      b.front.innerHTML = `<div style="padding:12px;height:100%;display:flex;flex-direction:column;gap:8px;color:${INK}"><div style="height:44px;border-radius:4px;background:${i === 0 ? ACCENT : i === 1 ? INK : STONE}"></div><div style="font:500 10px Poppins,sans-serif;color:#63676A">${date}</div><div style="font-size:13px;line-height:1.35;font-weight:700">${title}</div></div>`;
-    });
-    o = obj(r);
-    box(o, { x: -150, z: -150, w: 56, d: 56, h: 30, c: STONE });
-    hotspot(o, -118, 216, 118, '11.20 MOU', '싱가포르 MANMANHAN과 MOU', '싱가포르 전시 디자인 기업 MANMANHAN과 업무협약을 체결했습니다.');
-    hotspot(o, 118, 216, -118, '시리즈A', '시리즈A 투자 계약', '강원대기술지주, 트리거투자파트너스 등과 시리즈A 투자 계약을 맺었습니다.');
-  })();
-
-  // 6. Contact — three offices
-  (() => {
-    const r = room();
-    let o = obj(r);
-    const map = box(o, { w: 340, d: 300, h: 8, c: WHITE });
-    map.top.style.backgroundImage = `radial-gradient(circle at 30% 34%,${SAND} 0 60px,transparent 61px),radial-gradient(circle at 76% 70%,${SAND} 0 44px,transparent 45px)`;
-    const offices = [['원주 본사', -110, -40, 96, ACCENT], ['서울 연구소', 0, -110, 62, INK], ['싱가포르 법인', 115, 40, 76, INK]];
-    offices.forEach(([n, x, z, h, c]) => {
-      o = obj(r);
-      box(o, { x, z, y: 8, w: 46, d: 46, h, c, top: c === ACCENT ? shade(ACCENT, 1.0) : STONE });
-      bb(o, x, h + 34, z, `<span class="tag ${c === ACCENT ? 'red' : ''}">${n}</span>`);
-    });
-    o = obj(r);
-    const sign = grp(o, -20, 150, 0);
-    const sg = box(sign, { w: 250, d: 10, h: 54, c: INK });
-    sg.front.innerHTML = `<div style="display:grid;place-items:center;height:100%;font:600 17px Poppins,sans-serif;color:#fff">info@visitinc.kr</div>`;
-    hotspot(o, -20, 92, 150, '메일 문의', '무엇이든 물어보세요', '도입 상담, 제휴, 채용 문의 모두 메일이나 1:1 문의로 받습니다.');
-  })();
-
-  /* ---------- copy ---------- */
+  /* ---------- sections ---------- */
+  // pano: 0 = 실내(indoor), 1 = 실외(outdoor). yaw = where the camera faces in that photo.
+  const TOUR_ICON = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><ellipse cx="12" cy="12" rx="9" ry="4"/><path d="M12 3a9 9 0 0 1 0 18a9 9 0 0 1 0-18"/></svg>';
   const SECTIONS = [
-    { en: 'Lobby', html: `
-      <p class="eyebrow en"><i></i>360 Spatial Web</p>
+    { en: 'Lobby', ko: '로비', pano: 0, yaw: 0, html: `
       <h1>당신의 모든 이동이 <br>정보가 되는 곳, <em>VISIT</em></h1>
       <p class="body">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
-      <div class="row"><a class="btn pill" href="#"><b>360VR</b> 서비스 보러가기</a><a class="btn ghost" href="#" data-go="1">공간 둘러보기</a></div>` },
-    { en: 'Business', html: `
+      <div class="row"><button type="button" class="btn pill" id="tour">${TOUR_ICON}360도로 둘러보기</button><a class="btn ghost" href="#">360VR 서비스 보러가기</a></div>
+      <div class="seg" role="group" aria-label="공간 전환"><button type="button" data-pano="0" aria-pressed="true">실내</button><button type="button" data-pano="1" aria-pressed="false">실외</button></div>`,
+      specs: [['1,219<small>만건</small>', '누적 콘텐츠'], ['28<small>개</small>', '국내외 기술 특허'], ['3<small>개국</small>', '서비스 런칭'], ['130<small>%</small>', '작년 대비 성장률']] },
+    { en: 'Business', ko: '비즈니스', pano: 1, yaw: 20, html: `
       <p class="eyebrow en"><i></i>Business</p>
       <h2>공간과 데이터가 <br>만나다.</h2>
       <p class="body">비지트는 공간을 다양한 데이터와 연계하여 새로운 공간정보의 가치를 창출해 내고자 합니다. 실내와 실외, 공간에 대한 경계를 허물어 다양한 정보를 제공할 수 있도록 도와주는 지도 제작 플랫폼을 제공합니다.</p>
       <div class="row"><a class="btn" href="#">더보기</a></div>` },
-    { en: 'Service', html: `
+    { en: 'Service', ko: '서비스', pano: 0, yaw: 150, html: `
       <p class="eyebrow en"><i></i>Service</p>
       <h2>스마트폰만으로 제작 가능한 <br>지도 제작 플랫폼</h2>
       <p class="body">스마트폰 하나만으로 누구나 360VR 촬영이 가능한 ‘라운드픽’ 서비스를 제공합니다. 한국, 싱가포르, 태국 3개국에 서비스를 런칭하였으며 다국어를 지원합니다.</p>
       <ul class="chips en"><li>KOREA</li><li>SINGAPORE</li><li>THAILAND</li></ul>
       <div class="row"><a class="btn" href="#">더보기</a></div>` },
-    { en: 'Tech', html: `
+    { en: 'Tech', ko: '기술', pano: 0, yaw: -110, html: `
       <p class="eyebrow en"><i></i>Tech</p>
       <h2>특허 개발과 기술 확보를 위한 <br>끊임없는 노력</h2>
       <p class="body">국내외 특허를 다량 보유하고 있는 비지트는 기업부설연구소의 전문 연구개발자들과 함께 AI 및 360 VR 기술을 개발하고 있습니다.</p>
-      <div class="stat"><strong>28<small>개</small></strong><span>국내외 기술 특허 등록 · Google Map 공식 Provider</span></div>
-      <div class="row"><a class="btn" href="#">더보기</a></div>` },
-    { en: 'Growth', html: `
+      <div class="row"><a class="btn" href="#">더보기</a></div>`,
+      specs: [['28<small>개</small>', '국내외 기술 특허 등록'], ['Google Map', '공식 Provider']] },
+    { en: 'Growth', ko: '성장', pano: 1, yaw: -60, html: `
       <p class="eyebrow en"><i></i>Growth</p>
-      <h2>우리는 매일 <br>새로운 내일을 만들어갑니다.</h2>
-      <dl class="stats">
-        <div><dt>누적 콘텐츠 · 2026 Q1</dt><dd>1,219<small>만건</small></dd></div>
-        <div><dt>누적 투자금액</dt><dd>11<small>억+</small></dd></div>
-        <div><dt>작년도 대비 성장률</dt><dd>130<small>%</small></dd></div>
-        <div><dt>국내 민간 지도 공급</dt><dd>최초</dd></div>
-      </dl>` },
-    { en: 'News', html: `
+      <h2>우리는 매일 <br>새로운 내일을 만들어갑니다.</h2>`,
+      specs: [['1,219<small>만건</small>', '누적 콘텐츠 · 2026 Q1'], ['11<small>억+</small>', '누적 투자금액'], ['130<small>%</small>', '작년도 대비 성장률'], ['최초', '국내 민간 지도 공급']] },
+    { en: 'News', ko: '뉴스', pano: 0, yaw: 60, html: `
       <p class="eyebrow en"><i></i>News</p>
       <h2>VISIT의 최신 소식을 <br>공유합니다.</h2>
       <ul class="news">
@@ -503,7 +258,7 @@ ul.news b{font-weight:500}
         <li><a href="#"><span class="en">2026.09.08</span><b>강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</b></a></li>
       </ul>
       <div class="row"><a class="btn" href="#">더보기</a></div>` },
-    { en: 'Contact', html: `
+    { en: 'Contact', ko: '문의', pano: 1, yaw: 130, html: `
       <p class="eyebrow en"><i></i>Contact</p>
       <p class="mail en"><a href="mailto:info@visitinc.kr">info@visitinc.kr</a></p>
       <div class="row"><a class="btn" href="#">1:1 문의하기</a><a class="btn ghost" href="#">360VR 서비스 보러가기</a></div>
@@ -513,14 +268,81 @@ ul.news b{font-weight:500}
         <div><strong>싱가폴 법인</strong><span>1 Raffles Place, #20-02 One Raffles Place, Singapore</span></div>
       </div>` },
   ];
+  // hotspots live in the hero / explore view: a direction inside each photo and the section it opens
+  const HOTSPOTS = [
+    { pano: 0, yaw: -62, lat: -4, label: 'Business', go: 1 },
+    { pano: 0, yaw: 58, lat: -6, label: 'Service', go: 2 },
+    { pano: 0, yaw: 176, lat: -2, label: 'Tech', go: 3 },
+    { pano: 1, yaw: -70, lat: -3, label: 'Growth', go: 4 },
+    { pano: 1, yaw: 34, lat: -5, label: 'News', go: 5 },
+    { pano: 1, yaw: 150, lat: -3, label: 'Contact', go: 6 },
+  ];
+
+  /* ---------- WebGL 360 viewer ---------- */
+  const canvas = document.getElementById('pano');
+  const gl = canvas.getContext('webgl2', { antialias: false }) || canvas.getContext('webgl', { antialias: false });
+  const isGL2 = !!gl && typeof WebGL2RenderingContext !== 'undefined' && gl instanceof WebGL2RenderingContext;
+  let U = {};
+  if (gl) {
+    const vs = 'attribute vec2 p;varying vec2 v;void main(){v=p;gl_Position=vec4(p,0.,1.);}';
+    const fs = `precision highp float;varying vec2 v;uniform sampler2D a,b;uniform float yaw,pitch,tanf,aspect,mixv;
+      const float PI=3.14159265359;
+      vec3 look(vec2 s){vec3 d=normalize(vec3(s.x*tanf*aspect,s.y*tanf,-1.));
+        float cp=cos(pitch),sp=sin(pitch);d=vec3(d.x,d.y*cp-d.z*sp,d.y*sp+d.z*cp);
+        float cy=cos(yaw),sy=sin(yaw);return vec3(d.x*cy-d.z*sy,d.y,d.x*sy+d.z*cy);}
+      void main(){vec3 d=look(v);vec2 uv=vec2(atan(d.x,-d.z)/(2.*PI)+.5,.5-asin(clamp(d.y,-1.,1.))/PI);
+        vec3 ca=texture2D(a,uv).rgb,cb=texture2D(b,uv).rgb;gl_FragColor=vec4(mix(ca,cb,mixv),1.);}`;
+    const sh = (t, s) => { const o = gl.createShader(t); gl.shaderSource(o, s); gl.compileShader(o); return o; };
+    const prog = gl.createProgram();
+    gl.attachShader(prog, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(prog, sh(gl.FRAGMENT_SHADER, fs));
+    gl.linkProgram(prog); gl.useProgram(prog);
+    const buf = gl.createBuffer(); gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+    const loc = gl.getAttribLocation(prog, 'p'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['a', 'b', 'yaw', 'pitch', 'tanf', 'aspect', 'mixv'].forEach(n => U[n] = gl.getUniformLocation(prog, n));
+    ['./assets/pano-indoor.jpg', './assets/pano-outdoor.jpg'].forEach((src, i) => {
+      const tex = gl.createTexture();
+      gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex);
+      gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, 1, 1, 0, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array([16, 20, 26, 255]));
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+      gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      const img = new Image();
+      img.onload = () => {
+        gl.activeTexture(gl.TEXTURE0 + i); gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, img);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.LINEAR);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, isGL2 ? gl.REPEAT : gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+      };
+      img.src = src;
+    });
+    gl.uniform1i(U.a, 0); gl.uniform1i(U.b, 1);
+  } else {
+    canvas.style.background = 'center/cover url(./assets/pano-indoor.jpg)';
+  }
 
   /* ---------- state ---------- */
-  const stage = document.getElementById('stage'), rig = document.getElementById('rig');
-  const copy = document.getElementById('copy'), cnt = document.getElementById('cnt'), tabs = document.getElementById('tabs');
-  const note = document.getElementById('note');
-  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  let idx = 0, steps = 0, base = -35, off = 0, tRx = -24, ry = -35, rx = -24;
-  let dragging = false, moved = false, lastX = 0, lastY = 0, idleSince = performance.now(), activeHs = null;
+  const copy = document.getElementById('copy'), specs = document.getElementById('specs');
+  const cnt = document.getElementById('cnt'), tabs = document.getElementById('tabs'), hsLayer = document.getElementById('hs');
+  let idx = -1, pano = 0, mixCur = 0;
+  let yaw = 0, pitch = 0, tYaw = 0, tPitch = 0, kick = 0, vel = 0;
+  let W = 1, H = 1, tanf = 1, aspect = 1;
+  let dragging = false, moved = false, lastX = 0, lastY = 0, touched = false;
+
+  function resize() {
+    const dpr = Math.min(devicePixelRatio || 1, 2);
+    W = innerWidth; H = innerHeight; aspect = W / H;
+    canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
+    if (gl) gl.viewport(0, 0, canvas.width, canvas.height);
+  }
+  addEventListener('resize', resize); resize();
+  function fovTan() {
+    // keep a wide enough horizontal view on portrait screens
+    const base = aspect < 1 ? Math.min(Math.atan(Math.tan(36 * D) / aspect), 52 * D) : 40 * D;
+    return Math.tan(base + kick * D);
+  }
 
   SECTIONS.forEach((s, i) => {
     const b = document.createElement('button');
@@ -528,123 +350,146 @@ ul.news b{font-weight:500}
     b.addEventListener('click', () => go(i));
     tabs.appendChild(b);
   });
+  HOTSPOTS.forEach(h => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = 'hs en'; b.textContent = h.label; b.hidden = true;
+    b.addEventListener('click', () => { if (!moved) go(h.go); });
+    hsLayer.appendChild(b); h.el = b;
+  });
 
-  /* ---------- mobile full-screen menu ---------- */
+  /* menu (mobile) */
   const menu = document.getElementById('menu'), menuBtn = document.getElementById('menuBtn'), menuList = document.getElementById('menuList');
-  const KO = ['로비', '비즈니스', '서비스', '기술', '성장', '뉴스', '문의'];
   SECTIONS.forEach((s, i) => {
     const li = document.createElement('li');
-    li.innerHTML = `<button type="button"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="e">${s.en}</span><span class="k">${KO[i]}</span></button>`;
+    li.innerHTML = `<button type="button"><span class="n">${String(i + 1).padStart(2, '0')}</span><span class="e">${s.en}</span><span class="k">${s.ko}</span></button>`;
     li.firstChild.addEventListener('click', () => go(i));
     menuList.appendChild(li);
   });
   function setMenu(open) {
     menu.classList.toggle('open', open);
     menuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
-    if (open) document.getElementById('menuClose').focus(); else if (document.activeElement && menu.contains(document.activeElement)) menuBtn.focus();
+    if (open) document.getElementById('menuClose').focus(); else if (menu.contains(document.activeElement)) menuBtn.focus();
   }
   menuBtn.addEventListener('click', () => setMenu(true));
   document.getElementById('menuClose').addEventListener('click', () => setMenu(false));
 
-  function hideNote() {
-    note.classList.remove('show');
-    if (activeHs) { activeHs.setAttribute('aria-pressed', 'false'); activeHs = null; }
+  function setPano(p) {
+    pano = p;
+    copy.querySelectorAll('[data-pano]').forEach(b => b.setAttribute('aria-pressed', +b.dataset.pano === p ? 'true' : 'false'));
   }
-  function showNote(btn, title, text) {
-    if (activeHs === btn) return hideNote();
-    hideNote();
-    activeHs = btn; btn.setAttribute('aria-pressed', 'true');
-    note.querySelector('h3').textContent = title;
-    note.querySelector('p').textContent = text;
-    note.classList.add('show');
+  function setExplore(on) {
+    const was = document.body.classList.contains('explore');
+    document.body.classList.toggle('explore', on);
+    if (was && !on) { const t = document.getElementById('tour'); if (t) t.focus(); }
   }
-  document.getElementById('noteClose').addEventListener('click', hideNote);
+  document.getElementById('exit').addEventListener('click', () => setExplore(false));
 
-  function go(i, dir) {
-    const n = SECTIONS.length;
-    const to = (i + n) % n;
-    setMenu(false);
-    if (to === idx && copy.childElementCount) return;
-    const d = dir || (to > idx ? 1 : -1);
+  function nearest(target, from) { // shortest way round
+    let d = (target - from) % 360; if (d > 180) d -= 360; if (d < -180) d += 360; return from + d;
+  }
+  function go(i) {
+    const n = SECTIONS.length, to = (i + n) % n;
+    setMenu(false); setExplore(false);
+    if (to === idx) return;
     idx = to;
-    steps += d; base = -35 - steps * 90; off = 0; tRx = -24;
-    rooms[idx].style.transform = `rotateY(${steps * 90}deg)`;
-    rooms[idx].style.setProperty('--rr', steps * 90 + 'deg');
-    rooms.forEach((r, k) => r.classList.toggle('on', k === idx));
-    copy.innerHTML = SECTIONS[idx].html;
-    copy.scrollTop = 0;
+    const s = SECTIONS[idx];
+    document.body.classList.toggle('hero', idx === 0);
+    copy.innerHTML = s.html; copy.scrollTop = 0;
+    specs.innerHTML = (s.specs || []).map(([v, l]) => `<div><dt>${l}</dt><dd>${v}</dd></div>`).join('');
+    specs.hidden = !s.specs;
+    setPano(s.pano);
+    tYaw = nearest(s.yaw, tYaw); tPitch = 0; vel = 0; kick = reduce ? 0 : -9;
     cnt.textContent = String(idx + 1).padStart(2, '0');
     [...tabs.children].forEach((b, k) => { b.setAttribute('aria-current', k === idx ? 'true' : 'false'); b.setAttribute('aria-selected', k === idx ? 'true' : 'false'); });
     tabs.children[idx].scrollIntoView({ block: 'nearest', inline: 'nearest' });
     [...menuList.children].forEach((li, k) => li.firstChild.setAttribute('aria-current', k === idx ? 'true' : 'false'));
-    hideNote();
   }
-  document.getElementById('prev').addEventListener('click', () => go(idx - 1, -1));
-  document.getElementById('next').addEventListener('click', () => go(idx + 1, 1));
+  document.getElementById('prev').addEventListener('click', () => go(idx - 1));
+  document.getElementById('next').addEventListener('click', () => go(idx + 1));
   document.addEventListener('click', e => {
-    const a = e.target.closest('[data-go]');
-    if (a) { e.preventDefault(); go(+a.dataset.go); }
+    const g = e.target.closest('[data-go]'), p = e.target.closest('[data-pano]');
+    if (g) { e.preventDefault(); go(+g.dataset.go); }
+    else if (p) setPano(+p.dataset.pano);
+    else if (e.target.closest('#tour')) setExplore(true);
     else if (e.target.closest('a[href="#"]')) e.preventDefault();
   });
   document.addEventListener('keydown', e => {
-    if (e.key === 'ArrowRight') go(idx + 1, 1);
-    else if (e.key === 'ArrowLeft') go(idx - 1, -1);
-    else if (e.key === 'Escape') { hideNote(); setMenu(false); }
+    if (e.key === 'ArrowRight') go(idx + 1);
+    else if (e.key === 'ArrowLeft') go(idx - 1);
+    else if (e.key === 'Escape') { setExplore(false); setMenu(false); }
   });
-  /* swipe the text area left / right to change section (touch) */
-  let sx = 0, sy = 0;
-  copy.addEventListener('touchstart', e => { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
-  copy.addEventListener('touchend', e => {
-    const dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
-    if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.6) go(idx + (dx < 0 ? 1 : -1), dx < 0 ? 1 : -1);
-  }, { passive: true });
   let wheelAcc = 0, wheelLock = 0;
-  stage.addEventListener('wheel', e => {
-    e.preventDefault();
+  addEventListener('wheel', e => {
+    if (menu.classList.contains('open')) return;
     const now = performance.now();
     if (now < wheelLock) return;
     wheelAcc += e.deltaY;
-    if (Math.abs(wheelAcc) > 80) { go(idx + (wheelAcc > 0 ? 1 : -1), wheelAcc > 0 ? 1 : -1); wheelAcc = 0; wheelLock = now + 900; }
-  }, { passive: false });
+    if (Math.abs(wheelAcc) > 90) { go(idx + (wheelAcc > 0 ? 1 : -1)); wheelAcc = 0; wheelLock = now + 950; }
+  }, { passive: true });
 
-  /* ---------- drag to rotate ---------- */
-  stage.addEventListener('pointerdown', e => {
-    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY;
+  /* ---------- drag anywhere that is not a control ---------- */
+  document.addEventListener('pointerdown', e => {
+    if (e.target.closest('a,button,.menu,.tabs')) return;
+    dragging = true; moved = false; lastX = e.clientX; lastY = e.clientY; vel = 0;
   });
-  window.addEventListener('pointermove', e => {
+  addEventListener('pointermove', e => {
     if (!dragging) return;
     const dx = e.clientX - lastX, dy = e.clientY - lastY;
     if (!moved && Math.hypot(dx, dy) < 5) return;
-    if (!moved) { moved = true; stage.classList.add('dragging', 'touched'); }
+    if (!moved) { moved = true; touched = true; document.body.classList.add('dragging', 'touched'); }
     lastX = e.clientX; lastY = e.clientY;
-    off += dx * 0.42;
-    tRx = Math.max(-58, Math.min(-8, tRx - dy * 0.3));
+    const k = 0.11 * (aspect < 1 ? 1.5 : 1);
+    tYaw -= dx * k; vel = -dx * k;
+    tPitch = Math.max(-30, Math.min(30, tPitch + dy * k * 0.8));
   });
-  const end = () => { if (dragging) { dragging = false; stage.classList.remove('dragging'); idleSince = performance.now(); setTimeout(() => { moved = false; }, 0); } };
-  window.addEventListener('pointerup', end);
-  window.addEventListener('pointercancel', end);
+  const end = () => { if (!dragging) return; dragging = false; document.body.classList.remove('dragging'); setTimeout(() => { moved = false; }, 0); };
+  addEventListener('pointerup', end); addEventListener('pointercancel', end);
+  // touch: the text area sits above the photo, so let a horizontal swipe on it move between sections
+  // only when it starts on the bottom bar; everywhere else a swipe looks around.
 
-  /* ---------- fit + loop ---------- */
-  function fit() {
-    const w = stage.clientWidth, h = stage.clientHeight;
-    const k = Math.max(0.36, Math.min(w / 700, h / 580, 1.3));
-    rig.style.transform = `scale3d(${k},${k},${k})`;
+  /* ---------- loop ---------- */
+  function project(h) {
+    const hy = h.yaw * D, hl = h.lat * D, y0 = yaw * D, p0 = pitch * D;
+    const x = Math.sin(hy) * Math.cos(hl), y = Math.sin(hl), z = -Math.cos(hy) * Math.cos(hl);
+    const x1 = x * Math.cos(y0) + z * Math.sin(y0), z1 = -x * Math.sin(y0) + z * Math.cos(y0);
+    const y2 = y * Math.cos(p0) + z1 * Math.sin(p0), z2 = -y * Math.sin(p0) + z1 * Math.cos(p0);
+    if (z2 > -0.15) return null;
+    const sx = (x1 / -z2) / (tanf * aspect), sy = (y2 / -z2) / tanf;
+    if (Math.abs(sx) > 1.15 || Math.abs(sy) > 1.1) return null;
+    return [(sx * 0.5 + 0.5) * W, (0.5 - sy * 0.5) * H];
   }
-  new ResizeObserver(fit).observe(stage);
-  fit();
-
+  let last = performance.now();
   function tick(t) {
-    const sway = (reduce || dragging || stage.classList.contains('touched')) ? 0 : Math.sin((t - idleSince) / 2600) * 7;
-    const target = base + off + sway;
-    ry += (target - ry) * (reduce ? 1 : 0.09);
-    rx += (tRx - rx) * (reduce ? 1 : 0.12);
-    world.style.setProperty('--ry', ry.toFixed(2) + 'deg');
-    world.style.setProperty('--rx', rx.toFixed(2) + 'deg');
+    const dt = Math.max(0, Math.min(50, t - last)); last = t;
+    if (!dragging) {
+      if (Math.abs(vel) > 0.01) { tYaw += vel; vel *= 0.93; }
+      else if (!reduce && !touched && idx === 0) tYaw += dt * 0.0022; // slow drift on the hero until the first touch
+    }
+    const e = reduce ? 1 : 1 - Math.pow(0.001, dt / 700);
+    yaw += (tYaw - yaw) * e; pitch += (tPitch - pitch) * e;
+    kick += (0 - kick) * (reduce ? 1 : 1 - Math.pow(0.001, dt / 900));
+    mixCur += (pano - mixCur) * (reduce ? 1 : 1 - Math.pow(0.001, dt / 800));
+    tanf = fovTan();
+    if (gl) {
+      gl.uniform1f(U.yaw, yaw * D); gl.uniform1f(U.pitch, pitch * D);
+      gl.uniform1f(U.tanf, tanf); gl.uniform1f(U.aspect, aspect); gl.uniform1f(U.mixv, mixCur);
+      gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+    }
+    const explore = document.body.classList.contains('explore');
+    const showHs = idx === 0 || explore;
+    HOTSPOTS.forEach(h => {
+      const p = showHs && Math.abs(mixCur - h.pano) < 0.25 ? project(h) : null;
+      // on the hero keep hotspots clear of the centred headline; in explore mode show them anywhere
+      const clear = p && (explore || p[0] < W * 0.14 || p[0] > W * 0.86);
+      if (clear) { h.el.hidden = false; h.el.style.transform = `translate(${p[0].toFixed(1)}px,${p[1].toFixed(1)}px) translate(-50%,-50%)`; }
+      else h.el.hidden = true;
+    });
     requestAnimationFrame(tick);
   }
-  steps = -1; idx = -1;
-  go(0, 1);
-  ry = base;
+  const start = Math.max(1, Math.min(7, parseInt(qs.get('s'), 10) || 1)) - 1;
+  go(start);
+  yaw = tYaw; kick = 0; mixCur = pano;
+  if (qs.get('explore') === '1') setExplore(true);
   requestAnimationFrame(tick);
 })();
 </script>
