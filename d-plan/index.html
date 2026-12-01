@@ -29,9 +29,18 @@ button{font:inherit;color:inherit}
 header{position:relative;z-index:3;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px clamp(20px,4vw,56px);background:var(--bg);border-bottom:1px solid var(--line)}
 header .logo{display:flex;align-items:center;min-height:44px}
 header .logo img{height:26px;width:auto;display:block}
-header nav{display:flex;align-items:center;gap:36px;font-size:16px}
-header nav a{padding:10px 0;color:var(--ink)}
-header nav a:hover{color:var(--accent-text)}
+header .gnb{display:flex;gap:4px;align-items:center}
+.gnb>a,.gnb .dd>button{font:500 16px Poppins,sans-serif;color:var(--ink);background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+.gnb>a:hover,.gnb .dd>button:hover,.gnb .dd:focus-within>button{opacity:1;background:rgba(33,35,36,.06)}
+.gnb>a.on,.gnb .dd>button.on{opacity:1;color:var(--accent-text)}
+.dd{position:relative}
+.dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;transform:translate(-50%,-6px);min-width:150px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,6,12,.14);opacity:0;visibility:hidden;transition:.2s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:var(--sub)}
+.dd-menu a:hover{background:rgba(33,35,36,.06);color:var(--ink)}
+.lang{font-family:Poppins,sans-serif;font-size:14px;color:#8A8D90;display:flex;gap:8px;align-items:center}
+.lang b{color:var(--ink);font-weight:500}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:48px;padding:0 22px;border-radius:8px;background:var(--accent);color:#fff;font-weight:700;font-size:16px;border:0;cursor:pointer;white-space:nowrap}
 .btn:hover{background:#E00044}
 .btn.ghost{background:transparent;color:var(--ink);border:1px solid rgba(33,35,36,.45)}
@@ -212,7 +221,7 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
 @media (max-width: 960px){
   body{font-size:16px}
   header{padding:calc(10px + env(safe-area-inset-top)) 20px 10px}
-  header nav,header > .btn{display:none}
+  header nav,header > .lang{display:none}
   header .menu-btn{display:grid}
   main{display:grid;grid-template-rows:auto minmax(0,1fr)}
   .stage{position:relative;inset:auto;height:min(40vh,86vw);min-height:230px}
@@ -261,14 +270,21 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
 <div class="app">
   <header>
     <a class="logo" href="#" aria-label="VISIT 홈" data-go="0"><img src="./assets/logo.png" alt="VISIT"></a>
-    <nav class="en" aria-label="주 메뉴">
-      <a href="#" data-go="1">Business</a>
-      <a href="#" data-go="2">Service</a>
-      <a href="#" data-go="3">Tech</a>
-      <a href="#" data-go="5">News</a>
-      <a href="#" data-go="6">Contact</a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a href="#" data-go="0" data-on="0">Main</a>
+      <a href="#" data-go="1" data-on="1">Business</a>
+      <div class="dd">
+        <button type="button" data-go="2" data-on="2 3" aria-haspopup="true">Shop</button>
+        <div class="dd-menu">
+          <a href="#" data-go="2">Product</a>
+          <a href="#" data-go="3">Tech</a>
+          <a href="#" data-go="2">Store</a>
+        </div>
+      </div>
+      <a href="#" data-go="5" data-on="5">Newsroom</a>
+      <a href="#" data-go="6" data-on="6">Team</a>
     </nav>
-    <a class="btn" href="#" data-go="6">문의하기</a>
+    <div class="lang"><b>KR</b>|<span>EN</span></div>
     <button type="button" class="menu-btn" id="menuBtn" aria-label="메뉴 열기" aria-expanded="false" aria-controls="menu"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h16M4 16h16"/></svg></button>
   </header>
 
@@ -652,6 +668,8 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
     cnt.textContent = num;
     planBtns.forEach((b, n) => b.setAttribute('aria-current', n === idx ? 'true' : 'false'));
     [...menuList.children].forEach((li, n) => li.firstChild.setAttribute('aria-current', n === idx ? 'true' : 'false'));
+    document.querySelectorAll('.gnb [data-on]').forEach(el => el.classList.toggle('on', el.dataset.on.split(' ').includes(String(idx))));
+    { const ae = document.activeElement; if (ae && ae.closest && ae.closest('.gnb')) ae.blur(); }
     booths.forEach(b => b._hs.forEach(h => { h.tabIndex = b._i === idx ? 0 : -1; }));
     hideNote();
   }
