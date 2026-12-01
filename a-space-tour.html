@@ -19,6 +19,18 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
 @keyframes vrise{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
 .vrise{animation:vrise .8s cubic-bezier(.2,.7,.2,1) both}
 @media (prefers-reduced-motion:reduce){.vrise{animation:none}}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb>a,.gnb .dd>button{font:500 16px Poppins,sans-serif;color:#fff;background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+.gnb>a:hover,.gnb .dd>button:hover,.gnb .dd:focus-within>button{opacity:1;background:rgba(255,255,255,.08)}
+.gnb>a.on,.gnb .dd>button.on,.gnb>a.on:hover{opacity:1;color:#FF004D}
+.dd{position:relative}
+.dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;transform:translate(-50%,-6px);min-width:150px;background:#111317;border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:6px;box-shadow:0 10px 30px rgba(0,0,0,.25);opacity:0;visibility:hidden;transition:.2s}
+.dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:#979797}
+.dd-menu a:hover{background:rgba(255,255,255,.06);color:#fff}
+.lang{font-family:Poppins,sans-serif;font-size:14px;color:#979797;display:flex;gap:8px;align-items:center}
+.lang b{color:#fff;font-weight:500}
 @media (max-width:860px){.v-hide-sm{display:none !important}}
 </style>
 </helmet>
@@ -27,21 +39,24 @@ button:focus-visible,a:focus-visible{outline:2px solid #ffffff;outline-offset:3p
   <canvas data-stage="visit" ref="{{ setCanvas }}" onPointerDown="{{ onDown }}" onPointerMove="{{ onMove }}" onPointerUp="{{ onUp }}" onPointerLeave="{{ onLeave }}" role="img" aria-label="다면체로 이루어진 360도 가상 공간. 드래그해 둘러보고 핫스팟을 눌러 섹션으로 이동합니다." style="position: absolute; left: 0px; top: 0px; width: 100%; height: 100%; display: block; touch-action: none; cursor: grab"></canvas>
 
   <header style="position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 28px clamp(20px, 5vw, 72px); pointer-events: none">
-    <a href="#" aria-label="VISIT 홈" style="display: flex; align-items: center; min-height: 44px; pointer-events: auto">
+    <a href="#" aria-label="VISIT 홈" onClick="{{ gnb.main }}" style="display: flex; align-items: center; min-height: 44px; pointer-events: auto">
       <img src="./visit-logo-white.svg" alt="VISIT" style="height: 30px; width: auto; display: block">
     </a>
-    <nav class="v-hide-sm" aria-label="주 메뉴" style="display: flex; align-items: center; gap: 44px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 18px; pointer-events: auto">
-      <a href="#" style="color: {{accent}}; min-height: 44px; display: flex; align-items: center">Main</a>
-      <a href="#" style="min-height: 44px; display: flex; align-items: center">Business</a>
-      <a href="#" style="min-height: 44px; display: flex; align-items: center">Shop</a>
-      <a href="#" style="min-height: 44px; display: flex; align-items: center">Newsroom</a>
-      <a href="#" style="min-height: 44px; display: flex; align-items: center">Team</a>
+    <nav class="v-hide-sm gnb" aria-label="주 메뉴" style="pointer-events: auto">
+      <a href="#" class="{{ gnb.onMain }}" onClick="{{ gnb.main }}">Main</a>
+      <a href="#" class="{{ gnb.onBiz }}" onClick="{{ gnb.biz }}">Business</a>
+      <div class="dd">
+        <button type="button" class="{{ gnb.onShop }}" onClick="{{ gnb.shop }}" aria-haspopup="true">Shop</button>
+        <div class="dd-menu">
+          <a href="#" onClick="{{ gnb.shop }}">Product</a>
+          <a href="#" onClick="{{ gnb.tech }}">Tech</a>
+          <a href="#" onClick="{{ gnb.shop }}">Store</a>
+        </div>
+      </div>
+      <a href="#" class="{{ gnb.onNews }}" onClick="{{ gnb.news }}">Newsroom</a>
+      <a href="#" class="{{ gnb.onTeam }}" onClick="{{ gnb.team }}">Team</a>
     </nav>
-    <div style="display: flex; align-items: center; gap: 10px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 16px; pointer-events: auto">
-      <a href="#" style="min-height: 44px; display: flex; align-items: center">KR</a>
-      <span aria-hidden="true" style="color: #979797">|</span>
-      <a href="#" style="color: #979797; min-height: 44px; display: flex; align-items: center">EN</a>
-    </div>
+    <div class="v-hide-sm lang" style="pointer-events: auto"><b>KR</b>|<span>EN</span></div>
   </header>
 
   <nav class="v-hide-sm" aria-label="공간 이동" style="position: absolute; right: clamp(20px, 5vw, 72px); top: 50%; transform: translateY(-50%); display: flex; flex-direction: column; align-items: flex-end; gap: 2px">
@@ -571,6 +586,9 @@ class Component extends DCLogic {
       nextLabel: this.names[(s + 1) % this.N],
       prev: () => this.go(this.scene - 1),
       next: () => this.go(this.scene + 1),
+      gnb: (() => { const to = (i) => (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); const ae = document.activeElement; if (ae && ae.blur) ae.blur(); this.go(i); };
+        return { main: to(0), biz: to(1), shop: to(2), tech: to(3), news: to(5), team: to(6),
+          onMain: s === 0 ? 'on' : '', onBiz: s === 1 ? 'on' : '', onShop: (s === 2 || s === 3) ? 'on' : '', onNews: s === 5 ? 'on' : '', onTeam: s === 6 ? 'on' : '' }; })(),
       index: this.names.map((label, i) => ({
         num: '0' + (i + 1),
         label: label,
