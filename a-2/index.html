@@ -51,9 +51,14 @@
 .hud .live{color:var(--accent);display:inline-flex;gap:6px;align-items:center}
 .hud .live::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor;animation:blink 1.6s infinite}
 @keyframes blink{50%{opacity:.25}}
-.hint{position:absolute;z-index:3;left:50%;top:26%;transform:translate(-50%,-50%);font:500 13px var(--f-kr);color:#fff;padding:8px 14px;border-radius:8px;background:rgba(0,0,0,.5);backdrop-filter:blur(6px);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.hint{position:absolute;z-index:3;left:50%;top:calc(env(safe-area-inset-top,0px) + 92px);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font:600 15px var(--f-kr);color:#fff;text-shadow:0 1px 10px rgba(0,6,12,.85),0 0 2px rgba(0,6,12,.6);pointer-events:none;transition:opacity .6s;white-space:nowrap}
+.hint .i360{animation:i360float 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 10px rgba(0,6,12,.8))}
+.hint[hidden]{display:none}
+@keyframes i360float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}
+@media (prefers-reduced-motion:reduce){.hint .i360{animation:none}}
+@media (max-height:780px) and (min-width:641px){.hint{top:calc(env(safe-area-inset-top,0px) + 72px);flex-direction:row;gap:8px;font-size:13px}.hint .i360{width:32px;height:32px}}
 .hint.gone{opacity:0}
-@media (max-width:640px){.hud{display:none}.scenes{bottom:24px}.hint{top:auto;bottom:84px;transform:translateX(-50%)}.seg button{padding:8px 11px}}
+@media (max-width:640px){.hud{display:none}.scenes{bottom:24px}.hint{top:84px;transform:translateX(-50%);gap:2px;font-size:13px}.hint .i360{width:36px;height:36px}.seg button{padding:8px 11px}}
 @media (max-width:360px){.seg button{padding:7px 9px;font-size:12px}}
 
 /* ---------- We're: 좌 헤드라인 / 우 본문 + 점 파형 배경 ---------- */
@@ -197,7 +202,7 @@
     <div id="pano" class="view360-container"><canvas class="view360-canvas"></canvas></div>
     <div class="hero-veil"></div>
     <div class="hud" aria-hidden="true"><span class="live">360° VIEW</span><br>HEADING <b id="hdg">000°</b></div>
-    <div class="hint gone" id="hint" aria-hidden="true">← 드래그해서 둘러보기 →</div>
+    <div class="hint gone" id="hint" aria-hidden="true"><svg class="i360" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="19" stroke="currentColor" stroke-width="2"/><ellipse cx="28" cy="28" rx="26" ry="9" stroke="#fff" stroke-width="2"/><text x="28" y="32.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="13" fill="currentColor">360</text></svg><span>화면을 드래그해서 360도로 둘러보세요</span></div>
     <div class="hero-in">
       <h1>모든 이동이 정보가 되는 곳,<br><em>VISIT</em></h1>
       <p class="hero-sub">실내외 어디든, 내 걸음이 닿는 모든 공간을<br>실시간으로 빠르게, 360도로 다채롭게.</p>
@@ -455,9 +460,8 @@ document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
     const viewer=new View360(el,{projection:proj('office-lounge'),initialYaw:0,initialPitch:-4,fov:innerWidth<700?95:105,
       pitchRange:{min:-60,max:45},zoom:false,wheelScrollable:true,scrollable:true,gyro:false,useGrabCursor:true,
       autoplay:reduce?false:{delay:1800,speed:.4,pauseOnHover:false,canInterrupt:true}});
-    viewer.on('ready',()=>{el.classList.add('ready');hint.classList.remove('gone');setTimeout(()=>hint.classList.add('gone'),4500);});
+    viewer.on('ready',()=>{el.classList.add('ready');hint.classList.remove('gone');});
     viewer.on('viewChange',()=>{const d=((viewer.camera.yaw%360)+360)%360;hdg.textContent=String(Math.round(d)%360).padStart(3,'0')+'°';});
-    viewer.on('inputStart',()=>hint.classList.add('gone'));
     viewer.on('load',()=>{if(nextYaw!==null){viewer.camera.lookAt({yaw:nextYaw,pitch:-4});nextYaw=null;}});
     scenes.forEach(b=>b.addEventListener('click',()=>{
       if(b.getAttribute('aria-pressed')==='true')return;
