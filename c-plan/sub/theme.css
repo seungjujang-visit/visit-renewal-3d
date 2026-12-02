@@ -69,7 +69,6 @@ body{background:transparent}
 .phero .lead{margin-left:0;color:#fff;text-shadow:0 1px 16px rgba(0,6,12,.6)}
 .phero .acts{justify-content:flex-start}
 .phero .eyebrow{font-size:16px;color:#fff;display:inline-flex;align-items:center;gap:10px}
-.phero .eyebrow::before{content:"";width:28px;height:2px;background:#FF004D}
 .phero .look{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(40px,6vw,84px);display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.9);pointer-events:none}
 .phero .look i{display:grid;place-items:center;width:64px;height:64px;border-radius:50%;border:1px solid rgba(255,255,255,.7);font:500 12px Poppins,sans-serif;font-style:normal;letter-spacing:.06em;animation:lk 2.4s ease-in-out infinite}
 @keyframes lk{0%,100%{transform:translateX(0)}50%{transform:translateX(-10px)}}
@@ -85,3 +84,4 @@ body{background:transparent}
 .btn-glass{background:rgba(255,255,255,.16);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
 .ftr{background:rgba(0,6,12,.6)}
 .ftr select{background-color:rgba(0,6,12,.6)}
+.hcta{border-radius:8px}
