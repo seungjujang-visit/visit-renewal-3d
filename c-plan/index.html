@@ -240,7 +240,7 @@ body.hero .seg.top{display:inline-flex}
 @media (min-width:861px){body.hero .specs{position:relative;top:8px}}
 /* 둘러보기 안내 문구: 화면 중앙 (PC). 전환 버튼은 그 자리였던 상단으로 */
 @media (min-width:861px){
-  .look{top:var(--look-top,50%);left:var(--look-left,50%);animation-name:lookfloatc;transition:top .4s,left .4s}
+  .look{top:var(--look-top,32%);left:var(--look-left,50%);animation-name:lookfloatc;transition:top .4s,left .4s}
   .seg.top{top:84px}
 }
 @keyframes lookfloatc{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(-50%,calc(-50% - 5px))}}
@@ -520,13 +520,13 @@ body.hero .seg.top{display:inline-flex}
     const look = document.querySelector('.look'); if (!look) return;
     look.style.removeProperty('--look-top'); look.style.removeProperty('--look-left');
     if (innerWidth <= 860) return;
-    const w = look.offsetWidth, h = look.offsetHeight, pad = 14;
+    const w = look.offsetWidth, h = look.offsetHeight, pad = 28;
     const textRect = el => { const rg = document.createRange(); rg.selectNodeContents(el); const rs = [...rg.getClientRects()].filter(r => r.width && r.height);
       if (!rs.length) return el.getBoundingClientRect();
       return { left: Math.min(...rs.map(r => r.left)), right: Math.max(...rs.map(r => r.right)), top: Math.min(...rs.map(r => r.top)), bottom: Math.max(...rs.map(r => r.bottom)), width: 1, height: 1 }; };
     const kids = [...copy.children].map(textRect).filter(r => r.width && r.height);
     const hits = (cx, cy) => kids.some(r => !(cx + w / 2 + pad < r.left || cx - w / 2 - pad > r.right || cy + h / 2 + pad < r.top || cy - h / 2 - pad > r.bottom));
-    const cx = innerWidth / 2, cy = innerHeight / 2;
+    const cx = innerWidth / 2, cy = innerHeight * 0.32;
     if (!hits(cx, cy)) return;                                   // 기본: 화면 정중앙
     const right = Math.max(...kids.map(r => r.right));
     const rx = (right + innerWidth) / 2;                          // 글 오른쪽 빈 곳의 가운데
