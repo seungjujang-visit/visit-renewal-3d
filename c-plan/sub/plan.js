@@ -15,7 +15,7 @@
   <div class="wrap">
     <a href="${home()}" class="logo" aria-label="VISIT 홈"><img src="img/${LOGO}" alt="VISIT"></a>
     <nav class="gnb" aria-label="주 메뉴">
-      <a href="${home()}">Main</a>
+      <a href="${home()}">${PLAN==='c'?'Home':'Main'}</a>
       <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
       <div class="dd">
         <a href="shop.html"${on(shop)} aria-haspopup="true">Product</a>
@@ -33,7 +33,7 @@
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
-  <a href="${home()}">Main</a>
+  <a href="${home()}">${PLAN==='c'?'Home':'Main'}</a>
   <a href="business.html"${on(p==='business')}>Business</a>
   <div class="mgrp"><a href="shop.html"${on(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
@@ -52,7 +52,7 @@
   ${PLAN==='d'?'<span class="t">전시 안내도</span>':''}
   <div class="tabs">${HM?`<a href="${home()}" aria-label="Home"><b>01</b><span>Home</span></a>`:''}${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(k+1+HM)}</b><span>${o[1]}</span></a>`).join('')}</div>
   ${PLAN==='c'?`<span class="nx" aria-hidden="true">Next · ${nx[1]}</span>`:''}
-  <div class="arr"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div>
+  <div class="arr"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:(PLAN==='c'?'Home':'Main')}">${ARROW_L}</a><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div>
 </nav>`);
   }
 
