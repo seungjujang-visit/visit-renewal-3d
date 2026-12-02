@@ -66,7 +66,23 @@ body{background:transparent}
 .phero::before{display:none}
 .phero .wrap{width:100%;max-width:none;padding-inline:clamp(20px,4vw,56px)}
 .phero h1{font-size:clamp(40px,6.4vw,96px);line-height:1.12;letter-spacing:-.02em;text-shadow:0 2px 30px rgba(0,6,12,.45)}
-.phero .lead{margin-left:0;color:#fff;text-shadow:0 1px 16px rgba(0,6,12,.6)}
+.phero .lead{margin-left:0;color:rgba(255,255,255,.84);text-shadow:0 1px 16px rgba(0,6,12,.6)}
+.phero h1{color:#fff}.phero h1 .k{color:#FF004D}
+/* 아래 고정 바: 홈 하단 바와 같은 모양 */
+.pbar{gap:24px;padding:14px clamp(20px,4vw,56px) calc(18px + env(safe-area-inset-bottom,0px));border-top-color:rgba(255,255,255,.26)}
+.pbar .cnt span{color:rgba(255,255,255,.7)}
+.pbar .tabs{display:flex;gap:4px;max-width:none;padding:4px;border:0;border-radius:0;background:transparent;overflow:auto;scrollbar-width:none}
+.pbar .tabs::-webkit-scrollbar{display:none}
+.pbar .tabs a{flex:none;min-height:44px;padding:0 16px;border-left:0;border-radius:999px;font:500 15px Poppins,sans-serif;color:rgba(255,255,255,.76)}
+.pbar .tabs a b{display:none}
+.pbar .tabs a:hover{color:#fff;background:rgba(255,255,255,.12)}
+.pbar .tabs a.on{background:#fff;color:#212324}
+.pbar .nx{margin-left:auto;font:500 14px Poppins,sans-serif;letter-spacing:.02em;color:rgba(255,255,255,.75);white-space:nowrap}
+.pbar .nx + .arr{margin-left:0}
+.pbar .arr a{border-color:rgba(255,255,255,.7);background:rgba(0,6,12,.25)}
+.pbar .arr a:hover{background:rgba(255,255,255,.16)}
+@media (max-width:1100px){.pbar .nx{display:none}}
+@media (max-width:960px){.pbar{gap:12px;padding:10px 20px calc(14px + env(safe-area-inset-bottom,0px))}.pbar .tabs{display:none}.pbar .cnt{flex:1}}
 .phero .acts{justify-content:flex-start}
 .phero .eyebrow{font-size:16px;color:#fff;display:inline-flex;align-items:center;gap:10px}
 .phero .look{position:absolute;right:clamp(20px,4vw,56px);bottom:clamp(40px,6vw,84px);display:flex;align-items:center;gap:12px;font-size:14px;color:rgba(255,255,255,.9);pointer-events:none}
@@ -85,3 +101,36 @@ body{background:transparent}
 .ftr{background:rgba(0,6,12,.6)}
 .ftr select{background-color:rgba(0,6,12,.6)}
 .hcta{border-radius:8px}
+/* ===== 홈 화면과 같은 디자인 규칙 ===== */
+:root{--accent:#FF004D;--grad:#FF004D}
+body{font-weight:400}
+/* 상단: 홈 섹션과 같은 글자 크기, 왼쪽 어둠, 버튼 */
+.phero{background:linear-gradient(90deg,rgba(0,6,12,.72) 0,rgba(0,6,12,.36) 38%,rgba(0,6,12,0) 66%)}
+.phero .wrap>*{max-width:640px}
+.phero h1{font-size:clamp(34px,4.2vw,64px);line-height:1.18;letter-spacing:-.02em;margin-top:16px}
+.phero .eyebrow{font-weight:600;letter-spacing:0}
+.phero .lead{font-size:17px;font-weight:400;line-height:1.65;max-width:520px;margin-top:16px}
+.phero .acts{margin-top:24px}
+.btn,.btn-white,.btn-lg{border-radius:8px}
+.btn{font-size:16px;letter-spacing:0;padding:0 24px}
+.btn-accent:hover{filter:none;background:#E00044}
+.phero .btn-white{background:#FF004D;color:#fff}
+.phero .btn-white:hover{background:#E00044}
+/* 본문: 제목, 라벨, 설명 글 */
+.h-xl{font-size:clamp(30px,3.8vw,58px);line-height:1.22;letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,6,12,.4)}
+.h-lg{letter-spacing:-.01em}
+.eyebrow{font:600 16px Poppins,sans-serif;letter-spacing:0;color:#fff}
+.lead{font-size:17px;font-weight:400;line-height:1.65;color:rgba(255,255,255,.84)}
+.card .num{color:rgba(255,255,255,.7)}
+/* 둘러보기 안내: 홈과 같은 360 아이콘 */
+.phero .look{left:50%;top:32%;right:auto;bottom:auto;transform:translate(-50%,-50%);flex-direction:column;gap:6px;text-align:center;white-space:nowrap;font-size:15px;font-weight:600;color:#fff;text-shadow:0 1px 10px rgba(0,6,12,.85),0 0 2px rgba(0,6,12,.6);transition:left .4s}
+.phero .look .i360{animation:i360float 2.6s ease-in-out infinite;filter:drop-shadow(0 2px 10px rgba(0,6,12,.8))}
+@keyframes i360float{0%,100%{transform:translateY(2px)}50%{transform:translateY(-7px)}}
+@media (max-width:860px){
+  .phero{background:linear-gradient(0deg,rgba(0,6,12,.9) 0,rgba(0,6,12,.6) 40%,rgba(0,6,12,0) 72%)}
+  .phero .look{top:96px;transform:translateX(-50%);gap:2px;font-size:13px}
+  .phero .look span{display:inline}
+  .phero .look .i360{width:36px;height:36px}
+}
+@media (prefers-reduced-motion:reduce){.phero .look .i360{animation:none}}
+

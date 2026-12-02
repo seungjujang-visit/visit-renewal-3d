@@ -46,11 +46,12 @@
   const prevNext=()=>{const i=idx(),n=ORDER.length;return i<0?[null,ORDER[0]]:[i>0?ORDER[i-1]:null,ORDER[(i+1)%n]];};
 
   function bar(label){
-    const i=idx(),[pv,nx]=prevNext();
+    const i=idx(),[pv,nx]=prevNext(),HM=PLAN==='c'?1:0;
     document.body.insertAdjacentHTML('beforeend',`<nav class="pbar" aria-label="${label}">
-  <div class="cnt" aria-label="현재 페이지"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div>
+  <div class="cnt" aria-label="현재 페이지"><b>${i<0?'–':pad(i+1+HM)}</b><span>/ ${pad(ORDER.length+HM)}</span></div>
   ${PLAN==='d'?'<span class="t">전시 안내도</span>':''}
-  <div class="tabs">${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(k+1)}</b><span>${o[1]}</span></a>`).join('')}</div>
+  <div class="tabs">${HM?`<a href="${home()}" aria-label="Home"><b>01</b><span>Home</span></a>`:''}${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(k+1+HM)}</b><span>${o[1]}</span></a>`).join('')}</div>
+  ${PLAN==='c'?`<span class="nx" aria-hidden="true">Next · ${nx[1]}</span>`:''}
   <div class="arr"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div>
 </nav>`);
   }
@@ -61,7 +62,12 @@
     const cv=document.createElement('canvas');cv.id='pano';cv.setAttribute('role','img');cv.setAttribute('aria-label','화면 전체를 감싸는 360도 사진');
     const sc=document.createElement('div');sc.className='scrim';document.body.prepend(sc);document.body.prepend(cv);
     const hero=document.querySelector('.phero');
-    if(hero)hero.insertAdjacentHTML('beforeend','<div class="look" aria-hidden="true"><i>Drag</i><span>드래그해서 360도로 둘러보세요</span></div>');
+    if(hero){hero.insertAdjacentHTML('beforeend','<div class="look" aria-hidden="true"><svg class="i360" width="56" height="56" viewBox="0 0 56 56" fill="none"><circle cx="28" cy="28" r="19" stroke="currentColor" stroke-width="2"/><ellipse cx="28" cy="28" rx="26" ry="9" stroke="#fff" stroke-width="2"/><text x="28" y="32.5" text-anchor="middle" font-family="Poppins, sans-serif" font-weight="600" font-size="13" fill="currentColor">360</text></svg><span>화면을 드래그해서 360도로 둘러보세요</span></div>');
+      const lk=hero.querySelector('.look'),wr=hero.querySelector('.wrap');
+      const place=()=>{lk.style.left='';if(innerWidth<=860||!wr)return;const b=lk.getBoundingClientRect();let r=0,t=1e9;
+        [...wr.children].forEach(e=>{const rg=document.createRange();rg.selectNodeContents(e);let cs=[...rg.getClientRects()].filter(c=>c.width&&c.height);if(!cs.length)cs=[e.getBoundingClientRect()];cs.forEach(c=>{if(c.width){r=Math.max(r,c.right);t=Math.min(t,c.top);}});});
+        if(r+28>innerWidth/2-b.width/2&&t-28<b.bottom)lk.style.left=Math.round((Math.min(r,innerWidth-b.width-80)+innerWidth)/2)+'px';};
+      place();addEventListener('resize',place);addEventListener('load',place);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(place);}
     const gl=cv.getContext('webgl',{antialias:false});
     const src=i%2?'../assets/pano-outdoor.jpg':'../assets/pano-indoor.jpg';
     if(!gl){document.documentElement.style.background=`#00060C url(${src}) center/cover fixed`;return;}
