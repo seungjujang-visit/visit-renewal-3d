@@ -225,14 +225,14 @@
   <!-- 목적별 바로가기: 방문 목적을 고르면 가장 짧은 길을 안내 -->
   <section class="goal-sec" id="goals" aria-labelledby="goalT">
     <div class="wrap">
-      <div class="goal-h rv"><h2 id="goalT">어떤 일로 오셨나요?</h2><p>고르면 가장 짧은 길을 안내합니다.</p></div>
+      <div class="goal-h rv"><h2 id="goalT">어떤 일로 오셨나요?</h2></div>
       <div class="goals rv" role="group" aria-labelledby="goalT">
         <button type="button" class="goal" data-goal="partner" aria-pressed="false"><span class="n">01</span><b>도입·제휴를 검토합니다</b><span class="d">기업, 기관, 공간 운영자</span><span class="go">고객 사례부터 보기<i aria-hidden="true">→</i></span></button>
         <button type="button" class="goal" data-goal="invest" aria-pressed="false"><span class="n">02</span><b>투자 정보를 찾습니다</b><span class="d">투자자, 언론</span><span class="go">핵심 수치부터 보기<i aria-hidden="true">→</i></span></button>
         <button type="button" class="goal" data-goal="app" aria-pressed="false"><span class="n">03</span><b>라운드픽을 써 보고 싶습니다</b><span class="d">360VR 촬영, 지도 제작</span><span class="go">앱부터 받기<i aria-hidden="true">→</i></span></button>
         <button type="button" class="goal" data-goal="job" aria-pressed="false"><span class="n">04</span><b>함께 일하고 싶습니다</b><span class="d">채용, 커피챗</span><span class="go">팀부터 보기<i aria-hidden="true">→</i></span></button>
       </div>
-      <p class="ghint" id="ghint">아직 고르지 않으셨다면 아래에서 전체 내용을 순서대로 볼 수 있습니다.</p>
+      <p class="ghint" id="ghint" style="display:none" aria-hidden="true"></p>
       <div class="gpath" id="gpath" hidden aria-live="polite">
         <div><ol class="gsteps" id="gsteps"></ol></div>
         <div class="cta" id="gcta"></div>
