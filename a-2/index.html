@@ -171,7 +171,7 @@
 .goal .n{font:600 13px var(--f-en);color:var(--t4)}
 .goal b{font-size:clamp(18px,1.6vw,22px);letter-spacing:-.03em;line-height:1.3}
 .goal .d{font-size:14px;color:var(--t3);line-height:1.55}
-.goal .go{margin-top:auto;display:flex;align-items:center;justify-content:space-between;font-size:13px;font-weight:600;color:var(--t3)}
+.goal .go{margin-top:auto;display:flex;align-items:center;justify-content:flex-end;font-size:13px;font-weight:600;color:var(--t3)}
 .goal .go i{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.08);font-style:normal;transition:background .25s,transform .25s}
 .goal[aria-pressed="true"]{background:#fff;color:#111;border-color:#fff}
 .goal[aria-pressed="true"] .n{color:var(--red)}
@@ -227,15 +227,10 @@
     <div class="wrap">
       <div class="goal-h rv"><h2 id="goalT">어떤 일로 오셨나요?</h2></div>
       <div class="goals rv" role="group" aria-labelledby="goalT">
-        <button type="button" class="goal" data-goal="partner" aria-pressed="false"><span class="n">01</span><b>도입·제휴를 검토합니다</b><span class="d">기업, 기관, 공간 운영자</span><span class="go">고객 사례부터 보기<i aria-hidden="true">→</i></span></button>
-        <button type="button" class="goal" data-goal="invest" aria-pressed="false"><span class="n">02</span><b>투자 정보를 찾습니다</b><span class="d">투자자, 언론</span><span class="go">핵심 수치부터 보기<i aria-hidden="true">→</i></span></button>
-        <button type="button" class="goal" data-goal="app" aria-pressed="false"><span class="n">03</span><b>라운드픽을 써 보고 싶습니다</b><span class="d">360VR 촬영, 지도 제작</span><span class="go">앱부터 받기<i aria-hidden="true">→</i></span></button>
-        <button type="button" class="goal" data-goal="job" aria-pressed="false"><span class="n">04</span><b>함께 일하고 싶습니다</b><span class="d">채용, 커피챗</span><span class="go">팀부터 보기<i aria-hidden="true">→</i></span></button>
-      </div>
-      <p class="ghint" id="ghint" style="display:none" aria-hidden="true"></p>
-      <div class="gpath" id="gpath" hidden aria-live="polite">
-        <div><ol class="gsteps" id="gsteps"></ol></div>
-        <div class="cta" id="gcta"></div>
+        <a class="goal" href="reference.html"><span class="n">01</span><b>도입·제휴를 검토합니다</b><span class="d">기업, 기관, 공간 운영자</span><span class="go"><i aria-hidden="true">→</i></span></a>
+        <a class="goal" href="business.html"><span class="n">02</span><b>투자 정보를 찾습니다</b><span class="d">투자자, 언론</span><span class="go"><i aria-hidden="true">→</i></span></a>
+        <a class="goal" href="shop.html"><span class="n">03</span><b>라운드픽을 써 보고 싶습니다</b><span class="d">360VR 촬영, 지도 제작</span><span class="go"><i aria-hidden="true">→</i></span></a>
+        <a class="goal" href="team.html"><span class="n">04</span><b>함께 일하고 싶습니다</b><span class="d">채용, 커피챗</span><span class="go"><i aria-hidden="true">→</i></span></a>
       </div>
     </div>
   </section>
@@ -469,32 +464,6 @@ document.querySelectorAll('.cnt').forEach(el=>cio.observe(el));
       nextYaw=START_YAW[b.dataset.scene]||0;viewer.load(proj(b.dataset.scene));
     }));
   }catch(err){console.warn('View360 init failed',err);}
-})();
-</script>
-<script>
-/* 목적별 바로가기 */
-(()=>{
-  const C=VISIT.CONTACT, IR=VISIT.IR;
-  const G={
-    partner:{name:'도입·제휴 검토',steps:[['고객 사례','#reference'],['라운드픽 기능','shop.html'],['기술과 특허','tech.html']],cta:[['제휴 문의하기',C,'btn-white'],['회사 소개서 받기',IR,'btn-glass',1]]},
-    invest:{name:'투자 정보',steps:[['핵심 수치','#growth'],['회사와 연혁','business.html'],['최신 뉴스','#newsroom']],cta:[['투자 문의하기',C,'btn-white'],['회사 소개서 받기',IR,'btn-glass',1]]},
-    app:{name:'라운드픽 써 보기',steps:[['웹에서 보기','https://roundpic.io/',1],['라운드픽 기능','shop.html']],cta:[]},
-    job:{name:'채용',steps:[['회사 이야기','business.html'],['팀 문화와 공고','team.html'],['커피챗 신청','https://visitinc.kr/coffeechat',1]],cta:[['채용 공고 보기','team.html','btn-white']]}
-  };
-  const ext=o=>o?' target="_blank" rel="noopener"':'';
-  const btns=[...document.querySelectorAll('.goal')],path=document.getElementById('gpath'),hint=document.getElementById('ghint');
-  let cur=null;
-  function set(g,keep){
-    cur=G[g]?(cur===g&&!keep?null:g):null;
-    btns.forEach(b=>b.setAttribute('aria-pressed',b.dataset.goal===cur?'true':'false'));
-    const d=G[cur];hint.hidden=!!d;path.hidden=!d;
-    if(d){
-      document.getElementById('gsteps').innerHTML=d.steps.map((s,i)=>`<li><a href="${s[1]}"${ext(s[2])}><i>${i+1}</i>${s[0]}</a></li>`).join('');
-      document.getElementById('gcta').innerHTML=d.cta.map(c=>`<a class="btn ${c[2]}" href="${c[1]}"${ext(c[3])}>${c[0]}</a>`).join('');
-    }
-  }
-  btns.forEach(b=>b.addEventListener('click',()=>set(b.dataset.goal)));
-  const q=new URLSearchParams(location.search).get('goal');if(G[q])set(q,true);
 })();
 </script>
 </body>
