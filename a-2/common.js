@@ -74,7 +74,7 @@ document.documentElement.classList.add('js');
     </div>
     <dl class="addr rv">
       <div><dt>본사</dt><dd>강원특별자치도 원주시 지정면 신평석화로 236-1, 1동<span>(26358)</span></dd></div>
-      <div><dt>기업부설연구소</dt><dd>서울 영등포구 여의도동 여의대로 8, A2002호<span>(07320)</span></dd></div>
+      <div><dt>기업부설연구소</dt><dd>서울 용산구 백범로 340, 6층<span>(04368)</span></dd></div>
       <div><dt>싱가폴 법인</dt><dd>1 Raffles Place, #20-02 One Raffles Place, Singapore<span>(048616)</span></dd></div>
     </dl>
     <div class="etc rv">
