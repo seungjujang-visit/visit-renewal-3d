@@ -102,6 +102,7 @@ body{background:transparent}
 .ftr select{background-color:rgba(0,6,12,.6)}
 .hcta{border-radius:8px}
 /* ===== 홈 화면과 같은 디자인 규칙 ===== */
+.btn .arr{display:none}
 :root{--accent:#FF004D;--grad:#FF004D}
 body{font-weight:400}
 /* 상단: 홈 섹션과 같은 글자 크기, 왼쪽 어둠, 버튼 */
