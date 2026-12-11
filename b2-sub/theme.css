@@ -1,0 +1,99 @@
+/* ===== 공통: A안 모양 GNB ===== */
+.hdr .wrap{justify-content:space-between;gap:24px}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb>a,.gnb .dd>a{font:500 16px Poppins,sans-serif;color:var(--g-fg);background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+.gnb>a:hover,.gnb .dd>a:hover,.gnb .dd:focus-within>a{opacity:1;background:var(--g-hov)}
+.gnb>a.on,.gnb .dd>a.on{opacity:1;color:var(--g-on)}
+.gnb .dd{position:relative;display:block}
+.gnb .dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;margin:0;transform:translate(-50%,-6px);min-width:150px;display:block;background:var(--g-mbg);border:1px solid var(--g-mbd);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,6,12,.2);opacity:0;visibility:hidden;transition:.2s}
+.gnb .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.gnb .dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:var(--g-mfg)}
+.gnb .dd-menu a:hover{background:var(--g-hov);color:var(--g-fg)}
+.gnb .dd-menu a.on{color:var(--g-on)}
+.hdr .lang{font:500 14px Poppins,sans-serif;color:var(--g-mfg);display:flex;gap:8px;align-items:center;margin:0}
+.hdr .lang b{color:var(--g-fg);font-weight:500}
+.logo img{height:26px}
+.hright{display:flex;align-items:center;gap:16px}.hcta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF004D;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hcta:hover{background:#E00044;color:#fff}
+.hdr .burger{margin-left:0}
+@media (max-width:900px){.gnb,.hdr .lang{display:none}}
+@media (max-width:900px){.hright{margin-left:auto}.hcta{min-height:40px;padding:0 14px;font-size:14px}}
+.mnav a.on{color:var(--accent)}
+/* 페이지 이동 바 / 목록 공통 */
+.pbar a,.pidx a{text-decoration:none}
+
+/* ===== B′안: 360 워크스루와 같은 와이어프레임 공간 ===== */
+:root{--bg:#00060C;--s1:rgba(0,6,12,.72);--s2:rgba(255,255,255,.05);--s3:#0D1722;--line:rgba(255,255,255,.22);--line2:rgba(255,255,255,.5);--accent:#FF004D;--grad:#FF004D;
+  --g-fg:#fff;--g-hov:rgba(255,255,255,.08);--g-on:#FF004D;--g-mbg:#00060C;--g-mbd:rgba(255,255,255,.3);--g-mfg:#979797}
+body{background:#00060C}
+/* 본문 뒤로 이어지는 바닥 격자 */
+main{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.045) 1px,transparent 1px);background-size:88px 88px;background-position:50% 0}
+.hdr.solid{background:rgba(0,6,12,.86);border-bottom-color:rgba(255,255,255,.16)}
+.mnav{background:#00060C}
+.gnb .dd-menu{border-radius:0;box-shadow:none}
+.gnb .dd-menu a{border-radius:0}
+.hcta{border-radius:10px}
+/* 히어로: 방 안에 서서 다음 문을 바라보는 화면 */
+.phero{text-align:left;min-height:min(82vh,800px);display:flex;align-items:center;padding-bottom:clamp(72px,8vw,112px);background:#00060C}
+.phero::before{display:none}
+.phero canvas.room{position:absolute;inset:0;width:100%;height:100%;display:block}
+.phero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,6,12,.9) 0,rgba(0,6,12,.6) 38%,rgba(0,6,12,0) 62%),linear-gradient(180deg,transparent 78%,#00060C 100%);pointer-events:none}
+.phero .wrap{width:100%;z-index:1}
+.phero .wrap>*{max-width:min(600px,100%)}
+.phero h1{font-size:clamp(36px,4.6vw,66px);letter-spacing:-.01em;line-height:1.22}
+.phero .lead{margin-left:0;color:rgba(255,255,255,.82)}
+.phero .acts{justify-content:flex-start}
+.phero .pno{display:none}
+.eyebrow{font-size:clamp(16px,1.5vw,22px);letter-spacing:.02em}
+/* 들어온 공간으로 돌아가기 */
+.pback{display:inline-flex;align-items:center;gap:12px;min-height:44px;margin-bottom:28px;padding:0 18px 0 12px;border:1px solid rgba(255,255,255,.5);border-radius:999px;background:rgba(0,6,12,.72);font-size:14px;font-weight:500;color:rgba(255,255,255,.86);text-decoration:none;transition:border-color .2s,color .2s}
+.pback b{font:500 13px Poppins,sans-serif;color:#979797}
+.pback svg{width:18px;height:18px}
+.pback:hover{border-color:#FF004D;color:#fff}
+/* 다음 공간으로 가는 문 표지 */
+.pdoor{position:absolute;z-index:2;left:64%;top:60%;transform:translate(-50%,-50%);display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 20px;border:1px solid #FF004D;border-radius:999px;background:rgba(0,6,12,.72);font:600 16px Poppins,sans-serif;color:#fff;white-space:nowrap;text-decoration:none;transition:background .2s}
+.pdoor b{font-weight:500;font-size:12px;color:#979797}
+.pdoor:hover{background:#FF004D}
+.pdoor:hover b{color:#fff}
+@media (max-width:860px){.phero{align-items:flex-end;min-height:min(92vh,760px)}.phero::after{background:linear-gradient(180deg,rgba(0,6,12,.1) 0,rgba(0,6,12,.25) 30%,rgba(0,6,12,.92) 58%,#00060C 100%)}}
+/* 패널: 워크스루 안의 정보판처럼 각지고 선으로만 */
+.card,.ncard,.media,.logo-chip,.nlist,.addr,.etc,.etc a,.etc .ic,.team-card,.chip,.vid,.pair img,.prod,.shero,.steps .card .ico{border-radius:0!important}
+.vid,.prod,.shero{border:1px solid rgba(255,255,255,.24)}
+.card,.ncard,.nlist,.addr,.logo-chip,.media{background:rgba(0,6,12,.72);border-color:rgba(255,255,255,.24)}
+.card .pic{border-radius:0}
+.card::before{content:"";position:absolute;left:-1px;top:-1px;width:28px;height:2px;background:#FF004D}
+a.card:hover,.ncard:hover,.logo-chip:hover{background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.6);transform:none}
+.btn{border-radius:10px}
+.btn-white{border-radius:999px}
+.btn-accent,.btn-sm{border-radius:10px;background:#FF004D}
+.btn-accent:hover,.btn-sm:hover{filter:none;background:#D6003F}
+.btn-glass,.btn-line{background:transparent;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.btn-glass:hover,.btn-line:hover{background:rgba(255,255,255,.08)}
+.sec.line{border-top-color:rgba(255,255,255,.16)}
+.sec-head,.sec-top{text-align:left;align-items:flex-start}
+.sec-head .lead{margin-left:0}
+.quote{text-align:left}
+.plan-b2 main [style*="text-align:center"]{text-align:left!important}
+.plan-b2 main .lead[style*="auto"]{margin-left:0!important}
+.ftr{background:#00060C}
+/* 오른쪽 세로 목록: 워크스루의 INDEX와 같은 모양 */
+.pidx{position:fixed;right:clamp(16px,2.2vw,36px);top:50%;z-index:44;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:14px 18px;border:1px solid rgba(255,255,255,.3);background:rgba(0,6,12,.72)}
+.pidx::before{content:"INDEX";font:500 11px Poppins,sans-serif;letter-spacing:.14em;color:#979797;margin-bottom:6px}
+.pidx a{display:flex;align-items:baseline;gap:12px;min-height:34px;font:500 15px Poppins,sans-serif;color:rgba(255,255,255,.86)}
+.pidx a span:first-child{font-size:11px;color:#979797}
+.pidx a i{display:none}
+.pidx a:hover{color:#FFA2BE}
+.pidx a.on{color:#FF004D}
+@media (max-width:1439px){.pidx{display:none}}
+/* 아래 이동: 워크스루 하단의 위치 표시와 이전 / 다음 */
+.pnext{border-top:1px solid rgba(255,255,255,.16)}
+.pnext .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:28px}
+.pnext .cnt{display:flex;align-items:baseline;gap:12px;font-family:Poppins,sans-serif;font-weight:500}
+.pnext .cnt b{font-size:44px;line-height:1;font-weight:500}
+.pnext .cnt span{font-size:14px;color:#979797}
+.pnext .to{display:flex;align-items:center;gap:16px;font:500 16px Poppins,sans-serif;color:#FF004D}
+.pnext .to a{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;border:1px solid rgba(255,255,255,.7);color:#fff}
+.pnext .to a.next{border-color:#FF004D}
+.pnext .to a:hover{background:rgba(255,255,255,.08)}
+.pnext .to a.next:hover{background:#FF004D}
+@media (max-width:600px){.pnext .to span{display:none}}
