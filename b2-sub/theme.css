@@ -55,7 +55,22 @@ main{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px
 .pdoor b{font-weight:500;font-size:12px;color:#979797}
 .pdoor:hover{background:#FF004D}
 .pdoor:hover b{color:#fff}
-@media (max-width:860px){.phero{align-items:flex-end;min-height:min(92vh,760px)}.phero::after{background:linear-gradient(180deg,rgba(0,6,12,.1) 0,rgba(0,6,12,.25) 30%,rgba(0,6,12,.92) 58%,#00060C 100%)}}
+/* 히어로 아래로 내린 제품 이미지 */
+.pshot{padding:0 0 clamp(56px,8vw,112px)}
+.pshot .shot{margin:0 auto}
+/* 모바일: 방은 위쪽 띠로만, 글은 그 아래 단색 위에. 장식은 덜어냄 */
+@media (max-width:860px){
+  main{background-image:none}
+  .phero{display:block;min-height:0;padding:calc(60px + env(safe-area-inset-top,0px) + 208px) 0 56px}
+  .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:200px;opacity:.75}
+  .phero::after{background:linear-gradient(180deg,rgba(0,6,12,0) 0,rgba(0,6,12,0) 170px,#00060C 262px)}
+  .pdoor{display:none}
+  .pback{min-height:44px;margin-bottom:20px;padding:0;border:0;background:none;font-size:13px;color:#979797}
+  .pback b{display:none}
+  .phero h1{font-size:clamp(32px,9vw,44px)}
+  .card::before{display:none}
+  .sec{padding-block:72px}
+}
 /* 패널: 워크스루 안의 정보판처럼 각지고 선으로만 */
 .card,.ncard,.media,.logo-chip,.nlist,.addr,.etc,.etc a,.etc .ic,.team-card,.chip,.vid,.pair img,.prod,.shero,.steps .card .ico{border-radius:0!important}
 .vid,.prod,.shero{border:1px solid rgba(255,255,255,.24)}

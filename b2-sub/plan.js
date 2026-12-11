@@ -66,6 +66,9 @@
     if(ftr)ftr.insertAdjacentHTML('beforebegin',`<nav class="pnext" aria-label="이전 다음 페이지"><div class="wrap"><div class="cnt"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div><div class="to"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><span>${nx[1]}</span><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div></div></nav>`);
     const hero=document.querySelector('.phero'); if(!hero)return;
     if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
+    // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
+    const shot=hero.querySelector('.shot');
+    if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
@@ -81,7 +84,7 @@
     function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);}
     function draw(){
       sx+=(mx-sx)*.08;sy+=(my-sy)*.08;
-      const f=Math.max(W,H*1.25)*.6,narrow=W<860,ox=W*(narrow?.5:.64),oy=H*(narrow?.3:.5);
+      const f=Math.max(W,H*1.25)*.6,narrow=W<860,ox=W*(narrow?.5:.64),oy=H*(narrow?.46:.5);
       const yaw=(sx-.5)*.1,pit=(sy-.5)*.05,cy=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
       const tc=(x,y,z)=>{const x1=x*cy-z*sn,z1=x*sn+z*cy;return [x1,y*cp-z1*sp,y*sp+z1*cp];};
       const pr=c=>[ox+c[0]*f/c[2],oy+c[1]*f/c[2]];
@@ -112,7 +115,7 @@
       for(let z=180;z<z1;z+=110){const c=tc(0,FLOOR,z);if(c[2]<NEAR)continue;const p=pr(c),g=fog(c[2]);
         cx.fillStyle='rgba('+AC+','+(.9*g).toFixed(3)+')';cx.beginPath();cx.arc(p[0],p[1],Math.max(1.2,9*f/c[2]),0,6.2832);cx.fill();}
       // 문 앞 표지 위치
-      if(door){const c=tc(0,FLOOR-(narrow?430:150),z0+S-200),p=pr(c);door.style.left=p[0].toFixed(1)+'px';door.style.top=p[1].toFixed(1)+'px';}
+      if(door){const c=tc(0,FLOOR-150,z0+S-200),p=pr(c);door.style.left=p[0].toFixed(1)+'px';door.style.top=p[1].toFixed(1)+'px';}
       if(!still&&(Math.abs(mx-sx)>.001||Math.abs(my-sy)>.001))requestAnimationFrame(draw);else live=false;
     }
     let live=false;const kick=()=>{if(still){sx=mx;sy=my;draw();}else if(!live){live=true;requestAnimationFrame(draw);}};
