@@ -486,8 +486,8 @@ class Component extends DCLogic {
       // half a turn in the room being left, then the second half arriving in the earlier room
       if (e >= 0.5 && this.turnTo != null) { this.u = this.turnTo; this.lookY = 0; this.lookP = 0; this.turnTo = null; }
       turn = (this.turnTo != null ? e : e - 1) * 180;
-      veil = Math.max(0, 1 - Math.abs(e - 0.5) / 0.14) * 0.92;
-      flatK = Math.max(0, Math.min(1, (Math.abs(e - 0.5) - 0.12) / 0.3));
+      veil = Math.max(0, 1 - Math.abs(e - 0.5) / 0.2) * 0.45;
+      flatK = Math.max(0, Math.min(1, (Math.abs(e - 0.5) - 0.04) / 0.3));
       if (k >= 1) this.turnT = null;
     }
     if (this.t0 >= 0) {
@@ -500,8 +500,11 @@ class Component extends DCLogic {
     }
     if (this.intro > 0) { if (this.ti == null) this.ti = t; const ik = Math.min(1, (t - this.ti) / 1400); this.intro = Math.pow(1 - ik, 3); }
     // arriving in a room: the space steps back so the text can be read; walking or looking around brings it forward again
-    const busy = moving || this.turnT != null || this.cutT != null || (this.drag && this.moved) || this.intro > 0.02;
-    this.rest = (this.rest || 0) + ((busy ? 0 : 1) - (this.rest || 0)) * (busy ? 0.18 : 0.05);
+    // the dimming stays put while walking (no brightness jump between rooms); only looking around lifts it
+    const look = (this.drag && this.moved) || this.intro > 0.02;
+    this.rest = (this.rest || 0) + ((look ? 0 : 1) - (this.rest || 0)) * (look ? 0.12 : 0.05);
+    const busy = look || moving || this.turnT != null || this.cutT != null;
+    this.focus = (this.focus || 0) + ((busy ? 0 : 1) - (this.focus || 0)) * 0.07;
     this.hx += (this.px - this.hx) * 0.06; this.hy += (this.py - this.hy) * 0.06;
     const u = this.u, p = this.pathAt(u);
     const fovK = this.props.fov == null ? 1 : Number(this.props.fov) || 1;
@@ -516,14 +519,14 @@ class Component extends DCLogic {
     if (this.sceneEl) { this.sceneEl.style.perspective = f.toFixed(1) + 'px'; this.sceneEl.style.opacity = (1 - veil).toFixed(2); }
     const hk = (f / 1120).toFixed(4);
     if (this.hud && this.hud.__k !== hk) { this.hud.__k = hk; this.hud.style.transform = 'scale(' + hk + ')'; }
-    const bl = (this.rest * 2).toFixed(1);
-    if (cv.__b !== bl) { cv.__b = bl; cv.style.filter = bl === '0.0' ? '' : 'blur(' + bl + 'px)'; }
+    const bl = (this.focus * 2).toFixed(1);
+    if (cv.__b !== bl) { cv.__b = bl; cv.style.filter = 'blur(' + bl + 'px)'; }
     if (this.world) this.world.style.transform = 'translateZ(' + f.toFixed(1) + 'px) rotateX(' + pitch.toFixed(3) + 'deg) rotateY(' + yaw.toFixed(3) + 'deg) translate3d(' + (-this.cx).toFixed(1) + 'px,' + (-this.cy).toFixed(1) + 'px,' + (-this.cz).toFixed(1) + 'px)';
     for (let i = 0; i < this.leaves.length; i++) {
       const el = this.leaves[i], d = Math.abs(u - Number(el.getAttribute('data-st')));
       if (el.__f == null) el.__f = el.classList.contains('w-flat');
       // flat text swaps between rooms without overlapping; text in the space cross-fades with distance
-      const o = el.__f ? Math.max(0, Math.min(1, (0.3 - d) / 0.2)) * flatK : Math.max(0, Math.min(1, (0.45 - d) / 0.3)), key = Math.round(o * 100);
+      const o = el.__f ? Math.max(0, Math.min(1, (0.5 - d) / 0.3)) * flatK : Math.max(0, Math.min(1, (0.45 - d) / 0.3)), key = Math.round(o * 100);
       if (el.__o !== key) { el.__o = key; el.style.opacity = o.toFixed(2); el.style.visibility = o <= 0.01 ? 'hidden' : 'visible'; }
     }
 
