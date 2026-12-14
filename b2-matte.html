@@ -189,7 +189,21 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span style="font-size: 14px; color: #979797">/ 07</span>
       <span style="font-size: 16px; color: {{accent}}">{{ name }}</span>
     </p>
-    <p class="v-hide-sm" style="margin: 0; font-size: 14px; line-height: 21px; color: #979797">드래그로 둘러보고, 스크롤하거나 문 앞 표지를 눌러 이동하세요</p>
+    <div class="v-hide-sm" style="display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <div role="group" aria-label="공간 바로가기" style="position: relative; display: flex; pointer-events: auto">
+        <span aria-hidden="true" style="position: absolute; left: 22px; right: 22px; top: 50%; height: 1px; background: rgba(255,255,255,0.28)"></span>
+        <span data-rail-fill aria-hidden="true" style="position: absolute; left: 22px; top: 50%; width: 0; height: 2px; margin-top: -1px; background: {{accent}}"></span>
+        <span data-rail-cone aria-hidden="true" style="position: absolute; left: 0; top: 50%; width: 56px; height: 56px; margin: -28px 0 0 -6px; border-radius: 50%; background: {{accent}}; opacity: 0.5; -webkit-mask: conic-gradient(from -36deg, #000 0 72deg, transparent 72deg); mask: conic-gradient(from -36deg, #000 0 72deg, transparent 72deg); transform: rotate(90deg)"></span>
+        <button type="button" data-rail-i="0" aria-label="01 Main" title="01 Main" onClick="{{ go0 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 50%; background: #00060C"></span></button>
+        <button type="button" data-rail-i="1" aria-label="02 About" title="02 About" onClick="{{ go1 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 0; background: #00060C"></span></button>
+        <button type="button" data-rail-i="2" aria-label="03 Service" title="03 Service" onClick="{{ go2 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 0; background: #00060C"></span></button>
+        <button type="button" data-rail-i="3" aria-label="04 Technology" title="04 Technology" onClick="{{ go3 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 0; background: #00060C"></span></button>
+        <button type="button" data-rail-i="4" aria-label="05 Growth" title="05 Growth" onClick="{{ go4 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 50%; background: #00060C"></span></button>
+        <button type="button" data-rail-i="5" aria-label="06 Newsroom" title="06 Newsroom" onClick="{{ go5 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 0; background: #00060C"></span></button>
+        <button type="button" data-rail-i="6" aria-label="07 Contact" title="07 Contact" onClick="{{ go6 }}" style="position: relative; width: 44px; height: 44px; padding: 0; border: 0; background: none; display: flex; align-items: center; justify-content: center"><span style="width: 11px; height: 11px; box-sizing: border-box; border: 1.5px solid rgba(255,255,255,0.75); border-radius: 50%; background: #00060C"></span></button>
+      </div>
+      <p style="margin: 0; font-size: 14px; line-height: 21px; color: #979797">드래그로 둘러보고, 스크롤·방향키나 문 앞 표지로 이동하세요</p>
+    </div>
     <div style="display: flex; gap: 10px; pointer-events: auto">
       <button type="button" aria-label="이전 공간" onClick="{{ prev }}" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5); background: rgba(0,6,12,0.6)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></button>
       <button type="button" aria-label="다음 공간" onClick="{{ next }}" style="width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5); background: rgba(0,6,12,0.6)"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></button>
@@ -213,7 +227,7 @@ class Component extends DCLogic {
   ];
   u = 0; a0 = 0; a1 = 0; t0 = -1; dur = 1; l0y = 0; l0p = 0;
   lookY = 0; lookP = 0; px = 0; py = 0; hx = 0; hy = 0;
-  drag = null; moved = false; wheelAcc = 0; wheelAt = 0; intro = 1;
+  drag = null; moved = false; wheelAcc = 0; wheelAt = 0; intro = 1; vy = 0; vp = 0;
 
   hex(h) {
     h = String(h || '#FF004D').replace('#', '');
@@ -234,6 +248,20 @@ class Component extends DCLogic {
       if (m) { this.u = Number(m[1]) - 1; this.intro = 0; this.setState({ scene: this.u }); }
     } catch (e) { /* no address available */ }
     this.build();
+    // arrow keys: up/down walk between rooms, left/right look around
+    this.onKey = (ev) => {
+      if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+      const tag = ev.target && ev.target.tagName;
+      if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (ev.key === 'ArrowUp' || ev.key === 'PageDown') { ev.preventDefault(); this.go(Math.round(this.cur()) + 1); }
+      else if (ev.key === 'ArrowDown' || ev.key === 'PageUp') { ev.preventDefault(); this.go(Math.round(this.cur()) - 1); }
+      else if (ev.key === 'ArrowLeft' || ev.key === 'ArrowRight') {
+        ev.preventDefault();
+        const d = ev.key === 'ArrowLeft' ? -1 : 1;
+        if (this.reduce) this.lookY += d * 20; else this.vy = d * 2.4;
+      }
+    };
+    window.addEventListener('keydown', this.onKey);
     const tick = (t) => {
       this.raf = requestAnimationFrame(tick);
       try { this.frame(t); } catch (e) { /* keep the page usable if drawing fails */ }
@@ -241,7 +269,7 @@ class Component extends DCLogic {
     this.raf = requestAnimationFrame(tick);
   }
 
-  componentWillUnmount() { cancelAnimationFrame(this.raf); }
+  componentWillUnmount() { cancelAnimationFrame(this.raf); window.removeEventListener('keydown', this.onKey); }
 
   // ---------- world ----------
   center(i) { const g = this.ST[i].g; return [g[0] * this.S, -g[1] * this.S]; }
@@ -326,6 +354,7 @@ class Component extends DCLogic {
     const n = this.ST.length - 1;
     i = Math.max(0, Math.min(n, i));
     const now = performance.now();
+    this.vy = 0; this.vp = 0;
     this.mark(i);
     const speed = this.props.walk == null ? 1 : Number(this.props.walk) || 1;
     // going back: turn around on the spot, and the earlier room is there on the opposite side
@@ -470,6 +499,9 @@ class Component extends DCLogic {
       this.world = root.querySelector('[data-world]');
       this.leaves = Array.prototype.slice.call(root.querySelectorAll('[data-st]'));
       this.hud = root.querySelector('[data-hud]');
+      this.railFill = root.querySelector('[data-rail-fill]');
+      this.railCone = root.querySelector('[data-rail-cone]');
+      this.railDots = Array.prototype.slice.call(root.querySelectorAll('[data-rail-i] > span'));
     }
     const cv = this.cv;
     if (!cv || !this.cen) return;
@@ -513,6 +545,10 @@ class Component extends DCLogic {
       moving = k < 1;
       if (!moving) this.t0 = -1;
     }
+    if (!this.drag && !moving && this.turnT == null && this.cutT == null && (Math.abs(this.vy) > 0.02 || Math.abs(this.vp) > 0.02)) {
+      this.lookY += this.vy; this.lookP = Math.max(-40, Math.min(40, this.lookP + this.vp));
+      this.vy *= 0.9; this.vp *= 0.9;
+    }
     if (this.intro > 0) { if (this.ti == null) this.ti = t; const ik = Math.min(1, (t - this.ti) / 1400); this.intro = Math.pow(1 - ik, 3); }
     // arriving in a room: the space steps back so the text can be read; walking or looking around brings it forward again
     // the dimming stays put while walking (no brightness jump between rooms); only looking around lifts it
@@ -543,6 +579,23 @@ class Component extends DCLogic {
       // flat text swaps between rooms without overlapping; text in the space cross-fades with distance
       const o = el.__f ? Math.max(0, Math.min(1, (0.5 - d) / 0.3)) * flatK : (el.tagName === 'P' ? this.obj(Number(el.getAttribute('data-st')) - u) : Math.max(0, Math.min(1, (0.9 - d) / 0.45))), key = Math.round(o * 100);
       if (el.__o !== key) { el.__o = key; el.style.opacity = o.toFixed(2); el.style.visibility = o <= 0.01 ? 'hidden' : 'visible'; }
+    }
+
+    // space rail: where you are along the route and which way you are looking
+    if (this.railFill) {
+      const fw = (u / (this.ST.length - 1) * 264).toFixed(1);
+      if (this.railFill.__w !== fw) { this.railFill.__w = fw; this.railFill.style.width = fw + 'px'; }
+      if (this.railCone) this.railCone.style.transform = 'translateX(' + fw + 'px) rotate(' + (90 + p.yaw + this.lookY + turn).toFixed(1) + 'deg)';
+      const at = Math.round(u), acs = this.props.accent ?? '#FF004D';
+      for (let i = 0; i < this.railDots.length; i++) {
+        const el = this.railDots[i], key = (i === at ? 'c' : (i < u ? 'v' : 'n')) + acs;
+        if (el.__k !== key) {
+          el.__k = key;
+          el.style.background = i === at ? acs : (i < u ? '#ffffff' : '#00060C');
+          el.style.borderColor = i === at ? acs : (i < u ? '#ffffff' : 'rgba(255,255,255,0.75)');
+          el.style.transform = i === at ? 'scale(1.35)' : 'none';
+        }
+      }
     }
 
     const acc = this.hex(this.props.accent);
@@ -764,7 +817,7 @@ class Component extends DCLogic {
       name: this.ST[sc].n,
       go0: jump(0), go1: jump(1), go2: jump(2), go3: jump(3), go4: jump(4), go5: jump(5), go6: jump(6),
       next: step(1), prev: step(-1),
-      onDown: (ev) => { this.drag = [ev.clientX, ev.clientY, this.lookY, this.lookP]; this.moved = false; },
+      onDown: (ev) => { this.drag = [ev.clientX, ev.clientY, this.lookY, this.lookP]; this.moved = false; this.vy = 0; this.vp = 0; },
       onMove: (ev) => {
         const b = ev.currentTarget.getBoundingClientRect();
         this.px = ((ev.clientX - b.left) / b.width - 0.5) * 2;
@@ -773,11 +826,14 @@ class Component extends DCLogic {
         const dx = ev.clientX - this.drag[0], dy = ev.clientY - this.drag[1];
         if (Math.abs(dx) + Math.abs(dy) > 6) this.moved = true;
         if (this.moved && this.t0 < 0) {
-          this.lookY = this.drag[2] - dx * 0.16;
-          this.lookP = Math.max(-40, Math.min(40, this.drag[3] + dy * 0.12));
+          const ny = this.drag[2] - dx * 0.16, np = Math.max(-40, Math.min(40, this.drag[3] + dy * 0.12));
+          // remember the speed of the hand so the view glides on after letting go
+          this.vy = this.reduce ? 0 : Math.max(-6, Math.min(6, (ny - this.lookY) * 0.6 + this.vy * 0.4));
+          this.vp = this.reduce ? 0 : Math.max(-3, Math.min(3, (np - this.lookP) * 0.6 + this.vp * 0.4));
+          this.lookY = ny; this.lookP = np; this.moveAt = performance.now();
         }
       },
-      onUp: () => { this.drag = null; },
+      onUp: () => { this.drag = null; if (performance.now() - (this.moveAt || 0) > 90) { this.vy = 0; this.vp = 0; } },
       onLeave: () => { this.drag = null; this.px = 0; this.py = 0; },
       onWheel: (ev) => {
         const now = performance.now();

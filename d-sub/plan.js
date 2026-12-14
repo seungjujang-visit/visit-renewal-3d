@@ -1,0 +1,139 @@
+(function(){
+  const PLAN='ds', HOME='../d-plan-to-space.html', HOME_M='', LOGO='logo.png';
+  // 상세페이지 → 도면의 어느 방에서 들어왔는지 (돌아갈 공간)
+  const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[2,'About']};
+  const ORDER=[['business','Business','business.html'],['shop','Product','shop.html'],['tech','Tech','tech.html'],['store','Store','store.html'],['news','Newsroom','news.html'],['team','Team','team.html']];
+  const page=()=>document.body.dataset.page||'';
+  const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
+  const put=html=>document.currentScript.insertAdjacentHTML('beforebegin',html);
+  const on=c=>c?' class="on"':'';
+  const ARROW_L='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
+  const ARROW_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+
+  // 헤더: A안 모양 GNB (Main / Business / Shop / Newsroom / Team, KR | EN)
+  VISIT.header=function(){
+    const p=page(), shop=['shop','tech','store'].includes(p);
+    put(`<header class="hdr" id="hdr">
+  <div class="wrap">
+    <a href="${home()}" class="logo" aria-label="VISIT 홈"><img src="img/${LOGO}" alt="VISIT"></a>
+    <nav class="gnb" aria-label="주 메뉴">
+      <a href="${home()}">Main</a>
+      <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
+      <div class="dd">
+        <a href="shop.html"${on(shop)} aria-haspopup="true">Product</a>
+        <div class="dd-menu">
+          <a href="shop.html"${on(p==='shop')}>RoundPic</a>
+          <a href="tech.html"${on(p==='tech')}>Tech</a>
+          <a href="store.html"${on(p==='store')}>Store</a>
+        </div>
+      </div>
+      <a href="news.html"${on(p==='news')}>Newsroom</a>
+      <a href="team.html"${on(p==='team')}>Team</a>
+    </nav>
+    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="https://visitinc.kr/contact" target="_blank" rel="noopener">문의하기</a></div>
+    <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
+  </div>
+</header>
+<nav class="mnav" id="mnav" aria-label="모바일 메뉴">
+  <a href="${home()}">Main</a>
+  <a href="business.html"${on(p==='business')}>Business</a>
+  <div class="mgrp"><a href="shop.html"${on(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
+  <a href="news.html"${on(p==='news')}>Newsroom</a>
+  <a href="team.html"${on(p==='team')}>Team</a>
+</nav>`);
+  };
+
+  const idx=()=>{const k=page()==='reference'?'business':page();return ORDER.findIndex(o=>o[0]===k);};
+  const pad=n=>String(n).padStart(2,'0');
+  const prevNext=()=>{const i=idx(),n=ORDER.length;return i<0?[null,ORDER[0]]:[i>0?ORDER[i-1]:null,ORDER[(i+1)%n]];};
+
+  function bar(label){
+    const i=idx(),[pv,nx]=prevNext();
+    document.body.insertAdjacentHTML('beforeend',`<nav class="pbar" aria-label="${label}">
+  <div class="cnt" aria-label="현재 페이지"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div>
+  ${PLAN==='d'?'<span class="t">전시 안내도</span>':''}
+  <div class="tabs">${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(k+1)}</b><span>${o[1]}</span></a>`).join('')}</div>
+  <div class="arr"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div>
+</nav>`);
+  }
+
+  function decor(){
+    const i=idx(),[pv,nx]=prevNext();
+    // 오른쪽 세로 목록
+    document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}><span>${pad(k+1)}</span><span>${o[1]}</span><i></i></a>`).join('')}</nav>`);
+    // 아래 이전 / 다음
+    const ftr=document.querySelector('.ftr');
+    if(ftr)ftr.insertAdjacentHTML('beforebegin',`<nav class="pnext" aria-label="이전 다음 페이지"><div class="wrap"><div class="cnt"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div><div class="to"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><span>${nx[1]}</span><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div></div></nav>`);
+    const hero=document.querySelector('.phero'); if(!hero)return;
+    if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
+    // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
+    const shot=hero.querySelector('.shot');
+    if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
+    // 돌아가기: 들어온 공간으로
+    const room=ROOM[page()];
+    const wrap=hero.querySelector('.wrap');
+    if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<b>${pad(room[0])}</b><span>${room[1]} 공간으로 돌아가기</span></a>`);
+    // 화면을 채우는 큰 글자: 페이지 이름
+    hero.insertAdjacentHTML('beforeend',`<p class="pbig" aria-hidden="true">${i<0?'VISIT':ORDER[i][1]}.</p>`);
+    // 히어로 오른쪽: D안 메인과 같은 건물 모형. 들어온 방이 켜져 있고, 누르면 그 방으로 돌아갑니다.
+    const cv=document.createElement('canvas');cv.className='room';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
+    const cx=cv.getContext('2d');let W=0,H=0,mx=.5,sx=.5;
+    const ROOMS=[[0,0,6,3],[0,3,3,6],[3,3,6,6],[6,2,10,6],[6,6,10,9],[3,6,6,9],[0,6,3,9]];
+    const NAMES=['MAIN','ABOUT','SERVICE','TECHNOLOGY','GROWTH','NEWSROOM','CONTACT'];
+    const STOPS=[[3.5,1.5],[1.5,4.5],[4.5,4.5],[8.5,4.5],[8.5,7.5],[4.5,7.5],[1.5,7.5]];
+    const DOORS=['z:3:0','z:1:3','x:3:4','x:6:4','z:8:6','x:6:7','x:3:7'];
+    const segs={};
+    ROOMS.forEach(r=>{for(let x=r[0];x<r[2];x++){segs['z:'+x+':'+r[1]]=1;segs['z:'+x+':'+r[3]]=1;}for(let z=r[1];z<r[3];z++){segs['x:'+r[0]+':'+z]=1;segs['x:'+r[2]+':'+z]=1;}});
+    DOORS.forEach(d=>{delete segs[d];});
+    const SEG=Object.keys(segs).map(k=>{const p=k.split(':'),x=+p[1],z=+p[2];return p[0]==='z'?{a:[x,z],b:[x+1,z],ax:'z'}:{a:[x,z],b:[x,z+1],ax:'x'};});
+    const cur=room?room[0]-1:0;
+    const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+    function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);}
+    function draw(){
+      sx+=(mx-sx)*.08;
+      const narrow=W<860,f=H*1.6,ox=W*(narrow?.5:.71),oy=H*(narrow?.56:.52);
+      const D=Math.max(1250*f/(H*(narrow?.9:.62)),1250*f/(W*(narrow?.92:.5)));
+      const yaw=(-32+(sx-.5)*14)*Math.PI/180,el=40*Math.PI/180,cy=Math.cos(yaw),sn=Math.sin(yaw),ce=Math.cos(el),se=Math.sin(el),WH=110;
+      const S=(ux,uz,y)=>{y=y||0;const dx=(ux-5)*100,dz=(uz-4.5)*100,x1=dx*cy-dz*sn,z1=dx*sn+dz*cy,Z=-y*se+z1*ce+D;return [ox+x1*f/Z,oy-(y*ce+z1*se)*f/Z,Z];};
+      const fill=(p,st)=>{cx.beginPath();p.forEach((q,k)=>k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]));cx.closePath();cx.fillStyle=st;cx.fill();};
+      const ln=(a,b,st,lw)=>{cx.beginPath();cx.moveTo(a[0],a[1]);cx.lineTo(b[0],b[1]);cx.strokeStyle=st;cx.lineWidth=lw||1;cx.stroke();};
+      cx.clearRect(0,0,W,H);
+      const floors=ROOMS.map(r=>[S(r[0],r[1]),S(r[2],r[1]),S(r[2],r[3]),S(r[0],r[3])]);
+      cx.save();cx.shadowColor='rgba(20,24,28,.2)';cx.shadowBlur=50*(devicePixelRatio||1);cx.shadowOffsetY=26*(devicePixelRatio||1);floors.forEach(q=>fill(q,'#fff'));cx.restore();
+      floors.forEach((q,k)=>{fill(q,'#fff');if(k===cur)fill(q,'rgba(255,0,77,.13)');});
+      hits=floors;
+      // 촬영 동선
+      cx.beginPath();[[3.5,-1.3],[3.5,0],[3.5,1.5],[1.5,1.5],[1.5,4.5],[8.5,4.5],[8.5,7.5],[1.5,7.5]].forEach((p,k)=>{const q=S(p[0],p[1],1);k?cx.lineTo(q[0],q[1]):cx.moveTo(q[0],q[1]);});
+      cx.strokeStyle='rgba(255,0,77,.9)';cx.lineWidth=1.8;cx.stroke();
+      // 벽: 먼 것부터
+      SEG.map(s=>{const p=[S(s.a[0],s.a[1]),S(s.b[0],s.b[1]),S(s.b[0],s.b[1],WH),S(s.a[0],s.a[1],WH)];return {s,p,z:(p[0][2]+p[1][2])/2};}).sort((a,b)=>b.z-a.z).forEach(o=>{
+        const gh=.2+.8*Math.max(0,Math.min(1,(o.z-(D-190))/150));
+        fill(o.p,'rgba('+(o.s.ax==='z'?'252,252,251':'228,228,226')+','+gh.toFixed(3)+')');
+        ln(o.p[3],o.p[2],'rgba(11,13,15,'+(.25+.65*gh).toFixed(3)+')',1.4);ln(o.p[0],o.p[1],'rgba(11,13,15,'+(.3*gh).toFixed(3)+')',1);
+        ln(o.p[0],o.p[3],'rgba(11,13,15,'+(.18+.3*gh).toFixed(3)+')',1);
+      });
+      // 방 표시
+      cx.textBaseline='middle';cx.textAlign='left';
+      STOPS.forEach((st,k)=>{const q=S(st[0],st[1],WH*.5+30),label='0'+(k+1)+'  '+NAMES[k];
+        if(k===cur){cx.font='600 12px Poppins, sans-serif';const tw=cx.measureText(label).width;cx.fillStyle='#0B0D0F';cx.fillRect(q[0]+8,q[1]-34,tw+16,24);cx.fillStyle='#fff';cx.fillText(label,q[0]+16,q[1]-22);
+          cx.beginPath();cx.arc(q[0],q[1],7,0,6.2832);cx.fillStyle='#FF004D';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();return;}
+        cx.beginPath();cx.arc(q[0],q[1],19,0,6.2832);cx.fillStyle='rgba(11,13,15,.08)';cx.fill();
+        cx.beginPath();cx.arc(q[0],q[1],12,0,6.2832);cx.fillStyle='rgba(38,41,44,.94)';cx.fill();
+        cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(q[0]-5,q[1]);cx.lineTo(q[0]+5,q[1]);cx.moveTo(q[0],q[1]-5);cx.lineTo(q[0],q[1]+5);cx.stroke();
+      });
+      if(!still&&Math.abs(mx-sx)>.001)requestAnimationFrame(draw);else live=false;
+    }
+    let live=false,hits=[];const kick=()=>{if(still){sx=mx;draw();}else if(!live){live=true;requestAnimationFrame(draw);}};
+    size();sx=mx;draw();
+    addEventListener('resize',()=>{size();sx=mx;draw();});
+    if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{sx=mx;draw();});
+    hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;kick();});
+    // 모형의 방을 누르면 메인의 그 방으로
+    const inside=(pt,poly)=>{let c=false;for(let a=0,b=poly.length-1;a<poly.length;b=a++){const p=poly[a],q=poly[b];if((p[1]>pt[1])!==(q[1]>pt[1])&&pt[0]<(q[0]-p[0])*(pt[1]-p[1])/(q[1]-p[1])+p[0])c=!c;}return c;};
+    const hitAt=e=>{const r=cv.getBoundingClientRect(),pt=[e.clientX-r.left,e.clientY-r.top];for(let k=0;k<hits.length;k++)if(inside(pt,hits[k]))return k;return -1;};
+    cv.addEventListener('click',e=>{const k=hitAt(e);if(k>=0)location.href=home()+'#'+(k+1);});
+    cv.addEventListener('pointermove',e=>{cv.style.cursor=hitAt(e)>=0?'pointer':'default';});
+  }
+
+  document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} });
+})();

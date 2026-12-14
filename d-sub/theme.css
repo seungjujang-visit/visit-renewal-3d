@@ -1,0 +1,92 @@
+/* ===== 공통: A안 모양 GNB ===== */
+.hdr .wrap{justify-content:space-between;gap:24px}
+.gnb{display:flex;gap:4px;align-items:center}
+.gnb>a,.gnb .dd>a{font:500 16px Poppins,sans-serif;color:var(--g-fg);background:none;border:0;padding:10px 18px;border-radius:999px;cursor:pointer;opacity:.85;transition:opacity .2s,background .2s}
+.gnb>a:hover,.gnb .dd>a:hover,.gnb .dd:focus-within>a{opacity:1;background:var(--g-hov)}
+.gnb>a.on,.gnb .dd>a.on{opacity:1;color:var(--g-on)}
+.gnb .dd{position:relative;display:block}
+.gnb .dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;margin:0;transform:translate(-50%,-6px);min-width:150px;display:block;background:var(--g-mbg);border:1px solid var(--g-mbd);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,6,12,.2);opacity:0;visibility:hidden;transition:.2s}
+.gnb .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.gnb .dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:var(--g-mfg)}
+.gnb .dd-menu a:hover{background:var(--g-hov);color:var(--g-fg)}
+.gnb .dd-menu a.on{color:var(--g-on)}
+.hdr .lang{font:500 14px Poppins,sans-serif;color:var(--g-mfg);display:flex;gap:8px;align-items:center;margin:0}
+.hdr .lang b{color:var(--g-fg);font-weight:500}
+.logo img{height:26px}
+.hright{display:flex;align-items:center;gap:16px}.hcta{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 18px;border-radius:999px;background:#FF004D;color:#fff;font-weight:700;font-size:15px;white-space:nowrap}.hcta:hover{background:#E00044;color:#fff}
+.hdr .burger{margin-left:0}
+@media (max-width:900px){.gnb,.hdr .lang{display:none}}
+@media (max-width:900px){.hright{margin-left:auto}.hcta{min-height:40px;padding:0 14px;font-size:14px}}
+.mnav a.on{color:var(--accent)}
+/* 페이지 이동 바 / 목록 공통 */
+.pbar a,.pidx a{text-decoration:none}
+
+/* ===== D안: 도면에서 공간으로. 밝고 여백이 넓은 화면, 흰 면과 옅은 그림자 ===== */
+body.plan-ds{--bg:#F3F3F2;--s1:#fff;--s2:#F8F8F7;--s3:#ECECEB;--line:rgba(11,13,15,.08);--line2:rgba(11,13,15,.2);
+  --t1:#0B0D0F;--t2:#3D4247;--t3:#5B6066;--t4:#6B7076;--accent:#C70039;--grad:#0B0D0F;
+  --g-fg:#0B0D0F;--g-hov:rgba(11,13,15,.05);--g-on:#C70039;--g-mbg:#fff;--g-mbd:rgba(11,13,15,.08);--g-mfg:#5B6066;
+  background:#F3F3F2;color:#0B0D0F}
+.plan-ds .hdr.solid{background:rgba(243,243,242,.86);border-bottom-color:rgba(11,13,15,.08)}
+.plan-ds .mnav{background:#F3F3F2}
+.plan-ds .gnb .dd-menu{border-radius:10px;box-shadow:0 12px 32px -12px rgba(0,0,0,.18)}
+.plan-ds .hcta{border-radius:8px;background:#0B0D0F}
+.plan-ds .hcta:hover{background:#C70039}
+/* 히어로: 왼쪽 위에 작은 글, 오른쪽에 건물 모형, 아래에 큰 글자 */
+.plan-ds .phero{text-align:left;min-height:min(94vh,880px);display:flex;flex-direction:column;justify-content:flex-start;padding:calc(60px + env(safe-area-inset-top,0px) + 56px) 0 0;background:linear-gradient(180deg,#EFEFEE 0%,#FAFAFA 62%,#F3F3F2 100%)}
+.plan-ds .phero::before{display:none}
+.plan-ds .phero canvas.room{position:absolute;inset:0;width:100%;height:100%;display:block}
+.plan-ds .phero .wrap{width:100%;z-index:1;max-width:1360px;pointer-events:none}
+.plan-ds .phero .wrap a,.plan-ds .phero .wrap button{pointer-events:auto}
+.plan-ds .phero .wrap>*{max-width:min(420px,100%)}
+.plan-ds .phero h1{font-size:clamp(26px,2.6vw,36px);letter-spacing:-.02em;line-height:1.3;margin-top:10px}
+.plan-ds .phero .lead{margin:16px 0 0;font-size:15px;line-height:1.7;color:#5B6066}
+.plan-ds .phero .acts{justify-content:flex-start;margin-top:22px}
+.plan-ds .phero .pno{display:none}
+.plan-ds .phero .eyebrow{font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:#0B0D0F;display:flex;align-items:center;gap:8px}
+.plan-ds .phero .eyebrow::before{content:"";width:8px;height:8px;background:#FF004D}
+.plan-ds .pbig{position:absolute;left:max(20px,calc((100vw - 1360px)/2 + 20px));bottom:28px;margin:0;z-index:1;white-space:nowrap;font:500 clamp(52px,6.8vw,100px)/1.02 Poppins,sans-serif;letter-spacing:-.035em;color:#0B0D0F;pointer-events:none}
+/* 들어온 방으로 돌아가기 */
+.plan-ds .pback{display:flex;width:fit-content;align-items:center;gap:10px;min-height:44px;margin-bottom:26px;padding:0 16px 0 12px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);font-size:14px;font-weight:600;color:#0B0D0F;text-decoration:none;transition:box-shadow .2s,color .2s}
+.plan-ds .pback b{font:500 12px Poppins,sans-serif;color:#5B6066}
+.plan-ds .pback svg{width:18px;height:18px}
+.plan-ds .pback:hover{color:#C70039;box-shadow:0 6px 18px -6px rgba(0,0,0,.2)}
+.plan-ds .pshot{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,112px)}
+.plan-ds .pshot .shot{margin:0 auto}
+@media (max-width:860px){
+  .plan-ds .phero{display:block;min-height:0;padding:calc(60px + env(safe-area-inset-top,0px) + 268px) 0 120px}
+  .plan-ds .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:260px}
+  .plan-ds .pbig{font-size:46px;left:20px;bottom:24px}
+  .plan-ds .pback{margin-bottom:18px}
+  .plan-ds .sec{padding-block:72px}
+}
+/* 면: 흰 바탕과 옅은 그림자, 테두리 없이 */
+.plan-ds .card,.plan-ds .ncard,.plan-ds .nlist,.plan-ds .addr,.plan-ds .logo-chip,.plan-ds .media{background:#fff;border-color:transparent;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.plan-ds a.card:hover,.plan-ds .ncard:hover,.plan-ds .logo-chip:hover{background:#fff;border-color:transparent;box-shadow:0 16px 36px -16px rgba(0,0,0,.22)}
+.plan-ds .card .num{color:#C70039}
+.plan-ds .btn{border-radius:8px}
+.plan-ds .btn-white,.plan-ds .btn-accent,.plan-ds .btn-sm{background:#0B0D0F;color:#fff}
+.plan-ds .btn-white:hover,.plan-ds .btn-accent:hover,.plan-ds .btn-sm:hover{background:#C70039;filter:none}
+.plan-ds .btn-glass,.plan-ds .btn-line{background:#fff;color:#0B0D0F;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.plan-ds .btn-glass:hover,.plan-ds .btn-line:hover{background:#fff;box-shadow:0 6px 18px -6px rgba(0,0,0,.2)}
+.plan-ds .team-card .btn-white{background:#fff;color:#111}
+.plan-ds .sec.line{border-top-color:rgba(11,13,15,.08)}
+.plan-ds .ftr{background:#F3F3F2}
+/* 오른쪽 세로 목록 */
+.pidx{position:fixed;right:clamp(16px,2.2vw,36px);top:50%;z-index:44;transform:translateY(-50%);display:flex;flex-direction:column;align-items:flex-start;gap:0;padding:12px 16px;border-radius:10px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12)}
+.pidx::before{content:"INDEX";font:500 11px Poppins,sans-serif;letter-spacing:.14em;color:#5B6066;margin-bottom:6px}
+.pidx a{display:flex;align-items:baseline;gap:12px;min-height:34px;font:500 14px Poppins,sans-serif;color:#0B0D0F}
+.pidx a span:first-child{font-size:11px;color:#5B6066}
+.pidx a i{display:none}
+.pidx a:hover,.pidx a.on{color:#C70039}
+@media (max-width:1599px){.pidx{display:none}}
+/* 아래 이동: 위치 표시와 이전 / 다음 */
+.pnext{border-top:1px solid rgba(11,13,15,.08)}
+.pnext .wrap{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-block:28px}
+.pnext .cnt{display:flex;align-items:baseline;gap:10px;font-family:Poppins,sans-serif;font-weight:500}
+.pnext .cnt b{font-size:14px;line-height:1;font-weight:500}
+.pnext .cnt span{font-size:14px;color:#5B6066}
+.pnext .to{display:flex;align-items:center;gap:14px;font:500 clamp(28px,3.4vw,48px)/1 Poppins,sans-serif;letter-spacing:-.03em;color:#0B0D0F}
+.pnext .to a{display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#0B0D0F}
+.pnext .to a:hover{box-shadow:0 6px 18px -6px rgba(0,0,0,.2);color:#C70039}
+@media (max-width:600px){.pnext .to span{display:none}}
