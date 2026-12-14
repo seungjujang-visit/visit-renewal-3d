@@ -90,3 +90,106 @@ body.plan-ds{--bg:#F3F3F2;--s1:#fff;--s2:#F8F8F7;--s3:#ECECEB;--line:rgba(11,13,
 .pnext .to a{display:grid;place-items:center;width:48px;height:48px;border-radius:8px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.12);color:#0B0D0F}
 .pnext .to a:hover{box-shadow:0 6px 18px -6px rgba(0,0,0,.2);color:#C70039}
 @media (max-width:600px){.pnext .to span{display:none}}
+
+/* ===== 참고: 떠 있는 메뉴, 가는 안내선, 얇은 큰 글자, 선으로 나눈 목록 ===== */
+/* 화면 양옆의 안내선 */
+body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%;width:min(1280px,calc(100% - 24px));transform:translateX(-50%);border-inline:1px solid rgba(11,13,15,.07);pointer-events:none}
+.plan-ds main>section{position:relative}
+.plan-ds main>section+section{border-top:1px solid rgba(11,13,15,.1)}
+.plan-ds main>section+section::after{content:"";position:absolute;z-index:4;top:-5px;left:50%;width:calc(min(1280px,100% - 24px) + 9px);height:9px;transform:translateX(-50%);pointer-events:none;
+  background:linear-gradient(#0B0D0F,#0B0D0F) left center/9px 1px no-repeat,linear-gradient(#0B0D0F,#0B0D0F) left 4px center/1px 9px no-repeat,linear-gradient(#0B0D0F,#0B0D0F) right center/9px 1px no-repeat,linear-gradient(#0B0D0F,#0B0D0F) right 4px center/1px 9px no-repeat}
+/* 떠 있는 알약형 메뉴 */
+.plan-ds .hdr,.plan-ds .hdr.solid{background:none;border:0;backdrop-filter:none;-webkit-backdrop-filter:none;pointer-events:none;padding-top:calc(env(safe-area-inset-top,0px) + 14px)}
+.plan-ds .hdr .wrap{pointer-events:auto;width:fit-content;max-width:calc(100% - 24px);height:52px;gap:10px;padding:0 6px 0 18px;border-radius:14px;background:rgba(255,255,255,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 2px rgba(0,0,0,.1),0 14px 34px -20px rgba(0,0,0,.35)}
+.plan-ds .logo img{height:20px}
+.plan-ds .gnb{gap:0;margin-inline:10px}
+.plan-ds .gnb>a,.plan-ds .gnb .dd>a{display:inline-flex;align-items:center;gap:7px;font:400 14px Poppins,sans-serif;padding:8px 13px;border-radius:8px;color:#0B0D0F;opacity:1}
+.plan-ds .gnb>a.on,.plan-ds .gnb .dd>a.on{color:#0B0D0F;font-weight:500}
+.plan-ds .gnb>a.on::before,.plan-ds .gnb .dd>a.on::before{content:"";width:5px;height:5px;background:#FF004D}
+.plan-ds .hdr .lang{display:none}
+.plan-ds .hcta{min-height:40px;padding:0 16px;border-radius:10px;font:500 14px/1 "Pretendard Variable",Pretendard,sans-serif;gap:8px}
+.plan-ds .hcta::after{content:"↗";font:400 14px Poppins,sans-serif}
+@media (max-width:900px){.plan-ds .hdr .wrap{width:calc(100% - 24px);padding:0 6px 0 16px}.plan-ds .hdr .burger{width:40px;height:40px}}
+/* 글자: 얇고 크게 */
+.plan-ds .h-xl,.plan-ds .h-lg,.plan-ds .phero h1,.plan-ds .quote{font-weight:300;letter-spacing:-.04em}
+.plan-ds .h-xl{font-size:clamp(28px,3.4vw,46px);line-height:1.22}
+.plan-ds .eyebrow{font:400 13px Poppins,sans-serif;letter-spacing:0;color:#5B6066}
+.plan-ds .lead{color:#3D4247}
+.plan-ds .k{color:#C70039}
+/* 히어로: 큰 제목 왼쪽, 모형 오른쪽, 아래에 선으로 나눈 요약 줄 */
+.plan-ds .phero{min-height:min(100vh,900px);padding-top:calc(env(safe-area-inset-top,0px) + 118px)}
+.plan-ds .phero>.wrap{max-width:1200px}
+.plan-ds .phero>.wrap>*{max-width:min(560px,100%)}
+.plan-ds .phero h1{font-size:clamp(34px,4.5vw,62px);line-height:1.14;margin-top:14px}
+.plan-ds .phero .lead{max-width:min(440px,100%);font-size:16px}
+.plan-ds .phero .eyebrow{text-transform:none;color:#5B6066}
+.plan-ds .phero .eyebrow::before{width:5px;height:5px}
+.plan-ds .pback{min-height:36px;margin-bottom:34px;padding:0;background:none;box-shadow:none;border-radius:0;font-weight:400;font-size:13px;color:#5B6066}
+.plan-ds .pback svg{width:15px;height:15px}
+.plan-ds .pback:hover{box-shadow:none;color:#0B0D0F}
+.plan-ds .pmeta{position:absolute;left:0;right:0;bottom:0;z-index:1;border-top:1px solid rgba(11,13,15,.1);pointer-events:none}
+.plan-ds .pmeta .wrap{max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
+.plan-ds .pmeta .wrap>div{padding:20px 20px 24px 0;border-left:1px solid rgba(11,13,15,.1);padding-left:20px}
+.plan-ds .pmeta .wrap>div:first-child{border-left:0;padding-left:0}
+.plan-ds .pmeta b{display:flex;align-items:baseline;gap:8px;font:300 clamp(26px,2.6vw,38px)/1.1 Poppins,sans-serif;letter-spacing:-.03em;color:#0B0D0F}
+.plan-ds .pmeta small{font:300 .55em Poppins,sans-serif;color:#8A8F95;letter-spacing:0}
+.plan-ds .pmeta span{display:block;margin-top:8px;font-size:13px;font-weight:400;color:#5B6066}
+.plan-ds .pmeta a{display:block;pointer-events:auto}
+.plan-ds .pmeta a:hover b{color:#C70039}
+/* 오른쪽 눈금 */
+.pticks{position:fixed;z-index:5;right:calc(50% - min(640px,50% - 12px) - 3px);top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:9px;align-items:flex-end;pointer-events:none}
+.pticks i{display:block;width:7px;height:1px;background:rgba(11,13,15,.35);transition:.25s}
+.pticks i.on{width:5px;height:5px;background:#0B0D0F}
+.plan-ds .pidx{display:none}
+/* 구역: 제목은 왼쪽에 붙어 있고 내용은 오른쪽으로 */
+@media (min-width:1024px){
+  .plan-ds .sec>.wrap:has(>.sec-head){display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,2fr);column-gap:clamp(40px,5vw,80px);align-items:start}
+  .plan-ds .sec>.wrap:has(>.sec-head)>*{grid-column:2;min-width:0}
+  .plan-ds .sec>.wrap:has(>.sec-head)>.sec-head{grid-column:1;grid-row:1/span 40;position:sticky;top:96px;text-align:left;margin:0}
+  .plan-ds .sec-head .h-xl,.plan-ds .sec-head .h-lg{font-size:clamp(26px,2.5vw,36px);margin-top:14px}
+  .plan-ds .sec-head .lead{margin:16px 0 0;font-size:15px;line-height:1.7}
+  .plan-ds .sec>.wrap:has(>.sec-head) .g4{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+/* 면 대신 선: 카드와 목록 */
+.plan-ds .card{background:none;box-shadow:none;border:0;border-top:1px solid rgba(11,13,15,.16);border-radius:0;padding:22px 0 8px}
+.plan-ds a.card:hover{background:none;box-shadow:none;border-color:#0B0D0F;transform:none}
+.plan-ds .grid{gap:36px 28px}
+.plan-ds .card .big{font-weight:300;letter-spacing:-.04em}
+.plan-ds .card h3{font-weight:500;font-size:19px}
+.plan-ds .card p{color:#5B6066}
+.plan-ds .card .num{font-weight:400;color:#5B6066}
+.plan-ds .card .pic{margin:0 0 20px;border-radius:12px}
+.plan-ds .nlist{background:none;box-shadow:none;border:0;border-radius:0;border-top:1px solid rgba(11,13,15,.16)}
+.plan-ds .nlist a{padding-inline:0;border-top:0;border-bottom:1px solid rgba(11,13,15,.1)}
+.plan-ds .nlist a:hover{background:none}
+.plan-ds .nlist .tt{font-weight:500;color:#0B0D0F}
+.plan-ds .nlist a:hover .tt{color:#C70039}
+.plan-ds .ncard,.plan-ds .media{border-radius:12px}
+.plan-ds .ncard h3{font-weight:600}
+/* 큰 문장: 낱말이 차례로 켜짐 */
+.plan-ds .quote{font-size:clamp(30px,4.6vw,62px);line-height:1.2}
+.plan-ds .quote .qw{color:rgba(11,13,15,.2);transition:color .35s}
+.plan-ds .quote .qw.on{color:#0B0D0F}
+/* 문의: 어두운 면 하나 */
+.plan-ds .contact::before{display:none}
+.plan-ds .contact .wrap{width:calc(100% - 40px);padding:clamp(28px,5vw,64px);border-radius:16px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,rgba(255,0,77,.3),transparent 58%),#0B0D0F;
+  --t1:#fff;--t2:rgba(255,255,255,.76);--t3:rgba(255,255,255,.62);--t4:rgba(255,255,255,.5);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.24);--accent:#FF5C85}
+.plan-ds .contact .eyebrow{color:rgba(255,255,255,.62)}
+.plan-ds .contact .mail{font-weight:300;letter-spacing:-.03em;border-bottom-width:1px}
+.plan-ds .contact .addr{background:none;box-shadow:none;border-radius:0;padding:0}
+.plan-ds .contact .addr div:first-child{padding-top:0}
+.plan-ds .contact .etc{--t3:#5B6066;border-radius:12px;box-shadow:none;border:0}
+.plan-ds .contact .etc b{font-weight:500}
+.plan-ds .contact .etc .ic{width:96px;height:96px;border-radius:12px}
+.plan-ds .contact .etc .ic img{width:54px}
+.plan-ds .pnext .to{font-weight:300}
+.plan-ds .pshot .shero{margin-top:0;border-radius:16px}
+@media (max-width:860px){
+  .plan-ds .phero{padding:calc(env(safe-area-inset-top,0px) + 330px) 0 0}
+  .plan-ds .phero canvas.room{inset:calc(env(safe-area-inset-top,0px) + 74px) 0 auto 0}
+  .plan-ds .pmeta{position:static;margin-top:40px}
+  .plan-ds .pmeta .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .plan-ds .pmeta .wrap>div:nth-child(3){border-left:0;padding-left:0}
+  .plan-ds .pmeta .wrap>div:nth-child(n+3){border-top:1px solid rgba(11,13,15,.1)}
+  .pticks{display:none}
+}

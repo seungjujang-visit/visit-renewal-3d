@@ -67,14 +67,14 @@
     const hero=document.querySelector('.phero'); if(!hero)return;
     if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
     // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
-    const shot=hero.querySelector('.shot');
+    const shot=hero.querySelector('.shot,.shero');
     if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
     if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<b>${pad(room[0])}</b><span>${room[1]} 공간으로 돌아가기</span></a>`);
     // 화면을 채우는 큰 글자: 페이지 이름
-    hero.insertAdjacentHTML('beforeend',`<p class="pbig" aria-hidden="true">${i<0?'VISIT':ORDER[i][1]}.</p>`);
+    hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(i+1)}<small>/ ${pad(ORDER.length)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}<small>→</small></b><span>다음 페이지</span></a></div></div></div>`);
     // 히어로 오른쪽: D안 메인과 같은 건물 모형. 들어온 방이 켜져 있고, 누르면 그 방으로 돌아갑니다.
     const cv=document.createElement('canvas');cv.className='room';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const cx=cv.getContext('2d');let W=0,H=0,mx=.5,sx=.5;
@@ -133,6 +133,18 @@
     const hitAt=e=>{const r=cv.getBoundingClientRect(),pt=[e.clientX-r.left,e.clientY-r.top];for(let k=0;k<hits.length;k++)if(inside(pt,hits[k]))return k;return -1;};
     cv.addEventListener('click',e=>{const k=hitAt(e);if(k>=0)location.href=home()+'#'+(k+1);});
     cv.addEventListener('pointermove',e=>{cv.style.cursor=hitAt(e)>=0?'pointer':'default';});
+    // 오른쪽 눈금: 지금 보고 있는 구역
+    const secs=[...document.querySelectorAll('main>section')];
+    const tk=document.createElement('div');tk.className='pticks';tk.setAttribute('aria-hidden','true');tk.innerHTML=secs.map(()=>'<i></i>').join('');document.body.appendChild(tk);
+    // 큰 문장: 스크롤에 따라 낱말이 차례로 켜집니다
+    const qs=[...document.querySelectorAll('.quote')];
+    qs.forEach(q=>{const walk=n=>{[...n.childNodes].forEach(c=>{if(c.nodeType===3){const f=document.createDocumentFragment();c.textContent.split(/(\s+)/).forEach(w=>{if(!w)return;if(/^\s+$/.test(w)){f.appendChild(document.createTextNode(w));return;}const sp=document.createElement('span');sp.className='qw';sp.textContent=w;f.appendChild(sp);});c.replaceWith(f);}else if(c.nodeType===1&&c.tagName!=='BR')walk(c);});};walk(q);});
+    const onScroll=()=>{
+      const m=innerHeight*.5;let c=0;secs.forEach((sc,k)=>{if(sc.getBoundingClientRect().top<=m)c=k;});
+      [...tk.children].forEach((e,k)=>e.classList.toggle('on',k===c));
+      qs.forEach(q=>{const r=q.getBoundingClientRect(),ws=q.querySelectorAll('.qw'),pr=still?1:Math.max(0,Math.min(1,(innerHeight*.86-r.top)/(innerHeight*.42)));ws.forEach((w,k)=>w.classList.toggle('on',k<Math.round(pr*ws.length)));});
+    };
+    addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
   }
 
   document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} });
