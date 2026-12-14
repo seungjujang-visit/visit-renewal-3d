@@ -488,9 +488,7 @@ class Component extends DCLogic {
       this.world = root.querySelector('[data-world]');
       this.leaves = Array.prototype.slice.call(root.querySelectorAll('[data-st]'));
       this.hud = root.querySelector('[data-hud]');
-      this.railFill = root.querySelector('[data-rail-fill]');
       this.rail = root.querySelector('[data-rail]');
-      this.railLine = root.querySelector('[data-rail-line]');
       this.railBtns = Array.prototype.slice.call(root.querySelectorAll('[data-rail-i]'));
       this.railC = null;
     }
@@ -573,18 +571,7 @@ class Component extends DCLogic {
     }
 
     // space rail: where you are along the route and which way you are looking
-    if (this.railFill && this.rail && this.railBtns.length === this.ST.length) {
-      const rw = this.rail.offsetWidth;
-      if (!this.railC || this.railW !== rw) {
-        this.railW = rw; this.railC = this.railBtns.map((b) => b.offsetLeft + b.offsetWidth / 2);
-        const c0 = this.railC[0], c1 = this.railC[this.railC.length - 1];
-        this.railFill.style.left = c0 + 'px';
-        if (this.railLine) { this.railLine.style.left = c0 + 'px'; this.railLine.style.width = (c1 - c0) + 'px'; }
-        this.railFill.__w = null;
-      }
-      const c = this.railC, n = c.length - 1, uu = Math.max(0, Math.min(n, u)), i0 = Math.min(n - 1, Math.floor(uu));
-      const fw = (c[i0] + (c[i0 + 1] - c[i0]) * (uu - i0) - c[0]).toFixed(1);
-      if (this.railFill.__w !== fw) { this.railFill.__w = fw; this.railFill.style.width = fw + 'px'; }
+    if (this.rail && this.railBtns.length === this.ST.length) {
       const at = Math.round(u), acs = this.props.accent ?? '#FF004D';
       for (let i = 0; i < this.railBtns.length; i++) {
         const el = this.railBtns[i], key = (i === at ? 'c' : (i < u ? 'v' : 'n')) + acs;
