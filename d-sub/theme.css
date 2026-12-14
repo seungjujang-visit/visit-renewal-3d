@@ -131,8 +131,8 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .pmeta .wrap{max-width:1200px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
 .plan-ds .pmeta .wrap>div{padding:20px 20px 24px 0;border-left:1px solid rgba(11,13,15,.1);padding-left:20px}
 .plan-ds .pmeta .wrap>div:first-child{border-left:0;padding-left:0}
-.plan-ds .pmeta b{display:flex;align-items:baseline;gap:8px;font:300 clamp(26px,2.6vw,38px)/1.1 Poppins,sans-serif;letter-spacing:-.03em;color:#0B0D0F}
-.plan-ds .pmeta small{font:300 .55em Poppins,sans-serif;color:#8A8F95;letter-spacing:0}
+.plan-ds .pmeta b{display:flex;align-items:baseline;gap:8px;font:600 clamp(26px,2.6vw,38px)/1.1 Poppins,sans-serif;letter-spacing:-.03em;color:#0B0D0F}
+.plan-ds .pmeta small{font:500 .55em Poppins,sans-serif;color:#8A8F95;letter-spacing:0}
 .plan-ds .pmeta span{display:block;margin-top:8px;font-size:13px;font-weight:400;color:#5B6066}
 .plan-ds .pmeta a{display:block;pointer-events:auto}
 .plan-ds .pmeta a:hover b{color:#C70039}
@@ -154,7 +154,7 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .card{background:none;box-shadow:none;border:0;border-top:1px solid rgba(11,13,15,.16);border-radius:0;padding:22px 0 8px}
 .plan-ds a.card:hover{background:none;box-shadow:none;border-color:#0B0D0F;transform:none}
 .plan-ds .grid{gap:36px 28px}
-.plan-ds .card .big{font-weight:300;letter-spacing:-.04em}
+.plan-ds .card .big{font-weight:600;letter-spacing:-.04em}
 .plan-ds .card h3{font-weight:500;font-size:19px}
 .plan-ds .card p{color:#5B6066}
 .plan-ds .card .num{font-weight:400;color:#5B6066}
@@ -175,7 +175,7 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .contact .wrap{width:calc(100% - 40px);padding:clamp(28px,5vw,64px);border-radius:16px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,rgba(255,0,77,.3),transparent 58%),#0B0D0F;
   --t1:#fff;--t2:rgba(255,255,255,.76);--t3:rgba(255,255,255,.62);--t4:rgba(255,255,255,.5);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.24);--accent:#FF5C85}
 .plan-ds .contact .eyebrow{color:rgba(255,255,255,.62)}
-.plan-ds .contact .mail{font-weight:300;letter-spacing:-.03em;border-bottom-width:1px}
+.plan-ds .contact .mail{font-weight:600;letter-spacing:-.03em;border-bottom-width:1px}
 .plan-ds .contact .addr{background:none;box-shadow:none;border-radius:0;padding:0}
 .plan-ds .contact .addr div:first-child{padding-top:0}
 .plan-ds .contact .etc{--t3:#5B6066;border-radius:12px;box-shadow:none;border:0}
