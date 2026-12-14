@@ -182,7 +182,7 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .contact .etc b{font-weight:500}
 .plan-ds .contact .etc .ic{width:96px;height:96px;border-radius:12px}
 .plan-ds .contact .etc .ic img{width:54px}
-.plan-ds .pnext .to{font-weight:300}
+.plan-ds .pnext .to{font-weight:600}
 .plan-ds .pshot .shero{margin-top:0;border-radius:16px}
 @media (max-width:860px){
   .plan-ds .phero{padding:calc(env(safe-area-inset-top,0px) + 330px) 0 0}
