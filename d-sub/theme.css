@@ -111,7 +111,7 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .hcta::after{content:"↗";font:400 14px Poppins,sans-serif}
 @media (max-width:900px){.plan-ds .hdr .wrap{width:calc(100% - 24px);padding:0 6px 0 16px}.plan-ds .hdr .burger{width:40px;height:40px}}
 /* 글자: 얇고 크게 */
-.plan-ds .h-xl,.plan-ds .h-lg,.plan-ds .phero h1,.plan-ds .quote{font-weight:300;letter-spacing:-.04em}
+.plan-ds .h-xl,.plan-ds .h-lg,.plan-ds .phero h1,.plan-ds .quote{font-weight:600;letter-spacing:-.035em}
 .plan-ds .h-xl{font-size:clamp(28px,3.4vw,46px);line-height:1.22}
 .plan-ds .eyebrow{font:400 13px Poppins,sans-serif;letter-spacing:0;color:#5B6066}
 .plan-ds .lead{color:#3D4247}
