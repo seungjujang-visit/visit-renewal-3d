@@ -109,6 +109,9 @@
 
     const kept = {};
     logic.__render = function () {
+      // where keyboard focus is, read before the old tree is touched
+      const act = document.activeElement; let path = null;
+      if (act && act !== host && host.contains(act)) { path = []; for (let n = act; n !== host; n = n.parentNode) path.unshift(Array.prototype.indexOf.call(n.parentNode.childNodes, n)); }
       const frag = document.createDocumentFragment();
       const refs = [];
       template.childNodes.forEach((c) => build(c, logic.renderVals(), frag, refs));
@@ -117,7 +120,9 @@
         const id = cv.getAttribute('data-stage');
         if (kept[id]) cv.replaceWith(kept[id]); else kept[id] = cv;
       });
+      // keep keyboard focus on the same control across re-renders
       host.replaceChildren(frag);
+      if (path) { let n = host; for (let i = 0; n && i < path.length; i++) n = n.childNodes[path[i]]; if (n && n.focus) { try { n.focus({ preventScroll: true }); } catch (e) { /* not focusable any more */ } } }
       refs.forEach(([fn, el]) => fn(el.tagName === 'CANVAS' && el.getAttribute('data-stage') ? kept[el.getAttribute('data-stage')] : el));
     };
     logic.__render();
