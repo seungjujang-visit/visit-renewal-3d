@@ -112,3 +112,77 @@ a.card:hover,.ncard:hover,.logo-chip:hover{background:rgba(255,255,255,.05);bord
 .pnext .to a:hover{background:rgba(255,255,255,.08)}
 .pnext .to a.next:hover{background:#FF004D}
 @media (max-width:600px){.pnext .to span{display:none}}
+
+/* ===== 히어로(워크스루) 화면과 같은 규칙 + UX 보완 ===== */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+main{background-image:none}
+/* 상단: 워크스루 헤더와 같은 자리, 같은 글자 */
+.hdr .wrap{max-width:none;height:100px;padding-inline:clamp(20px,5vw,72px);transition:height .25s ease}
+.hdr.solid .wrap{height:64px}
+.logo img{height:30px}
+.gnb{gap:0}
+.gnb>a,.gnb .dd>a{display:flex;align-items:center;min-height:44px;padding:0 12px;border-radius:0;background:none;font:500 15px Poppins,sans-serif;color:#979797;opacity:1;transition:color .15s ease}
+.gnb>a:hover,.gnb .dd>a:hover,.gnb .dd:focus-within>a{background:none;color:#fff}
+.gnb>a.on,.gnb .dd>a.on{color:#FF004D}
+.gnb .dd-menu a{font-size:14px;color:#979797}
+.gnb .dd-menu a:hover{background:none;color:#fff}
+.gnb .dd-menu a.on{color:#FF004D}
+.hdr .lang{gap:10px;font:500 16px Poppins,sans-serif;color:#979797}
+.hdr .lang i{font-style:normal}
+.hdr .lang b,.hdr .lang span{display:flex;align-items:center;justify-content:center;min-width:32px;min-height:44px}
+@media (max-width:900px){.hdr .wrap,.hdr.solid .wrap{height:60px}.logo img{height:24px}}
+/* 글자: 히어로의 굵기와 자간 */
+.eyebrow{font:600 clamp(16px,1.4vw,20px)/1.4 Poppins,sans-serif;letter-spacing:0}
+.phero h1,.h-xl,.h-lg,.quote{font-weight:700;letter-spacing:-.01em}
+.h-xl{line-height:1.25}
+.lead{color:rgba(255,255,255,.82);line-height:1.55}
+/* 정보는 히어로의 수치·주소처럼 윗선 하나로 구분 */
+.card::before{display:none}
+.card{background:none;border:0;border-top:2px solid rgba(255,255,255,.3);padding:18px 0 0}
+a.card:hover{background:none;border-color:#FF004D}
+.card .num{font:500 15px Poppins,sans-serif;color:#979797}
+.card .big{font:700 clamp(40px,4.4vw,58px)/1.1 Pretendard,'Pretendard Variable','Noto Sans KR',sans-serif;letter-spacing:0}
+.card .pic{margin-top:6px}
+/* 기사·사례 카드는 히어로의 뉴스 카드 모양 */
+.ncard,.nlist,.logo-chip,.media{border-color:rgba(255,255,255,.4)}
+.ncard:hover,.logo-chip:hover{border-color:#fff}
+/* 문의: 히어로 Contact 방과 같은 모양 */
+.contact::before{display:none}
+.mail{margin-bottom:8px;border-bottom:0;padding-bottom:0;font-weight:600}
+.mail:hover{color:#FFA2BE}
+.pcopy{display:flex;align-items:center;gap:10px;min-height:48px;margin-bottom:20px;padding:0 4px;border:0;background:none;font:inherit;font-size:16px;color:rgba(255,255,255,.82);cursor:pointer;transition:color .15s ease}
+.pcopy:hover{color:#fff}
+.addr{background:none;border:0;padding:0}
+.addr>div{border-top:2px solid rgba(255,255,255,.3)}
+.etc{background:rgba(0,6,12,.72);border:1px solid rgba(255,255,255,.4);box-shadow:none;color:#fff}
+.etc::before{background:rgba(255,255,255,.22)}
+.etc b{color:#fff}
+.etc small{color:#979797}
+.etc .ic{background:none;border-color:rgba(255,255,255,.3)}
+.etc a:hover{background:none}
+.etc a:hover b{color:#FFA2BE}
+.etc a:hover .ic{border-color:#fff;transform:none}
+/* 버튼 반응 */
+.btn,.pdoor,.pback,.pnext .to a{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
+.btn:active,.pdoor:active,.pnext .to a:active{transform:scale(.97)}
+.pdoor{transform:translate(-50%,-50%)}
+.pdoor:active{transform:translate(-50%,-50%) scale(.97)}
+.pdoor{border-width:2px;background:rgba(0,6,12,.78);font-weight:500}
+.pdoor:hover{background:rgba(255,255,255,.16)}
+.pdoor:hover b{color:#979797}
+/* 목차: 히어로 Main의 INDEX와 같은 모양, 히어로 안에만 */
+.pidx{position:absolute;z-index:2;right:clamp(20px,5vw,72px);top:50%;width:230px;padding:0;border:0;background:none;align-items:stretch}
+.pidx::before{font-size:14px;letter-spacing:.1em;margin-bottom:10px}
+.pidx a{align-items:center;gap:18px;min-height:46px;border-top:1px solid rgba(255,255,255,.22);font-size:18px;color:#fff;transition:color .15s ease}
+.pidx a:last-child{border-bottom:1px solid rgba(255,255,255,.22)}
+.pidx a span:first-child{font-size:14px;color:#979797}
+.pidx a:hover{color:#FFA2BE}
+.pidx a.on{color:#FF004D}
+@media (max-width:1439px){.pidx{display:flex}}
+@media (max-width:1199px){.pidx{display:none}}
+/* 아래 위치 표시: 히어로 하단과 같은 크기 */
+.pnext .cnt b{font-size:34px}
+.pnext .to a{width:48px;height:48px;border-color:rgba(255,255,255,.5);background:rgba(0,6,12,.6)}
+.pnext .to a:hover,.pnext .to a.next:hover{background:rgba(255,255,255,.16)}
+@media (prefers-reduced-motion:reduce){.btn,.pdoor,.pback,.pnext .to a,.hdr .wrap{transition:none}}

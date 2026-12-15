@@ -6,7 +6,8 @@
   const page=()=>document.body.dataset.page||'';
   const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
   const put=html=>document.currentScript.insertAdjacentHTML('beforebegin',html);
-  const on=c=>c?' class="on"':'';
+  const on=c=>c?' class="on" aria-current="page"':'';
+  const onp=c=>c?' class="on" aria-current="true"':'';
   const ARROW_L='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const ARROW_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -20,7 +21,7 @@
       <a href="${home()}">Main</a>
       <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
       <div class="dd">
-        <a href="shop.html"${on(shop)} aria-haspopup="true">Product</a>
+        <a href="shop.html"${onp(shop)} aria-haspopup="true">Product</a>
         <div class="dd-menu">
           <a href="shop.html"${on(p==='shop')}>RoundPic</a>
           <a href="tech.html"${on(p==='tech')}>Tech</a>
@@ -29,17 +30,19 @@
       </div>
       <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="team.html"${on(p==='team')}>Team</a>
+      <a href="${home()}#7">Contact</a>
     </nav>
-    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="https://visitinc.kr/contact" target="_blank" rel="noopener">문의하기</a></div>
+    <div class="hright"><div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div></div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
   <a href="${home()}">Main</a>
   <a href="business.html"${on(p==='business')}>Business</a>
-  <div class="mgrp"><a href="shop.html"${on(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
+  <div class="mgrp"><a href="shop.html"${onp(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="team.html"${on(p==='team')}>Team</a>
+  <a href="${home()}#7">Contact</a>
 </nav>`);
   };
 
@@ -72,9 +75,9 @@
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
-    if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<b>${pad(room[0])}</b><span>${room[1]} 공간으로 돌아가기</span></a>`);
+    if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<span>${room[1]} 공간으로 돌아가기</span></a>`);
     // 다음 공간으로 가는 문 표지
-    hero.insertAdjacentHTML('beforeend',`<a class="pdoor" href="${nx[2]}"><b>${pad((i<0?0:(i+1)%ORDER.length)+1)}</b><span>${nx[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>`);
+    hero.insertAdjacentHTML('beforeend',`<a class="pdoor" href="${nx[2]}" aria-label="다음 페이지 ${nx[1]}(으)로 이동"><b>${pad((i<0?0:(i+1)%ORDER.length)+1)}</b><span>${nx[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>`);
     const door=hero.querySelector('.pdoor');
     // 와이어프레임 공간: 워크스루와 같은 방 안에 서 있는 배경
     const cv=document.createElement('canvas');cv.className='room';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
@@ -100,20 +103,35 @@
       const WH='255,255,255',AC='255,0,77';
       cx.clearRect(0,0,W,H);
       const z0=-300,z1=z0+S*3;
-      // 바닥·천장 격자
-      for(let x=-HW;x<=HW;x+=HW/4){line([x,FLOOR,z0],[x,FLOOR,z1],WH,.2);line([x,CEIL,z0],[x,CEIL,z1],WH,.1);}
-      for(let z=z0;z<=z1;z+=S/8){line([-HW,FLOOR,z],[HW,FLOOR,z],WH,.16);line([-HW,CEIL,z],[HW,CEIL,z],WH,.07);}
-      // 벽 모서리와 기둥선
-      [-HW,HW].forEach(x=>{line([x,FLOOR,z0],[x,FLOOR,z1],WH,.5,1.4);line([x,CEIL,z0],[x,CEIL,z1],WH,.36,1.2);
-        for(let z=z0;z<=z1;z+=S/4)line([x,FLOOR,z],[x,CEIL,z],WH,.12);});
-      // 방과 방 사이 벽과 문 (문은 포인트 색)
-      for(let k=1;k<=3;k++){const z=z0+S*k-200,al=k===1?1:.55;
-        line([-HW,FLOOR,z],[-HW,CEIL,z],WH,.5*al,1.3);line([HW,FLOOR,z],[HW,CEIL,z],WH,.5*al,1.3);
-        line([-HW,CEIL,z],[HW,CEIL,z],WH,.42*al,1.2);line([-HW,FLOOR,z],[-DW,FLOOR,z],WH,.42*al,1.2);line([DW,FLOOR,z],[HW,FLOOR,z],WH,.42*al,1.2);
-        line([-DW,FLOOR,z],[-DW,FLOOR-DH,z],AC,.95*al,2);line([DW,FLOOR,z],[DW,FLOOR-DH,z],AC,.95*al,2);line([-DW,FLOOR-DH,z],[DW,FLOOR-DH,z],AC,.95*al,2);}
-      // 바닥 이동 궤적
-      for(let z=180;z<z1;z+=110){const c=tc(0,FLOOR,z);if(c[2]<NEAR)continue;const p=pr(c),g=fog(c[2]);
-        cx.fillStyle='rgba('+AC+','+(.9*g).toFixed(3)+')';cx.beginPath();cx.arc(p[0],p[1],Math.max(1.2,9*f/c[2]),0,6.2832);cx.fill();}
+      const seg=(a,b,col,al,lw)=>{const n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1],b[2]-a[2])/520));
+        for(let k=0;k<n;k++){const t0=k/n,t1=(k+1)/n;line([a[0]+(b[0]-a[0])*t0,a[1]+(b[1]-a[1])*t0,a[2]+(b[2]-a[2])*t0],[a[0]+(b[0]-a[0])*t1,a[1]+(b[1]-a[1])*t1,a[2]+(b[2]-a[2])*t1],col,al,lw);}};
+      const poly=(pts,col,al)=>{const c=pts.map(q=>tc(q[0],q[1],q[2]));if(c.some(q=>q[2]<NEAR))return;
+        const g=fog(c.reduce((m,q)=>m+q[2],0)/c.length*.8);if(g<=0)return;
+        cx.fillStyle='rgba('+col+','+(al*g).toFixed(4)+')';cx.beginPath();c.forEach((q,k)=>{const o=pr(q);if(k)cx.lineTo(o[0],o[1]);else cx.moveTo(o[0],o[1]);});cx.closePath();cx.fill();};
+      const zs=NEAR+40,walls=[z0+S-200,z0+S*2-200,z0+S*3-200];
+      // 방마다: 바닥과 천장은 면, 격자는 바닥에만 (워크스루와 같은 규칙)
+      let za=zs;
+      walls.forEach(zb=>{
+        poly([[-HW,FLOOR,za],[HW,FLOOR,za],[HW,FLOOR,zb],[-HW,FLOOR,zb]],WH,.065);
+        poly([[-HW,CEIL,za],[HW,CEIL,za],[HW,CEIL,zb],[-HW,CEIL,zb]],WH,.05);
+        [-HW,HW].forEach(x=>poly([[x,FLOOR,za],[x,FLOOR,zb],[x,CEIL,zb],[x,CEIL,za]],WH,.055));
+        za=zb;});
+      for(let x=-HW;x<=HW+1;x+=HW/4)seg([x,FLOOR,zs],[x,FLOOR,z1-200],WH,.07);
+      for(let z=Math.ceil(zs/275)*275;z<=z1-200;z+=275)line([-HW,FLOOR,z],[HW,FLOOR,z],WH,.07);
+      // 방 윤곽선
+      [-HW,HW].forEach(x=>{seg([x,FLOOR,zs],[x,FLOOR,z1-200],WH,.24);seg([x,CEIL,zs],[x,CEIL,z1-200],WH,.24);});
+      // 방과 방 사이 벽: 면으로 읽히고, 문은 포인트 색 + 다음 방에서 새어 나오는 빛
+      walls.forEach((z,k)=>{const dt=FLOOR-DH;
+        poly([[-HW,FLOOR,z],[-DW,FLOOR,z],[-DW,CEIL,z],[-HW,CEIL,z]],WH,.1);poly([[DW,FLOOR,z],[HW,FLOOR,z],[HW,CEIL,z],[DW,CEIL,z]],WH,.1);poly([[-DW,dt,z],[DW,dt,z],[DW,CEIL,z],[-DW,CEIL,z]],WH,.1);
+        poly([[-DW,FLOOR,z],[DW,FLOOR,z],[DW,dt,z],[-DW,dt,z]],AC,.13);
+        poly([[-DW,FLOOR-1,z],[DW,FLOOR-1,z],[DW+260,FLOOR-1,z-1000],[-DW-260,FLOOR-1,z-1000]],AC,.08);
+        line([-HW,FLOOR,z],[-HW,CEIL,z],WH,.24);line([HW,FLOOR,z],[HW,CEIL,z],WH,.24);line([-HW,CEIL,z],[HW,CEIL,z],WH,.24);
+        line([-HW,FLOOR,z],[-DW,FLOOR,z],WH,.24);line([DW,FLOOR,z],[HW,FLOOR,z],WH,.24);
+        line([-DW,FLOOR,z],[-DW,dt,z],AC,1,2.2);line([DW,FLOOR,z],[DW,dt,z],AC,1,2.2);line([-DW,dt,z],[DW,dt,z],AC,1,2.2);});
+      // 바닥 이동 궤적과 360 촬영 지점
+      for(let z=180;z<z1-200;z+=110){const c=tc(0,FLOOR-2,z);if(c[2]<NEAR)continue;const o=pr(c),g=fog(c[2]);
+        cx.fillStyle='rgba('+AC+','+(.7*g).toFixed(3)+')';cx.beginPath();cx.arc(o[0],o[1],Math.max(.8,9*f/c[2]),0,6.2832);cx.fill();}
+      [760,760+S,760+S*2].forEach(zc=>{let pv=null;for(let k=0;k<=28;k++){const an=k/28*6.2832,q=[Math.cos(an)*95,FLOOR-2,zc+Math.sin(an)*95];if(pv)line(pv,q,AC,.9,2);pv=q;}});
       // 문 앞 표지 위치
       if(door){const c=tc(0,FLOOR-150,z0+S-200),p=pr(c);door.style.left=p[0].toFixed(1)+'px';door.style.top=p[1].toFixed(1)+'px';}
       if(!still&&(Math.abs(mx-sx)>.001||Math.abs(my-sy)>.001))requestAnimationFrame(draw);else live=false;
@@ -124,5 +142,31 @@
     hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;kick();});
   }
 
-  document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} });
+  function ux(){
+    const SR='<span class="sr"> (새 창에서 열림)</span>';
+    // 사이트 밖으로 나가는 링크는 새 창으로 열고, 그 사실을 표시
+    document.querySelectorAll('main a[href^="http"]').forEach(a=>{
+      let out=true;try{out=new URL(a.href).host!==location.host;}catch(e){}
+      if(!out)return;
+      a.target='_blank';a.rel='noopener';
+      const arr=a.querySelector('.arr');if(arr&&arr.textContent.trim()==='→')arr.textContent='↗';
+      if(!a.querySelector('.sr'))a.insertAdjacentHTML('beforeend',SR);
+    });
+    // 메일 주소 한 번에 복사
+    const mail=document.querySelector('.contact .mail');
+    if(mail){
+      const MAIL=(mail.getAttribute('href')||'').replace('mailto:','')||mail.textContent.trim();
+      mail.insertAdjacentHTML('afterend','<button type="button" class="pcopy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span aria-live="polite">메일 주소 복사</span></button>');
+      const btn=mail.nextElementSibling,lab=btn.querySelector('span');let tm;
+      const done=ok=>{lab.textContent=ok?'복사됨':'복사하지 못했어요';clearTimeout(tm);tm=setTimeout(()=>{lab.textContent='메일 주소 복사';},2200);};
+      const older=()=>{try{const ta=document.createElement('textarea');ta.value=MAIL;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();done(ok);}catch(e){done(false);}};
+      btn.addEventListener('click',()=>{try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(MAIL).then(()=>done(true),older);else older();}catch(e){older();}});
+    }
+    // 돌아가는 로고 띠: 같은 로고가 여러 번 읽히지 않게
+    document.querySelectorAll('.marq .row img').forEach(im=>{im.alt='';});
+    // 목차는 히어로 안에만 (본문 위를 따라다니며 가리지 않게)
+    const hero=document.querySelector('.phero'),pidx=document.querySelector('.pidx');
+    if(hero&&pidx)hero.appendChild(pidx);
+  }
+  document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} try{ux();}catch(e){console.error(e);} });
 })();
