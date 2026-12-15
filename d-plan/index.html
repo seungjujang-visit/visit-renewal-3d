@@ -527,7 +527,7 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
   (() => {
     const b = B(6);
     put(b, 'letter', -432, 138, 0, 0, 2, 'info@visitinc.kr', 'font:600 82px/1 Poppins,sans-serif;letter-spacing:-.02em');
-    const off = [['본사', '강원특별자치도 원주시 지정면 신평석화로 236-1, 1동'], ['기업부설연구소', '서울 영등포구 여의대로 8, A2002호'], ['싱가폴 법인', '1 Raffles Place, #20-02 One Raffles Place, Singapore']];
+    const off = [['본사', '강원특별자치도 원주시 지정면 신평석화로 236-1, 1동'], ['기업부설연구소', '서울 용산구 백범로 340, 6층'], ['싱가폴 법인', '1 Raffles Place, #20-02 One Raffles Place, Singapore']];
     off.forEach(([n, a], k) => put(b, 'office', -430 + k * 295, 262, 270, 112, 3, `<strong>${n}</strong>${a}`));
     const desk = box(b, { x: 0, z: 240, w: 720, d: 150, h: 116 });
     desk.front.innerHTML = `<i style="position:absolute;left:0;right:0;top:0;height:5px;background:var(--accent)"></i><img src="${A}logo.png" alt="" style="position:absolute;left:50%;top:50%;height:30px;width:auto;transform:translate(-50%,-50%)">`;
@@ -584,7 +584,7 @@ ul.news b{font-weight:500;font-size:16px;line-height:1.5;word-break:keep-all}
       <div class="row"><a class="btn" href="https://visitinc.kr/contact" target="_blank" rel="noopener">1:1 문의하기</a><a class="btn ghost" href="https://visitinc.kr/assets/2025_VISIT_Service_Introduction.pdf" target="_blank" rel="noopener">회사 소개서 받기</a><a class="btn ghost" href="https://roundpic.io/" target="_blank" rel="noopener">360VR 서비스 보러가기</a></div>
       <div class="addr">
         <div><strong>본사</strong><span>강원특별자치도 원주시 지정면 신평석화로 236-1, 1동</span></div>
-        <div><strong>기업부설연구소</strong><span>서울 영등포구 여의대로 8, A2002호</span></div>
+        <div><strong>기업부설연구소</strong><span>서울 용산구 백범로 340, 6층</span></div>
         <div><strong>싱가폴 법인</strong><span>1 Raffles Place, #20-02 One Raffles Place, Singapore</span></div>
       </div>` },
   ];

@@ -70,12 +70,11 @@
     const hero=document.querySelector('.phero'); if(!hero)return;
     if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
     // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
-    const shot=hero.querySelector('.shot');
+    const shot=hero.querySelector('.shot,.shero');
     if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
-    if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<span>${room[1]} 공간으로 돌아가기</span></a>`);
     // 다음 공간으로 가는 문 표지
     hero.insertAdjacentHTML('beforeend',`<a class="pdoor" href="${nx[2]}" aria-label="다음 페이지 ${nx[1]}(으)로 이동"><b>${pad((i<0?0:(i+1)%ORDER.length)+1)}</b><span>${nx[1]}</span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 19V5M6 11l6-6 6 6"/></svg></a>`);
     const door=hero.querySelector('.pdoor');

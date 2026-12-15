@@ -163,6 +163,18 @@ a.card:hover{background:none;border-color:#FF004D}
 .etc a:hover{background:none}
 .etc a:hover b{color:#FFA2BE}
 .etc a:hover .ic{border-color:#fff;transform:none}
+/* 히어로 아래로 내린 Store 배너 */
+.pshot .shero{max-width:none;margin:0}
+@media (max-width:860px){.pshot .shero{margin-top:28px}}
+/* 배너: 테두리 없이, 가장자리가 배경으로 자연스럽게 사라지게 */
+.plan-b2 .shero{border:0;background-color:#00060C}
+.plan-b2 .shero::after{background:linear-gradient(90deg,#00060C 0,rgba(0,6,12,.74) 16%,rgba(0,6,12,.12) 60%,rgba(0,6,12,0) 80%,#00060C 100%),linear-gradient(180deg,#00060C 0,rgba(0,6,12,0) 24%,rgba(0,6,12,0) 70%,#00060C 100%)}
+@media (max-width:600px){.plan-b2 .shero::after{background:linear-gradient(0deg,#00060C 0,rgba(0,6,12,.6) 20%,rgba(0,6,12,0) 52%,rgba(0,6,12,0) 84%,#00060C 100%),linear-gradient(90deg,#00060C 0,rgba(0,6,12,0) 14%,rgba(0,6,12,0) 86%,#00060C 100%)}}
+/* 제품 블록도 테두리 없이: 카메라 뒤의 빛만 남기고 가장자리는 배경으로 */
+.plan-b2 .prod{border:0;background:radial-gradient(27% 49% at 72% 50%,rgba(74,84,112,.78) 0,rgba(38,46,66,.42) 45%,rgba(0,6,12,0) 100%)}
+@media (max-width:760px){.plan-b2 .prod{background:radial-gradient(49% 26% at 50% 27%,rgba(74,84,112,.7) 0,rgba(38,46,66,.36) 50%,rgba(0,6,12,0) 100%)}}
+/* 버튼은 한 가지 모양: 라운드 사각형 */
+.plan-b2 .btn{border-radius:10px!important}
 /* 버튼 반응 */
 .btn,.pdoor,.pback,.pnext .to a{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .15s ease}
 .btn:active,.pdoor:active,.pnext .to a:active{transform:scale(.97)}
@@ -186,3 +198,12 @@ a.card:hover{background:none;border-color:#FF004D}
 .pnext .to a{width:48px;height:48px;border-color:rgba(255,255,255,.5);background:rgba(0,6,12,.6)}
 .pnext .to a:hover,.pnext .to a.next:hover{background:rgba(255,255,255,.16)}
 @media (prefers-reduced-motion:reduce){.btn,.pdoor,.pback,.pnext .to a,.hdr .wrap{transition:none}}
+
+/* Store: 히어로로 올라온 제휴 코드 */
+.phero .code{justify-content:flex-start;margin:28px 0 0}
+.phero .code output{min-width:0;height:56px;padding:0 24px 0 calc(24px + .32em);border-radius:10px;box-shadow:none;font-size:clamp(20px,2vw,24px)}
+.phero .code .btn{height:56px;padding:0 22px;background:transparent;color:#fff;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
+.phero .code .btn:hover{background:rgba(255,255,255,.08)}
+.phero .note{margin-top:14px;color:#979797}
+@media (min-width:861px){.phero h1.h-code{font-size:clamp(40px,3.9vw,56px)}}
+.plan-b2 .steps{margin-top:0}

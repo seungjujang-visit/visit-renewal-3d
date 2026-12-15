@@ -6,7 +6,8 @@
   const page=()=>document.body.dataset.page||'';
   const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
   const put=html=>document.currentScript.insertAdjacentHTML('beforebegin',html);
-  const on=c=>c?' class="on"':'';
+  const on=c=>c?' class="on" aria-current="page"':'';
+  const onp=c=>c?' class="on" aria-current="true"':'';
   const ARROW_L='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const ARROW_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
@@ -20,7 +21,7 @@
       <a href="${home()}">Main</a>
       <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
       <div class="dd">
-        <a href="shop.html"${on(shop)} aria-haspopup="true">Product</a>
+        <a href="shop.html"${onp(shop)} aria-haspopup="true">Product</a>
         <div class="dd-menu">
           <a href="shop.html"${on(p==='shop')}>RoundPic</a>
           <a href="tech.html"${on(p==='tech')}>Tech</a>
@@ -29,17 +30,19 @@
       </div>
       <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="team.html"${on(p==='team')}>Team</a>
+      <a href="${home()}#7">Contact</a>
     </nav>
-    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="https://visitinc.kr/contact" target="_blank" rel="noopener">문의하기</a></div>
+    <div class="hright"><div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div></div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
   <a href="${home()}">Main</a>
   <a href="business.html"${on(p==='business')}>Business</a>
-  <div class="mgrp"><a href="shop.html"${on(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
+  <div class="mgrp"><a href="shop.html"${onp(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="team.html"${on(p==='team')}>Team</a>
+  <a href="${home()}#7">Contact</a>
 </nav>`);
   };
 
@@ -72,7 +75,6 @@
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
-    if(room&&wrap)wrap.insertAdjacentHTML('afterbegin',`<a class="pback" href="${home()}#${room[0]}">${ARROW_L}<b>${pad(room[0])}</b><span>${room[1]} 공간으로 돌아가기</span></a>`);
     // 화면을 채우는 큰 글자: 페이지 이름
     hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(i+1)}<small>/ ${pad(ORDER.length)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}<small>→</small></b><span>다음 페이지</span></a></div></div></div>`);
     // 히어로 오른쪽: D안 메인과 같은 건물 모형. 들어온 방이 켜져 있고, 누르면 그 방으로 돌아갑니다.
@@ -147,5 +149,31 @@
     addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);onScroll();
   }
 
-  document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} });
+  function ux(){
+    const SR='<span class="sr"> (새 창에서 열림)</span>';
+    // 사이트 밖으로 나가는 링크는 새 창으로 열고, 그 사실을 표시
+    document.querySelectorAll('main a[href^="http"]').forEach(a=>{
+      let out=true;try{out=new URL(a.href).host!==location.host;}catch(e){}
+      if(!out)return;
+      a.target='_blank';a.rel='noopener';
+      const arr=a.querySelector('.arr');if(arr&&arr.textContent.trim()==='→')arr.textContent='↗';
+      if(!a.querySelector('.sr'))a.insertAdjacentHTML('beforeend',SR);
+    });
+    // 메일 주소 한 번에 복사
+    const mail=document.querySelector('.contact .mail');
+    if(mail){
+      const MAIL=(mail.getAttribute('href')||'').replace('mailto:','')||mail.textContent.trim();
+      mail.insertAdjacentHTML('afterend','<button type="button" class="pcopy"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span aria-live="polite">메일 주소 복사</span></button>');
+      const btn=mail.nextElementSibling,lab=btn.querySelector('span');let tm;
+      const done=ok=>{lab.textContent=ok?'복사됨':'복사하지 못했어요';clearTimeout(tm);tm=setTimeout(()=>{lab.textContent='메일 주소 복사';},2200);};
+      const older=()=>{try{const ta=document.createElement('textarea');ta.value=MAIL;ta.setAttribute('readonly','');ta.style.cssText='position:fixed;left:-999px;top:0';document.body.appendChild(ta);ta.select();const ok=document.execCommand('copy');ta.remove();done(ok);}catch(e){done(false);}};
+      btn.addEventListener('click',()=>{try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(MAIL).then(()=>done(true),older);else older();}catch(e){older();}});
+    }
+    // 돌아가는 로고 띠: 같은 로고가 여러 번 읽히지 않게
+    document.querySelectorAll('.marq .row img').forEach(im=>{im.alt='';});
+    // 목차는 히어로 안에만 (본문 위를 따라다니며 가리지 않게)
+    const hero=document.querySelector('.phero'),pidx=document.querySelector('.pidx');
+    if(hero&&pidx)hero.appendChild(pidx);
+  }
+  document.addEventListener('DOMContentLoaded',()=>{ try{decor();}catch(e){console.error(e);} try{ux();}catch(e){console.error(e);} });
 })();
