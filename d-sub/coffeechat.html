@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>커피챗 신청하기 · VISIT — D안</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="common.css">
+<link rel="stylesheet" href="theme.css">
+<link rel="stylesheet" href="form.css">
+<script src="common.js"></script>
+<script src="plan.js"></script>
+</head>
+<body class="lt plan-ds" data-page="coffeechat">
+<script>VISIT.header()</script>
+<main id="top">
+<section class="phero">
+    <div class="wrap">
+      <p class="eyebrow">Coffee Chat</p>
+      <h1>커피챗 신청하기</h1>
+      <p class="lead">비지트의 커피챗은 온라인으로 진행되며, 신청 순서에 따라 담당자가 연락드릴 예정입니다. 뜻깊은 시간을 보낼 수 있도록 자세한 내용을 알려주세요. 신청자의 모든 정보는 안전하게 보호됩니다.</p>
+    </div>
+  </section>
+
+  <section class="sec tight line">
+    <div class="wrap">
+      <form class="vform" id="vform" novalidate>
+        <p class="vreq"><span aria-hidden="true">*</span> 표시는 꼭 입력해야 하는 항목입니다.</p>
+        <div class="vgrid">
+          <div class="vf"><label for="name">성명 <span class="vstar" aria-hidden="true">*</span></label><input id="name" name="name" type="text" placeholder="성명을 입력해주세요" required aria-required="true" autocomplete="name" aria-describedby="name-e"><p class="verr" id="name-e" hidden></p></div>
+          <div class="vf"><label for="tel">휴대폰 번호 <span class="vstar" aria-hidden="true">*</span></label><input id="tel" name="tel" type="tel" placeholder="ex) 010-1234-5678" required aria-required="true" autocomplete="tel" inputmode="tel" aria-describedby="tel-e"><p class="verr" id="tel-e" hidden></p></div>
+          <div class="vf"><label for="mail">이메일 주소 <span class="vstar" aria-hidden="true">*</span></label><input id="mail" name="mail" type="email" placeholder="ex) visit@gmail.com" required aria-required="true" autocomplete="email" inputmode="email" aria-describedby="mail-e"><p class="verr" id="mail-e" hidden></p></div>
+          <div class="vf full"><label for="how">어떻게 비지트를 알게 되셨나요?</label><input id="how" name="how" type="text" placeholder="ex) 링크드인, 원티드 등" aria-describedby="how-e"><p class="verr" id="how-e" hidden></p></div>
+          <div class="vf full"><label for="link">신청자의 프로필을 확인할 수 있는 링크를 알려주세요.</label><input id="link" name="link" type="url" placeholder="ex) 링크드인, 노션 등" inputmode="url" aria-describedby="link-e"><p class="verr" id="link-e" hidden></p></div>
+          <div class="vf full"><label for="when">연락 가능한 요일과 시간대를 알려주세요.</label><input id="when" name="when" type="text" placeholder="ex) 평일 오후 2시~5시" aria-describedby="when-e"><p class="verr" id="when-e" hidden></p></div>
+        </div>
+        <fieldset class="vset vagree"><legend class="sr">동의 항목</legend>
+          <div class="vck"><label><input type="checkbox" id="agree" name="agree" required aria-required="true" aria-describedby="agree-e"><span>(필수) 개인정보 수집 및 이용에 동의합니다.</span></label> <a href="privacy.html" target="_blank" rel="noopener">보기<span class="sr"> (새 창에서 열림)</span></a></div>
+          <p class="verr" id="agree-e" hidden></p>
+        </fieldset>
+        <div class="vacts"><a class="btn btn-glass" href="team.html">이전으로</a><button class="btn btn-white" type="submit">신청하기</button></div>
+        <p class="vsum" id="vsum" role="alert" hidden></p>
+      </form>
+      <div class="vdone" id="vdone" tabindex="-1" hidden>
+        <p class="eyebrow">Preview</p>
+        <h2 class="h-xl">입력이 확인되었습니다.</h2>
+        <p class="lead">지금 보시는 화면은 디자인 시안이라 내용이 실제로 전송되지는 않습니다. 실제 접수는 <a href="mailto:info@visitinc.kr">info@visitinc.kr</a> 로 보내 주세요.</p>
+        <div class="vacts"><a class="btn btn-white" href="team.html">Team으로 돌아가기</a><button class="btn btn-glass" type="button" id="vagain">다시 작성하기</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>VISIT.footer()</script>
+<script src="form.js"></script>
+</body>
+</html>

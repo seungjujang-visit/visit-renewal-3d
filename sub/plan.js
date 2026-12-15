@@ -28,7 +28,7 @@
       <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="team.html"${on(p==='team')}>Team</a>
     </nav>
-    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="https://visitinc.kr/contact" target="_blank" rel="noopener">문의하기</a></div>
+    <div class="hright"><div class="lang"><b>KR</b>|<span>EN</span></div><a class="hcta" href="contact.html">문의하기</a></div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
   </div>
 </header>

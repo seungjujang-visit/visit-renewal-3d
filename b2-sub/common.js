@@ -9,7 +9,7 @@
 document.documentElement.classList.add('js');
 
 (function(){
-  const CONTACT='https://visitinc.kr/contact';
+  const CONTACT='contact.html';
   const IR='https://visitinc.kr/assets/2025_VISIT_Service_Introduction.pdf';
   const MENU=[
     ['Main','./','home'],
