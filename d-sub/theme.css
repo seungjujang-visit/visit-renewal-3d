@@ -172,15 +172,14 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .quote .qw.on{color:#0B0D0F}
 /* 문의: 어두운 면 하나 */
 .plan-ds .contact::before{display:none}
-.plan-ds .contact .wrap{width:calc(100% - 40px);padding:clamp(28px,5vw,64px);border-radius:16px;color:#fff;background:radial-gradient(110% 90% at 100% 0%,rgba(255,0,77,.3),transparent 58%),#0B0D0F;
-  --t1:#fff;--t2:rgba(255,255,255,.76);--t3:rgba(255,255,255,.62);--t4:rgba(255,255,255,.5);--line:rgba(255,255,255,.14);--line2:rgba(255,255,255,.24);--accent:#FF5C85}
-.plan-ds .contact .eyebrow{color:rgba(255,255,255,.62)}
-.plan-ds .contact .mail{font-weight:600;letter-spacing:-.03em;border-bottom-width:1px}
-.plan-ds .contact .addr{background:none;box-shadow:none;border-radius:0;padding:0}
-.plan-ds .contact .addr div:first-child{padding-top:0}
-.plan-ds .contact .etc{--t3:#5B6066;border-radius:12px;box-shadow:none;border:0}
+.plan-ds .contact{border-top:1px solid rgba(11,13,15,.08)}
+.plan-ds .contact .wrap{color:#0B0D0F;--t1:#0B0D0F;--t2:#3A3F45;--t3:#5B6066;--t4:#5B6066;--line:rgba(11,13,15,.08);--line2:rgba(11,13,15,.14);--accent:#C70039}
+.plan-ds .contact .eyebrow{color:#5B6066}
+.plan-ds .contact .mail{font-weight:600;letter-spacing:-.03em;border-bottom-width:1px;color:#0B0D0F}
+.plan-ds .contact .etc{--t3:#5B6066;border-radius:14px;border:0;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .plan-ds .contact .etc b{font-weight:500}
-.plan-ds .contact .etc .ic{width:96px;height:96px;border-radius:12px}
+.plan-ds .contact .etc .ic{width:96px;height:96px;border-radius:12px;border:0;background:#F3F3F2}
+.plan-ds .contact .etc a:hover{background:none}
 .plan-ds .contact .etc .ic img{width:54px}
 .plan-ds .pnext .to{font-weight:600}
 .plan-ds .pshot .shero{margin-top:0;border-radius:16px}
@@ -200,9 +199,8 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .btn,.plan-ds .pnext .to a,.plan-ds .gnb a,.pcopy{transition:background-color .15s ease,color .15s ease,box-shadow .15s ease,transform .15s ease}
 .plan-ds .btn:active,.plan-ds .pnext .to a:active{transform:scale(.97)}
 .plan-ds a:focus-visible,.plan-ds button:focus-visible{outline:2px solid #0B0D0F;outline-offset:3px}
-.plan-ds .contact a:focus-visible,.plan-ds .contact button:focus-visible{outline-color:#fff}
-.pcopy{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 18px;padding:0;border:0;background:none;font:inherit;font-size:15px;color:rgba(255,255,255,.76);cursor:pointer}
-.pcopy:hover{color:#fff}
+.pcopy{display:flex;align-items:center;gap:10px;min-height:44px;margin:4px 0 18px;padding:0;border:0;background:none;font:inherit;font-size:15px;color:#5B6066;cursor:pointer}
+.pcopy:hover{color:#0B0D0F}
 @media (prefers-reduced-motion:reduce){.plan-ds .btn,.plan-ds .pnext .to a,.plan-ds .gnb a,.pcopy,.pticks i,.plan-ds .quote .qw{transition:none}}
 
 /* Store: 히어로로 올라온 제휴 코드 */
