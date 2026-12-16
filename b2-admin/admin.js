@@ -6,7 +6,7 @@
   let uid=1000;
 
   // ---------- 데이터: 뉴스는 홈페이지 시안과 같은 목록, 채용은 Team 페이지와 같은 공고 ----------
-  const news=(typeof NEWS!=='undefined'?NEWS:[]).map((n,k)=>({id:++uid,date:n[0],title:n[1],url:n[2],thumb:n[3],main:k<3,open:true}));
+  const news=(typeof NEWS!=='undefined'?NEWS:[]).map((n,k)=>({id:++uid,date:n[0],title:n[1],url:n[2],thumb:n[3],main:k===0||k===1||k===4,open:true}));
   const jobs=[
     {id:++uid,title:'PM Lead',place:'서울',career:'경력',type:'정규직',team:'기업부설연구소',note:'5년 이상 · 포트폴리오',url:'https://visit-inc.notion.site/BE-33dfa1abe2508097804ad9849f289477',open:true},
     {id:++uid,title:'FE/React Native 하이브리드 앱 개발자',place:'서울',career:'경력',type:'정규직·계약직',team:'기업부설연구소',note:'3년 이상',url:'',open:false},
@@ -67,7 +67,7 @@
     const rows=news.filter(n=>(!u.year||n.date.startsWith(u.year))&&(!u.q||n.title.toLowerCase().includes(u.q.toLowerCase()))&&(!u.show||(u.show==='main'?n.main:u.show==='open'?n.open:!n.open)));
     const mainN=news.filter(n=>n.main).length;
     return `<div class="head"><div><h1>뉴스</h1><p>Newsroom 페이지와 메인 06 Newsroom 공간에 나오는 기사입니다. 메인에는 최대 3건이 나옵니다.</p></div>
-      <button type="button" class="btn pri" data-act="news-new">뉴스 등록</button></div>
+      <div class="acts"><button type="button" class="btn" data-act="news-pv">화면 미리보기</button><button type="button" class="btn pri" data-act="news-new">뉴스 등록</button></div></div>
     <div class="bar">
       <div class="grow"><label class="sr" for="q-news">제목 검색</label><input class="field" id="q-news" type="search" placeholder="제목으로 검색" value="${esc(u.q)}"></div>
       <label class="sr" for="y-news">연도</label><select id="y-news"><option value="">전체 연도</option>${years.map(y=>`<option${u.year===y?' selected':''}>${y}</option>`).join('')}</select>
@@ -91,12 +91,17 @@
       ${row('thumb','썸네일 이미지 주소',inp('thumb',n.thumb,{ph:'https://'}))}</div>
       ${row('url','기사 링크',inp('url',n.url,{req:1,ph:'https://',type:'url'}),{req:1})}
       <div class="row"><span class="lb">노출</span>${sw('open',n.open,'홈페이지에 공개')}${sw('main',n.main,'메인 Newsroom 공간에 노출',full&&!n.main)}${full&&!n.main?'<p class="hint">메인 노출이 이미 3건입니다. 다른 기사의 메인 노출을 끄면 켤 수 있습니다.</p>':''}</div>
-    </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">${isNew?'등록':'저장'}</button></div></form>`,f=>{
+    </div><div class="df"><button type="button" class="btn left" data-draft>미리보기</button><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">${isNew?'등록':'저장'}</button></div></form>`,f=>{
       if(!check(f,[['title','제목을 입력해 주세요.'],['date','날짜를 2026.12.16 형식으로 입력해 주세요.',v=>/^\d{4}\.\d{2}\.\d{2}$/.test(v)],['url','https:// 로 시작하는 기사 링크를 입력해 주세요.',v=>/^https?:\/\/.+/.test(v)]]))return false;
       const d={title:f.title.value.trim(),date:f.date.value.trim(),url:f.url.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked,main:f.main.checked&&f.open.checked};
       if(isNew)news.push(Object.assign({id:++uid},d));else Object.assign(n,d);
       news.sort((a,b)=>b.date.localeCompare(a.date));
       render();toast(isNew?'뉴스를 등록했습니다.':'뉴스를 저장했습니다.');
+    });
+    $('[data-draft]',dlg).addEventListener('click',()=>{
+      const f=$('form',dlg),d={id:n.id||-1,title:f.title.value.trim()||'(제목 없음)',date:f.date.value.trim(),url:f.url.value.trim()||'#',thumb:f.thumb.value.trim(),open:f.open.checked,main:f.main.checked&&f.open.checked};
+      const list=news.filter(x=>x.id!==d.id).concat([d]).sort((a,b)=>b.date.localeCompare(a.date));
+      openPv('news',list,'저장하지 않은 입력 내용을 반영한 화면입니다.',d.main?'main':'list');
     });
   }
 
@@ -105,7 +110,7 @@
   function viewJobs(){
     const u=ui.jobs,rows=jobs.filter(j=>!u.show||(u.show==='open'?j.open:!j.open));
     return `<div class="head"><div><h1>채용 공고</h1><p>Team 페이지의 채용 목록에 나오는 공고입니다. 마감한 공고는 목록에 남고 링크만 닫힙니다.</p></div>
-      <button type="button" class="btn pri" data-act="job-new">공고 등록</button></div>
+      <div class="acts"><button type="button" class="btn" data-act="job-pv">화면 미리보기</button><button type="button" class="btn pri" data-act="job-new">공고 등록</button></div></div>
     <div class="bar"><label class="sr" for="s-jobs">채용 상태</label><select id="s-jobs"><option value="">전체 상태</option><option value="open"${u.show==='open'?' selected':''}>채용 중</option><option value="closed"${u.show==='closed'?' selected':''}>마감</option></select>
       <span class="cnt" aria-live="polite">${rows.length}건 · 채용 중 ${jobs.filter(j=>j.open).length}건</span></div>
     <div class="card">${rows.length?`<table><thead><tr><th scope="col">포지션</th><th scope="col">상태</th><th scope="col">채용 중</th><th scope="col">공고 링크</th><th scope="col"><span class="sr">관리</span></th></tr></thead><tbody>
@@ -126,12 +131,17 @@
       ${row('note','추가 조건',inp('note',j.note,{ph:'예) 3년 이상 · 포트폴리오'}))}
       ${row('url','공고 링크',inp('url',j.url,{ph:'https://',type:'url',hint:1}),{hint:'노션 등 공고 상세 페이지 주소입니다. 채용 중인 공고는 꼭 필요합니다.'})}
       <div class="row"><span class="lb">상태</span>${sw('open',j.open,'채용 중')}</div>
-    </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">${isNew?'등록':'저장'}</button></div></form>`,f=>{
+    </div><div class="df"><button type="button" class="btn left" data-draft>미리보기</button><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">${isNew?'등록':'저장'}</button></div></form>`,f=>{
       const open=f.open.checked;
       if(!check(f,[['title','포지션 이름을 입력해 주세요.'],['url',open?'채용 중인 공고는 https:// 로 시작하는 공고 링크가 필요합니다.':'https:// 로 시작하는 주소를 입력해 주세요.',v=>open?/^https?:\/\/.+/.test(v):(!v||/^https?:\/\/.+/.test(v))]]))return false;
       const d={};['title','place','team','career','type','note','url'].forEach(k=>d[k]=f.elements[k].value.trim());d.open=open;
       if(isNew)jobs.unshift(Object.assign({id:++uid},d));else Object.assign(j,d);
       render();toast(isNew?'공고를 등록했습니다.':'공고를 저장했습니다.');
+    });
+    $('[data-draft]',dlg).addEventListener('click',()=>{
+      const f=$('form',dlg),d={id:j.id||-1};['title','place','team','career','type','note','url'].forEach(k=>d[k]=f.elements[k].value.trim());d.title=d.title||'(포지션 없음)';d.open=f.open.checked;
+      const list=isNew?[d].concat(jobs):jobs.map(x=>x.id===d.id?d:x);
+      openPv('jobs',list,'저장하지 않은 입력 내용을 반영한 화면입니다.');
     });
   }
 
@@ -177,6 +187,76 @@
     $('[data-del]',dlg).addEventListener('click',()=>{dlg.close();confirmDel(`${m.name} 님의 ${c?'1:1 문의':'커피챗 신청'}`,()=>{inbox.splice(inbox.indexOf(m),1);render();toast('내역을 삭제했습니다.');});});
   }
 
+  // ---------- 화면 미리보기: 같은 저장소의 시안 페이지를 띄우고 어드민 내용을 그 위에 반영 ----------
+  const pv=$('#pv');
+  const PV={news:[['main','메인 Newsroom 공간'],['list','Newsroom 페이지']],jobs:[['team','Team 페이지 채용 목록']]};
+  const SIZE={pc:[1360,800],mo:[375,740]};
+  let pvS=null;
+  function openPv(kind,data,note,view){
+    pvS={kind,data,note:note||'',view:view||PV[kind][0][0],dev:innerWidth<700?'mo':'pc'};
+    drawPv();if(!pv.open)pv.showModal();pvFit();
+  }
+  function pvSrc(){
+    const s=pvS;
+    if(s.view==='main')return (s.dev==='mo'?'../b2-walkthrough-360-mobile.html':'../b2-walkthrough-360.html')+'#6';
+    return s.view==='list'?'../b2-sub/news.html':'../b2-sub/team.html';
+  }
+  function drawPv(){
+    const s=pvS,views=PV[s.kind];
+    pv.innerHTML=`<div class="pvh"><h2 id="pv-t">화면 미리보기</h2>
+      ${views.length>1?`<div class="tabs" role="tablist" aria-label="미리볼 화면">${views.map(v=>`<button type="button" role="tab" data-pview="${v[0]}" aria-selected="${s.view===v[0]}">${v[1]}</button>`).join('')}</div>`:`<span class="chip">${views[0][1]}</span>`}
+      <div class="tabs" role="tablist" aria-label="화면 폭"><button type="button" role="tab" data-pdev="pc" aria-selected="${s.dev==='pc'}">데스크톱</button><button type="button" role="tab" data-pdev="mo" aria-selected="${s.dev==='mo'}">모바일</button></div>
+      <button type="button" class="btn sm sp" data-pclose>닫기</button></div>
+      <p class="pvn">${s.note?esc(s.note)+' ':''}이 창 안에서만 바뀌어 보이고, 실제 공개 페이지는 바뀌지 않습니다.</p>
+      <div class="pvb"><div class="pvf"><iframe title="${esc(views.find(v=>v[0]===s.view)[1])} 미리보기" src="${pvSrc()}"></iframe></div></div>`;
+    const fr=$('iframe',pv);
+    fr.addEventListener('load',()=>{try{pvPatch(fr);}catch(e){console.error(e);}});
+    pvFit();
+  }
+  function pvFit(){
+    if(!pvS||!pv.open&&!pv.isConnected)return;
+    const box=$('.pvb',pv),wrap=$('.pvf',pv),fr=$('iframe',pv);if(!box)return;
+    if(box.clientWidth<40)return;
+    const [W,H]=SIZE[pvS.dev],k=Math.min(1,(box.clientWidth-32)/W,(box.clientHeight-32)/H);
+    fr.style.width=W+'px';fr.style.height=H+'px';fr.style.transform='scale('+k+')';
+    wrap.style.width=Math.floor(W*k)+'px';wrap.style.height=Math.floor(H*k)+'px';
+  }
+  function pvPatch(fr){
+    const s=pvS,d=fr.contentDocument,w=fr.contentWindow;
+    if(s.view==='main'){
+      const mains=s.data.filter(n=>n.open&&n.main).slice(0,3);
+      const cards=[...d.querySelectorAll('a.w-flat[data-st="5"]')].filter(a=>/^\s*\d{4}\.\d\d\.\d\d/.test(a.textContent));
+      cards.forEach((a,k)=>{
+        const n=mains[k];
+        if(!n){a.style.display='none';return;}
+        const sp=a.querySelectorAll(':scope > span');
+        a.href=n.url;sp[0].firstChild.nodeValue=n.date;sp[1].textContent=n.title;
+      });
+    }else if(s.view==='list'){
+      w.__pv=s.data.filter(n=>n.open).map(n=>[n.date,n.title,n.url,n.thumb]);
+      w.eval("NEWS.length=0;NEWS.push(...window.__pv);year='전체';shown=STEP;"
+        +"yb.innerHTML=['전체',...new Set(NEWS.map(n=>n[0].slice(0,4)))].map(y=>'<button type=\"button\" aria-pressed=\"'+(y==='전체')+'\">'+y+'</button>').join('');"
+        +"list.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden';},true);render();");
+      d.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+      const y=d.getElementById('years');if(y)w.scrollTo(0,y.getBoundingClientRect().top+w.scrollY-110);
+    }else{
+      const ul=d.querySelector('ul.jobs');if(!ul)return;
+      ul.innerHTML=s.data.map(j=>j.open
+        ?`<li><a href="${esc(j.url||'#')}" target="_blank" rel="noopener"><span class="st">채용 중</span><span class="tt">${esc(j.title)}<small>${esc(jobMeta(j))}</small></span><span class="ar">→</span></a></li>`
+        :`<li><div class="closed"><span class="st off">마감</span><span class="tt">${esc(j.title)}<small>${esc(jobMeta(j))}</small></span><span class="ar"></span></div></li>`).join('');
+      d.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+      w.scrollTo(0,ul.getBoundingClientRect().top+w.scrollY-(pvS.dev==='mo'?200:260));
+    }
+  }
+  pv.addEventListener('click',e=>{
+    if(e.target===pv||e.target.closest('[data-pclose]')){pv.close();return;}
+    const v=e.target.closest('[data-pview]'),dv=e.target.closest('[data-pdev]');
+    if(v){pvS.view=v.dataset.pview;drawPv();$('[data-pview="'+pvS.view+'"]',pv).focus();}
+    else if(dv){pvS.dev=dv.dataset.pdev;drawPv();$('[data-pdev="'+pvS.dev+'"]',pv).focus();}
+  });
+  pv.addEventListener('close',()=>{pv.innerHTML='';pvS=null;});
+  addEventListener('resize',()=>{if(pvS)pvFit();});
+
   // ---------- 화면 그리기와 동작 ----------
   function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate());}
   const VIEWS={news:viewNews,jobs:viewJobs,inbox:viewInbox},TITLES={news:'뉴스',jobs:'채용 공고',inbox:'문의 내역'};
@@ -197,7 +277,9 @@
     const tab=e.target.closest('[data-tab]');if(tab){ui.inbox.tab=tab.dataset.tab;ui.inbox.q='';ui.inbox.status='';render();$('[data-tab="'+ui.inbox.tab+'"]').focus();return;}
     const b=e.target.closest('button[data-act]');if(!b)return;
     const a=b.dataset.act,id=b.dataset.id;
-    if(a==='news-new')newsForm();
+    if(a==='news-pv')openPv('news',news);
+    else if(a==='job-pv')openPv('jobs',jobs);
+    else if(a==='news-new')newsForm();
     else if(a==='news-edit')newsForm(byId(news,id));
     else if(a==='news-del'){const n=byId(news,id);confirmDel(n.title,()=>{news.splice(news.indexOf(n),1);render();toast('뉴스를 삭제했습니다.');});}
     else if(a==='job-new')jobForm();
