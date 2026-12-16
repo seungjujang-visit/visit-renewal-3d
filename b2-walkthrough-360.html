@@ -23,6 +23,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w-flat a,.w-flat button,a.w-flat{pointer-events:auto}
 .w-group{position:absolute;left:0;top:0;transform-style:preserve-3d}
 @media (max-width:860px){.v-hide-sm{display:none !important}}
+@media (max-width:1200px){.v-hint{display:none !important}}
 .w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .w-leaf button,[data-nav],.w-cta,.w-copy{transition:background-color 150ms ease,color 150ms ease,filter 150ms ease,transform 150ms ease,opacity 150ms ease}
 .w-leaf button:hover,[data-nav]:hover{background:rgba(255,255,255,0.16) !important}
@@ -231,8 +232,8 @@ button{font:inherit;color:inherit;cursor:pointer}
       <span style="font-size: 14px; color: #979797">/ 07</span>
       <span style="font-size: 16px; color: {{accent}}">{{ name }}</span>
     </p>
-    <div class="v-hide-sm" style="display: flex; flex-direction: column; align-items: center; gap: 6px">
-      <p style="margin: 0; font-size: 14px; line-height: 21px; color: #979797">드래그로 둘러보고, 스크롤·방향키나 문 앞 표지로 이동하세요</p>
+    <div class="v-hide-sm v-hint" style="position: absolute; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; flex-direction: column; align-items: center; gap: 6px">
+      <p style="margin: 0; white-space: nowrap; text-align: center; font-size: 14px; line-height: 21px; color: #979797">드래그로 둘러보고, 스크롤·방향키나 문 앞 표지로 이동하세요</p>
     </div>
     <div style="display: flex; gap: 10px; pointer-events: auto">
       <button type="button" data-nav data-recenter onClick="{{ recenter }}" style="display: flex; align-items: center; gap: 8px; height: 48px; padding: 0 18px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.5); background: rgba(0,6,12,0.6); font-size: 14px; white-space: nowrap; opacity: 0; visibility: hidden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"></circle><path d="M12 3v3"></path><path d="M12 18v3"></path><path d="M3 12h3"></path><path d="M18 12h3"></path></svg>정면 보기</button>
