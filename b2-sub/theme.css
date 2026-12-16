@@ -58,6 +58,7 @@ main{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px
 /* 히어로 아래로 내린 제품 이미지 */
 .pshot{padding:0 0 clamp(56px,8vw,112px)}
 .pshot .shot{margin:0 auto}
+.pshot .media.shot{max-width:430px}
 /* 모바일: 방은 위쪽 띠로만, 글은 그 아래 단색 위에. 장식은 덜어냄 */
 @media (max-width:860px){
   main{background-image:none}
