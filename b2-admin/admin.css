@@ -151,3 +151,34 @@ dl.info dd{margin:0;word-break:break-word}
 .pvf{position:relative;flex:none;overflow:hidden;border-radius:10px;background:#000;box-shadow:0 8px 28px rgba(0,0,0,.22)}
 .pvf iframe{position:absolute;left:0;top:0;border:0;transform-origin:0 0;background:#000}
 .head .acts{display:flex;flex-wrap:wrap;gap:8px}
+
+/* 레퍼런스 · 메인 수치 · 개인정보 처리방침 */
+.btn:disabled{opacity:.4;cursor:default;border-color:var(--line2)}
+.withthumb{display:flex;align-items:center;gap:14px}
+.thumb{flex:none;width:72px;height:48px;border-radius:6px;object-fit:cover;background:#EAEAE8;display:block}
+.logos{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.logos li{display:flex;flex-direction:column;gap:10px;padding:14px;background:var(--card);border:1px solid var(--line);border-radius:12px}
+.lchip{display:flex;align-items:center;justify-content:center;height:88px;border-radius:8px;background:#0B0D0F}
+.lchip img{max-width:70%;max-height:44px;display:block}
+.lact{display:flex;flex-wrap:wrap;gap:6px}
+.sgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.scard{margin:0;min-width:0;padding:20px;display:flex;flex-direction:column;gap:14px}
+.sbig{margin:0;padding:16px 18px;border-radius:8px;background:#0B0D0F;color:#fff;display:flex;flex-wrap:wrap;align-items:baseline;gap:0 6px}
+.sbig b{font:600 34px/1.2 Poppins,"Pretendard Variable",sans-serif}
+.sbig span{font-size:18px;font-weight:600}
+.sbig small{flex-basis:100%;font-size:13px;color:rgba(255,255,255,.72)}
+.pol{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:16px;align-items:start}
+.card.pad{padding:20px;display:flex;flex-direction:column;gap:16px}
+.h2{margin:0;font-size:17px}
+textarea.mono{min-height:520px;font-size:14px;line-height:1.7}
+.hint code{padding:1px 5px;border-radius:4px;background:#EAEAE8;font-size:12px}
+.state{margin:0;font-size:13px;color:var(--t3)}
+.vlist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.vlist li{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:12px 0;border-top:1px solid var(--line)}
+.vlist li:first-child{border-top:0;padding-top:0}
+.vlist li>span:first-child{flex:1;min-width:0}
+.vlist b{display:block;font:500 15px Poppins,sans-serif}
+.vlist small{display:block;font-size:13px;color:var(--t3)}
+.vlist .lact{flex-basis:100%}
+@media (max-width:1100px){.pol{grid-template-columns:1fr}}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr}.withthumb{align-items:flex-start}textarea.mono{min-height:380px}}

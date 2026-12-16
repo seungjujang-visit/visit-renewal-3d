@@ -24,7 +24,7 @@
     {id:++uid,kind:'coffee',date:'2026.11.28 13:02',name:'예시 오OO',phone:'010-0000-0007',email:'sample7@example.com',found:'지인 소개',profile:'https://example.com/profile/sample7',when:'주말 오전',status:'done',memo:'12/02 진행 완료'}
   ];
   const ST={new:['신규','new'],ing:['처리 중','ing'],done:['완료','on']};
-  const ui={news:{q:'',year:'',show:''},jobs:{show:''},inbox:{tab:'contact',status:'',q:''}};
+  const ui={news:{q:'',year:'',show:''},jobs:{show:''},inbox:{tab:'contact',status:'',q:''},refs:{tab:'case'},privacy:{lead:'',text:'',dirty:false}};
 
   // ---------- 공통 ----------
   let toastT;
@@ -187,9 +187,137 @@
     $('[data-del]',dlg).addEventListener('click',()=>{dlg.close();confirmDel(`${m.name} 님의 ${c?'1:1 문의':'커피챗 신청'}`,()=>{inbox.splice(inbox.indexOf(m),1);render();toast('내역을 삭제했습니다.');});});
   }
 
+  // ---------- 레퍼런스: 고객 사례와 고객사 로고 (Reference 페이지와 같은 내용) ----------
+  const refs=(typeof REFS!=='undefined'?REFS:[]).map(r=>({id:++uid,title:r[0],sub:r[1],date:r[2],thumb:r[3],open:true}));
+  // 로고 이름은 시안 데이터에 없어 번호로 채운 임시 이름
+  const logos=(typeof LOGOS!=='undefined'?LOGOS:[]).map((s,k)=>({id:++uid,src:s,name:'고객사 '+(k+1)}));
+  const logoSrc=s=>/^(https?:)?\/\//.test(s)?s:'../b2-sub/'+s;
+  function viewRefs(){
+    const c=ui.refs.tab==='case';
+    return `<div class="head"><div><h1>레퍼런스</h1><p>Reference 페이지에 나오는 고객 사례와 고객사 로고입니다. 목록 순서대로 화면에 나옵니다.</p></div>
+      <div class="acts"><button type="button" class="btn" data-act="ref-pv">화면 미리보기</button><button type="button" class="btn pri" data-act="${c?'ref-new':'logo-new'}">${c?'사례 등록':'로고 등록'}</button></div></div>
+    <div class="bar"><div class="tabs" role="tablist" aria-label="레퍼런스 종류">
+        <button type="button" role="tab" data-rtab="case" aria-selected="${c}">고객 사례 · ${refs.length}</button>
+        <button type="button" role="tab" data-rtab="logo" aria-selected="${!c}">고객사 로고 · ${logos.length}</button></div>
+      <span class="cnt" aria-live="polite">${c?`공개 ${refs.filter(r=>r.open).length}건`:`${logos.length}개`}</span></div>
+    ${c?`<div class="card">${refs.length?`<table><thead><tr><th scope="col">사례</th><th scope="col">시기</th><th scope="col">공개</th><th scope="col"><span class="sr">관리</span></th></tr></thead><tbody>
+      ${refs.map((r,k)=>`<tr><td><span class="withthumb">${r.thumb?`<img class="thumb" src="${esc(r.thumb)}" alt="" loading="lazy">`:'<span class="thumb"></span>'}<span class="tt">${esc(r.title)}<small>${esc(r.sub)}</small></span></span></td>
+        <td class="date" data-l="시기">${esc(r.date)||'<span class="sub">없음</span>'}</td>
+        <td data-l="공개"><label class="sw"><input type="checkbox" data-act="ref-open" data-id="${r.id}"${r.open?' checked':''} aria-label="${esc(r.title)} 공개"><i aria-hidden="true"></i></label></td>
+        <td class="act"><button type="button" class="btn sm" data-act="ref-up" data-id="${r.id}"${k===0?' disabled':''}>위로<span class="sr">: ${esc(r.title)}</span></button><button type="button" class="btn sm" data-act="ref-down" data-id="${r.id}"${k===refs.length-1?' disabled':''}>아래로<span class="sr">: ${esc(r.title)}</span></button><button type="button" class="btn sm" data-act="ref-edit" data-id="${r.id}">수정<span class="sr">: ${esc(r.title)}</span></button><button type="button" class="btn sm danger" data-act="ref-del" data-id="${r.id}">삭제<span class="sr">: ${esc(r.title)}</span></button></td></tr>`).join('')}
+      </tbody></table>`:'<p class="empty">등록된 사례가 없습니다.</p>'}</div>`
+    :(logos.length?`<ul class="logos">${logos.map((l,k)=>`<li><span class="lchip"><img src="${esc(logoSrc(l.src))}" alt=""></span><b>${esc(l.name)}</b>
+        <span class="lact"><button type="button" class="btn sm" data-act="logo-up" data-id="${l.id}"${k===0?' disabled':''}>앞으로<span class="sr">: ${esc(l.name)}</span></button><button type="button" class="btn sm" data-act="logo-down" data-id="${l.id}"${k===logos.length-1?' disabled':''}>뒤로<span class="sr">: ${esc(l.name)}</span></button><button type="button" class="btn sm danger" data-act="logo-del" data-id="${l.id}">삭제<span class="sr">: ${esc(l.name)}</span></button></span></li>`).join('')}</ul>`
+      :'<div class="card"><p class="empty">등록된 로고가 없습니다.</p></div>')}`;
+  }
+  function refForm(r){
+    const isNew=!r;r=r||{title:'',sub:'',date:'',thumb:'',open:true};
+    openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">${isNew?'사례 등록':'사례 수정'}</h2></div><div class="db">
+      ${row('title','제목',inp('title',r.title,{req:1}),{req:1})}
+      ${row('sub','한 줄 소개',inp('sub',r.sub,{req:1}),{req:1})}
+      <div class="two">${row('date','시기',inp('date',r.date,{ph:'2024.08',hint:1}),{hint:'예) 2024.08 또는 2021. 비워 둘 수 있습니다.'})}
+      ${row('thumb','대표 이미지 주소',inp('thumb',r.thumb,{ph:'https://'}))}</div>
+      <div class="row"><span class="lb">노출</span>${sw('open',r.open,'Reference 페이지에 공개')}</div>
+    </div><div class="df"><button type="button" class="btn left" data-draft>미리보기</button><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">${isNew?'등록':'저장'}</button></div></form>`,f=>{
+      if(!check(f,[['title','제목을 입력해 주세요.'],['sub','한 줄 소개를 입력해 주세요.'],['date','2024.08 또는 2024 형식으로 입력해 주세요.',v=>!v||/^\d{4}(\.\d{2}){0,2}$/.test(v)]]))return false;
+      const d={title:f.title.value.trim(),sub:f.sub.value.trim(),date:f.date.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked};
+      if(isNew)refs.unshift(Object.assign({id:++uid},d));else Object.assign(r,d);
+      render();toast(isNew?'사례를 등록했습니다.':'사례를 저장했습니다.');
+    });
+    $('[data-draft]',dlg).addEventListener('click',()=>{
+      const f=$('form',dlg),d={id:r.id||-1,title:f.title.value.trim()||'(제목 없음)',sub:f.sub.value.trim(),date:f.date.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked};
+      openPv('refs',{refs:isNew?[d].concat(refs):refs.map(x=>x.id===d.id?d:x),logos},'저장하지 않은 입력 내용을 반영한 화면입니다.','case');
+    });
+  }
+  function logoForm(){
+    openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">로고 등록</h2></div><div class="db">
+      ${row('name','고객사 이름',inp('name','',{req:1}),{req:1,hint:'화면에는 나오지 않고, 관리와 대체 텍스트에 씁니다.'})}
+      ${row('src','로고 이미지 주소',inp('src','',{req:1,ph:'https://'}),{req:1,hint:'어두운 바탕 위에 놓이므로 밝은 색 로고를 권합니다.'})}
+    </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">등록</button></div></form>`,f=>{
+      if(!check(f,[['name','고객사 이름을 입력해 주세요.'],['src','https:// 로 시작하는 이미지 주소를 입력해 주세요.',v=>/^https?:\/\/.+/.test(v)]]))return false;
+      logos.push({id:++uid,name:f.elements.name.value.trim(),src:f.src.value.trim()});render();toast('로고를 등록했습니다.');
+    });
+  }
+  function move(arr,id,by,act){
+    const k=arr.findIndex(x=>x.id===+id),t=k+by;if(t<0||t>=arr.length)return;
+    arr.splice(t,0,arr.splice(k,1)[0]);render();
+    const b=$('[data-act="'+act+'"][data-id="'+id+'"]');if(b&&!b.disabled)b.focus();
+  }
+
+  // ---------- 메인 수치: 메인 05 Growth 공간의 숫자 4개 ----------
+  const stats=[{label:'누적 콘텐츠 · 2026 Q1',value:'1,219',unit:'만건'},{label:'누적 투자금액',value:'11',unit:'억+'},{label:'작년도 대비 성장률',value:'130',unit:'%'},{label:'국내 민간 지도 공급',value:'최초',unit:''}];
+  function viewStats(){
+    return `<form id="stats-form" novalidate><div class="head"><div><h1>메인 수치</h1><p>메인 05 Growth 공간에 나오는 숫자 4개입니다. 항목 이름에 기준 시점을 함께 적을 수 있습니다.</p></div>
+      <div class="acts"><button type="button" class="btn" data-act="stat-pv">화면 미리보기</button><button type="submit" class="btn pri">저장</button></div></div>
+    <div class="sgrid">${stats.map((s,k)=>`<fieldset class="card scard"><legend class="sr">수치 ${k+1}</legend>
+      <p class="sbig" aria-hidden="true"><b data-sv="${k}">${esc(s.value)}</b><span data-su="${k}">${esc(s.unit)}</span><small data-sl="${k}">${esc(s.label)}</small></p>
+      ${row('label'+k,'항목 이름',inp('label'+k,s.label,{req:1}),{req:1})}
+      <div class="two">${row('value'+k,'값',inp('value'+k,s.value,{req:1}),{req:1})}${row('unit'+k,'단위',inp('unit'+k,s.unit,{ph:'없으면 비워 두기'}))}</div>
+    </fieldset>`).join('')}</div></form>`;
+  }
+  const statsFromForm=f=>stats.map((s,k)=>({label:f.elements['label'+k].value.trim(),value:f.elements['value'+k].value.trim(),unit:f.elements['unit'+k].value.trim()}));
+
+  // ---------- 개인정보 처리방침: 본문은 시안의 처리방침 페이지에서 읽어 옴 ----------
+  const policy={ready:false,versions:[]};
+  const polCur=()=>policy.versions.find(v=>v.current);
+  function polHtml(text){
+    let prev='';
+    return text.split('\n').map(l=>{
+      if(!l.trim())return '';
+      let h;
+      if(l.startsWith('### ')){const t=l.slice(4).trim();h='<h3'+(t.startsWith('개인정보 보호 책임자')?' class="strong"':(prev==='p'&&/^(가\.|①)/.test(t)?' class="gap"':''))+'>'+esc(t)+'</h3>';prev='h';}
+      else if(l.startsWith('## ')){h='<h2>'+esc(l.slice(3).trim())+'</h2>';prev='h';}
+      else{h=/^\s+- /.test(l)?'<p class="li2">'+esc(l.replace(/^\s+- /,''))+'</p>':l.startsWith('- ')?'<p class="li">'+esc(l.slice(2))+'</p>':'<p>'+esc(l.trim())+'</p>';prev='p';}
+      return h;
+    }).join('\n');
+  }
+  fetch('../b2-sub/privacy.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+    const d=new DOMParser().parseFromString(t,'text/html'),lead=d.querySelector('.phero .lead');
+    const lines=[...d.querySelectorAll('article.prose > *')].map(e=>{
+      const x=e.textContent.trim();
+      return e.tagName==='H2'?'\n## '+x:e.tagName==='H3'?'### '+x:e.classList.contains('li2')?'  - '+x:e.classList.contains('li')?'- '+x:x;
+    });
+    const text=lines.join('\n').trim(),m=text.match(/시행일자\s*:\s*(\d{4})년\s*(\d{2})월\s*(\d{2})일/);
+    policy.versions=[{id:++uid,date:m?m[1]+'.'+m[2]+'.'+m[3]:'',note:'홈페이지 시안에 실린 내용',lead:lead?lead.textContent.trim():'',text,current:true}];
+  }).catch(()=>{policy.versions=[{id:++uid,date:'',note:'',lead:'',text:'',current:true}];policy.failed=true;})
+    .then(()=>{policy.ready=true;const c=polCur();ui.privacy={lead:c.lead,text:c.text,dirty:false};if(route()==='privacy')render();});
+  function viewPrivacy(){
+    if(!policy.ready)return `<div class="head"><div><h1>개인정보 처리방침</h1></div></div><div class="card"><p class="empty">본문을 불러오는 중입니다.</p></div>`;
+    const u=ui.privacy,cur=polCur(),old=policy.versions.filter(v=>!v.current);
+    return `<div class="head"><div><h1>개인정보 처리방침</h1><p>홈페이지 하단의 개인정보 처리방침 페이지 본문입니다. 내용이 바뀌면 새 버전으로 등록해 이전 내용을 남겨 두세요.</p></div>
+      <div class="acts"><button type="button" class="btn" data-act="pol-pv">화면 미리보기</button><button type="button" class="btn" data-act="pol-save">현재 버전에 저장</button><button type="button" class="btn pri" data-act="pol-new">새 버전으로 등록</button></div></div>
+    ${policy.failed?'<p class="notice" role="alert">시안의 처리방침 본문을 불러오지 못했습니다. 빈 상태에서 시작합니다.</p>':''}
+    <div class="pol"><div class="card pad">
+        <div class="row"><label for="pol-lead">첫 안내문</label><textarea class="field" id="pol-lead" style="min-height:96px">${esc(u.lead)}</textarea></div>
+        <div class="row"><label for="pol-text">본문</label><textarea class="field mono" id="pol-text" aria-describedby="pol-h" spellcheck="false">${esc(u.text)}</textarea>
+          <p class="hint" id="pol-h">줄 맨 앞에 <code>## </code>은 큰 제목, <code>### </code>은 작은 제목, <code>- </code>은 글머리표입니다. 두 칸 띄운 <code>- </code>은 들여쓴 항목이고, 그 밖의 줄은 일반 문단입니다.</p></div>
+        <p class="state" aria-live="polite" id="pol-state">${u.dirty?'저장하지 않은 수정이 있습니다.':'저장된 내용과 같습니다.'}</p>
+      </div>
+      <div class="card pad"><h2 class="h2">버전</h2>
+        <ul class="vlist"><li><span><b>${esc(cur.date||'시행일자 없음')}</b><small>${esc(cur.note||'')}</small></span><span class="chip on">시행 중</span></li>
+        ${old.map(v=>`<li><span><b>${esc(v.date)}</b><small>${esc(v.note||'')}</small></span><span class="chip">이전</span>
+          <span class="lact"><button type="button" class="btn sm" data-act="pol-load" data-id="${v.id}">불러오기<span class="sr">: ${esc(v.date)} 버전</span></button><button type="button" class="btn sm danger" data-act="pol-del" data-id="${v.id}">삭제<span class="sr">: ${esc(v.date)} 버전</span></button></span></li>`).join('')}</ul>
+        ${old.length?'':'<p class="hint" style="margin-top:12px">이전 버전이 없습니다. 새 버전으로 등록하면 지금 시행 중인 내용이 이전 버전으로 남습니다.</p>'}
+      </div></div>`;
+  }
+  function polNew(){
+    openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">새 버전으로 등록</h2></div><div class="db">
+      <p style="margin:0;font-size:14px;color:var(--t2)">지금 편집 창의 내용이 새 시행본이 되고, 시행 중이던 내용은 이전 버전으로 남습니다.</p>
+      ${row('date','시행일자',inp('date',today(),{req:1,ph:'2026.12.16',hint:1}),{req:1,hint:'예) 2026.12.16'})}
+      ${row('note','변경 요약',inp('note','',{ph:'예) 보유기간 변경'}))}
+    </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">등록</button></div></form>`,f=>{
+      if(!check(f,[['date','시행일자를 2026.12.16 형식으로 입력해 주세요.',v=>/^\d{4}\.\d{2}\.\d{2}$/.test(v)]]))return false;
+      if(!ui.privacy.text.trim()){toast('본문이 비어 있어 등록할 수 없습니다.');return false;}
+      polCur().current=false;
+      policy.versions.unshift({id:++uid,date:f.date.value.trim(),note:f.note.value.trim(),lead:ui.privacy.lead,text:ui.privacy.text,current:true});
+      policy.versions.sort((a,b)=>(b.current-a.current)||b.date.localeCompare(a.date));
+      ui.privacy.dirty=false;render();toast('새 버전을 등록했습니다.');
+    });
+  }
+
   // ---------- 화면 미리보기: 같은 저장소의 시안 페이지를 띄우고 어드민 내용을 그 위에 반영 ----------
   const pv=$('#pv');
-  const PV={news:[['main','메인 Newsroom 공간'],['list','Newsroom 페이지']],jobs:[['team','Team 페이지 채용 목록']]};
+  const PV={news:[['main','메인 Newsroom 공간'],['list','Newsroom 페이지']],jobs:[['team','Team 페이지 채용 목록']],refs:[['case','Reference 페이지 · 고객 사례'],['logo','Reference 페이지 · 고객사 로고']],stats:[['growth','메인 Growth 공간']],privacy:[['privacy','개인정보 처리방침 페이지']]};
   const SIZE={pc:[1360,800],mo:[375,740]};
   let pvS=null;
   function openPv(kind,data,note,view){
@@ -199,7 +327,8 @@
   function pvSrc(){
     const s=pvS;
     if(s.view==='main')return (s.dev==='mo'?'../b2-walkthrough-360-mobile.html':'../b2-walkthrough-360.html')+'#6';
-    return s.view==='list'?'../b2-sub/news.html':'../b2-sub/team.html';
+    if(s.view==='growth')return (s.dev==='mo'?'../b2-walkthrough-360-mobile.html':'../b2-walkthrough-360.html')+'#5';
+    return {list:'../b2-sub/news.html',team:'../b2-sub/team.html',case:'../b2-sub/reference.html',logo:'../b2-sub/reference.html',privacy:'../b2-sub/privacy.html'}[s.view];
   }
   function drawPv(){
     const s=pvS,views=PV[s.kind];
@@ -239,6 +368,29 @@
         +"list.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden';},true);render();");
       d.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
       const y=d.getElementById('years');if(y)w.scrollTo(0,y.getBoundingClientRect().top+w.scrollY-110);
+    }else if(s.view==='growth'){
+      const dl=[...d.querySelectorAll('dl')].find(x=>x.querySelectorAll('dt').length>=4);if(!dl)return;
+      [...dl.children].forEach((div,k)=>{
+        const v=s.data[k],dt=div.querySelector('dt'),dd=div.querySelector('dd');if(!v||!dt||!dd)return;
+        let sp=dd.querySelector('span');
+        dt.textContent=v.label;
+        if(dd.firstChild&&dd.firstChild.nodeType===3)dd.firstChild.nodeValue=v.value;else dd.insertBefore(d.createTextNode(v.value),dd.firstChild);
+        if(sp){sp.textContent=v.unit;sp.style.display=v.unit?'':'none';}
+        else if(v.unit){const ref=dl.querySelector('dd span');sp=d.createElement('span');if(ref)sp.style.cssText=ref.style.cssText;sp.textContent=v.unit;dd.appendChild(sp);}
+      });
+    }else if(s.view==='case'||s.view==='logo'){
+      w.__pr=s.data.refs.filter(r=>r.open).map(r=>[r.title,r.sub,r.date,r.thumb]);
+      w.__pl=s.data.logos.map(l=>l.src);
+      w.eval("REFS.length=0;REFS.push(...window.__pr);LOGOS.length=0;LOGOS.push(...window.__pl);"
+        +"document.getElementById('refs').innerHTML=REFS.map(refCard).join('');"
+        +"var h=Math.ceil(LOGOS.length/2);fillLogos('row1',LOGOS);fillLogos('row2',LOGOS.slice(h).concat(LOGOS.slice(0,h)));");
+      d.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
+      d.getElementById('refs').addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden';},true);
+      const t=d.getElementById(s.view==='logo'?'row1':'refs');if(t)w.scrollTo(0,t.getBoundingClientRect().top+w.scrollY-(s.view==='logo'?260:130));
+    }else if(s.view==='privacy'){
+      const lead=d.querySelector('.phero .lead'),art=d.querySelector('article.prose');
+      if(lead)lead.textContent=s.data.lead;
+      if(art)art.innerHTML=polHtml(s.data.text);
     }else{
       const ul=d.querySelector('ul.jobs');if(!ul)return;
       ul.innerHTML=s.data.map(j=>j.open
@@ -259,7 +411,7 @@
 
   // ---------- 화면 그리기와 동작 ----------
   function today(){const d=new Date(),p=n=>String(n).padStart(2,'0');return d.getFullYear()+'.'+p(d.getMonth()+1)+'.'+p(d.getDate());}
-  const VIEWS={news:viewNews,jobs:viewJobs,inbox:viewInbox},TITLES={news:'뉴스',jobs:'채용 공고',inbox:'문의 내역'};
+  const VIEWS={news:viewNews,jobs:viewJobs,inbox:viewInbox,refs:viewRefs,stats:viewStats,privacy:viewPrivacy},TITLES={news:'뉴스',jobs:'채용 공고',inbox:'문의 내역',refs:'레퍼런스',stats:'메인 수치',privacy:'개인정보 처리방침'};
   const route=()=>{const h=location.hash.slice(1);return VIEWS[h]?h:'news';};
   function render(keep){
     const r=route(),main=$('#main');
@@ -267,6 +419,7 @@
     main.innerHTML=VIEWS[r]();
     document.title=TITLES[r]+' · VISIT 관리자 — B′안 시안';
     $$('[data-nav]').forEach(a=>a.dataset.nav===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+    const curNav=$('[data-nav][aria-current="page"]'),side=$('.side');if(curNav&&side.scrollWidth>side.clientWidth)side.scrollLeft=curNav.offsetLeft-(side.clientWidth-curNav.offsetWidth)/2;
     $('[data-count="news"]').textContent=news.length;$('[data-count="jobs"]').textContent=jobs.filter(j=>j.open).length||'';
     const nn=inbox.filter(m=>m.status==='new').length;$('[data-count="inbox"]').textContent=nn||'';
     $('[data-count="inbox"]').setAttribute('aria-label',nn?'신규 '+nn+'건':'');
@@ -274,6 +427,7 @@
   }
   const byId=(arr,id)=>arr.find(x=>x.id===+id);
   $('#main').addEventListener('click',e=>{
+    const rt=e.target.closest('[data-rtab]');if(rt){ui.refs.tab=rt.dataset.rtab;render();$('[data-rtab="'+ui.refs.tab+'"]').focus();return;}
     const tab=e.target.closest('[data-tab]');if(tab){ui.inbox.tab=tab.dataset.tab;ui.inbox.q='';ui.inbox.status='';render();$('[data-tab="'+ui.inbox.tab+'"]').focus();return;}
     const b=e.target.closest('button[data-act]');if(!b)return;
     const a=b.dataset.act,id=b.dataset.id;
@@ -286,9 +440,29 @@
     else if(a==='job-edit')jobForm(byId(jobs,id));
     else if(a==='job-del'){const j=byId(jobs,id);confirmDel(j.title+' 공고',()=>{jobs.splice(jobs.indexOf(j),1);render();toast('공고를 삭제했습니다.');});}
     else if(a==='msg-open')msgForm(byId(inbox,id));
+    else if(a==='ref-pv')openPv('refs',{refs,logos},'',ui.refs.tab);
+    else if(a==='ref-new')refForm();
+    else if(a==='ref-edit')refForm(byId(refs,id));
+    else if(a==='ref-del'){const r=byId(refs,id);confirmDel(r.title,()=>{refs.splice(refs.indexOf(r),1);render();toast('사례를 삭제했습니다.');});}
+    else if(a==='ref-up')move(refs,id,-1,a);
+    else if(a==='ref-down')move(refs,id,1,a);
+    else if(a==='logo-new')logoForm();
+    else if(a==='logo-up')move(logos,id,-1,a);
+    else if(a==='logo-down')move(logos,id,1,a);
+    else if(a==='logo-del'){const l=byId(logos,id);confirmDel(l.name+' 로고',()=>{logos.splice(logos.indexOf(l),1);render();toast('로고를 삭제했습니다.');});}
+    else if(a==='stat-pv')openPv('stats',statsFromForm($('#stats-form')),'입력 칸의 내용을 그대로 반영한 화면입니다.');
+    else if(a==='pol-pv')openPv('privacy',{lead:ui.privacy.lead,text:ui.privacy.text},ui.privacy.dirty?'저장하지 않은 수정을 반영한 화면입니다.':'');
+    else if(a==='pol-save'){
+      if(!ui.privacy.text.trim()){toast('본문이 비어 있어 저장할 수 없습니다.');$('#pol-text').focus();return;}
+      const c=polCur();c.lead=ui.privacy.lead;c.text=ui.privacy.text;ui.privacy.dirty=false;render();toast('현재 버전에 저장했습니다.');
+    }
+    else if(a==='pol-new')polNew();
+    else if(a==='pol-load'){const v=byId(policy.versions,id);ui.privacy={lead:v.lead,text:v.text,dirty:true};render();toast(v.date+' 버전을 편집 창에 불러왔습니다. 저장해야 반영됩니다.');}
+    else if(a==='pol-del'){const v=byId(policy.versions,id);confirmDel(v.date+' 시행 버전',()=>{policy.versions.splice(policy.versions.indexOf(v),1);render();toast('이전 버전을 삭제했습니다.');});}
   });
   $('#main').addEventListener('change',e=>{
     const t=e.target,a=t.dataset.act;
+    if(a==='ref-open'){const r=byId(refs,t.dataset.id);r.open=t.checked;render();toast(r.open?'Reference 페이지에 공개합니다.':'비공개로 바꿨습니다.');const again=$('[data-act="ref-open"][data-id="'+r.id+'"]');if(again)again.focus();return;}
     if(a==='news-main'){
       const n=byId(news,t.dataset.id);
       if(t.checked&&news.filter(x=>x.main).length>=3){t.checked=false;toast('메인에는 3건까지 노출할 수 있습니다. 다른 기사를 먼저 꺼 주세요.');return;}
@@ -308,8 +482,18 @@
   });
   $('#main').addEventListener('input',e=>{
     const t=e.target;
+    if(t.id==='pol-lead'||t.id==='pol-text'){ui.privacy[t.id==='pol-lead'?'lead':'text']=t.value;ui.privacy.dirty=true;$('#pol-state').textContent='저장하지 않은 수정이 있습니다.';return;}
+    const sm=t.name&&t.name.match(/^(label|value|unit)(\d)$/);
+    if(sm&&t.form&&t.form.id==='stats-form'){$('[data-s'+{label:'l',value:'v',unit:'u'}[sm[1]]+'="'+sm[2]+'"]').textContent=t.value;return;}
     if(t.id==='q-news'){ui.news.q=t.value;render(true);}
     else if(t.id==='q-inbox'){ui.inbox.q=t.value;render(true);}
+  });
+  $('#main').addEventListener('submit',e=>{
+    const f=e.target;if(f.id!=='stats-form')return;
+    e.preventDefault();
+    const rules=[];stats.forEach((s,k)=>{rules.push(['label'+k,'항목 이름을 입력해 주세요.'],['value'+k,'값을 입력해 주세요.']);});
+    if(!check(f,rules))return;
+    statsFromForm(f).forEach((v,k)=>Object.assign(stats[k],v));toast('메인 수치를 저장했습니다.');
   });
   addEventListener('hashchange',()=>{render();$('#main').focus();scrollTo(0,0);});
   render();
