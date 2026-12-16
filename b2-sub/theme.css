@@ -214,3 +214,14 @@ a.card:hover{background:none;border-color:#FF004D}
 @media (min-width:861px){.phero h1.h-code{font-size:clamp(40px,3.9vw,56px)}}
 .plan-b2 .steps{margin-top:0}
 .plan-b2 .years button{border-radius:10px}
+
+/* ===== 개인정보 처리방침: 히어로 없는 문서 화면 ===== */
+body[data-page="privacy"] .phero{min-height:0!important;display:block!important;text-align:left!important;background:none!important;padding:calc(60px + env(safe-area-inset-top,0px) + clamp(56px,7vw,96px)) 0 0!important}
+body[data-page="privacy"] .phero::before,body[data-page="privacy"] .phero::after{display:none!important}
+body[data-page="privacy"] .phero .wrap{pointer-events:auto}
+body[data-page="privacy"] .phero .wrap>*{max-width:820px!important;margin-left:auto!important;margin-right:auto!important}
+body[data-page="privacy"] .phero .eyebrow{display:none!important}
+body[data-page="privacy"] .phero h1{font-size:clamp(28px,3.4vw,40px)!important;line-height:1.25!important;letter-spacing:-.02em!important;margin-top:0!important}
+body[data-page="privacy"] .phero .lead{margin-top:28px!important;font-size:15px!important;line-height:1.85!important}
+body[data-page="privacy"] .phero+.sec{border-top:0!important;padding-top:clamp(28px,4vw,44px)!important}
+body[data-page="privacy"] .phero+.sec::before,body[data-page="privacy"] .phero+.sec::after{display:none!important}
