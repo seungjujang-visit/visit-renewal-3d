@@ -357,11 +357,12 @@
     if(!st.add&&!st.del){toast('시행 중인 내용과 달라진 곳이 없어 새 버전으로 등록할 수 없습니다.');return;}
     openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">새 버전으로 등록</h2></div><div class="db">
       <p style="margin:0;font-size:14px;color:var(--t2)">지금 편집 창의 내용이 새 시행본이 되고, 시행 중이던 내용은 이전 버전으로 남습니다.</p>
-      ${row('date','시행일자',inp('date',today(),{req:1,ph:'2026.12.16',hint:1}),{req:1,hint:'예) 2026.12.16'})}
+      ${row('date','시행일자',inp('date',today(),{req:1,ph:'2026.12.16',hint:1}),{req:1,hint:`예) 2026.12.16 · 시행 중인 버전(${esc(cur.date)})보다 이후 날짜`})}
       ${row('note','변경 요약',inp('note',polSummary(ops),{hint:1}),{hint:'달라진 곳을 세어 자동으로 채운 초안입니다. 읽어 보고 고쳐 주세요. 실제 구현에서는 이 칸을 AI가 문장으로 요약해 채웁니다.'})}
       <div class="row"><span class="lb">${esc(cur.date||'이전')} 시행본과 달라진 곳 · 추가 ${st.add}줄, 삭제 ${st.del}줄</span>${diffHtml(ops)}</div>
     </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">등록</button></div></form>`,f=>{
-      if(!check(f,[['date','시행일자를 2026.12.16 형식으로 입력해 주세요.',v=>/^\d{4}\.\d{2}\.\d{2}$/.test(v)]]))return false;
+      const dOk=/^\d{4}\.\d{2}\.\d{2}$/.test(f.date.value.trim()),dCur=/^\d{4}\.\d{2}\.\d{2}$/.test(cur.date||'');
+      if(!check(f,[['date',dOk?`시행 중인 버전(${cur.date})보다 이후 날짜로 입력해 주세요.`:'시행일자를 2026.12.16 형식으로 입력해 주세요.',v=>dOk&&(!dCur||v>cur.date)]]))return false;
       cur.current=false;
       policy.versions.unshift({id:++uid,date:f.date.value.trim(),note:f.note.value.trim(),lead:draft.lead,text:draft.text,current:true,base:{date:cur.date,lead:cur.lead,text:cur.text}});
       policy.versions.sort((a,b)=>(b.current-a.current)||b.date.localeCompare(a.date));
