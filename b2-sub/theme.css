@@ -61,6 +61,8 @@ main{background-image:linear-gradient(rgba(255,255,255,.045) 1px,transparent 1px
 .pintro{margin-bottom:clamp(32px,5vw,64px)}
 .pintro .sec-head{margin-bottom:0}
 .pintro .shot{width:100%;max-width:430px;margin:0 auto;border:0;background:none;box-shadow:none}
+/* 기기 테두리가 그려진 투명 PNG: 카드 틀을 겹치지 않는다 */
+.plan-b2 .sec .media:has(>img[src*="roundpic_7"]){background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
 /* 모바일: 방은 위쪽 띠로만, 글은 그 아래 단색 위에. 장식은 덜어냄 */
 @media (max-width:860px){
   main{background-image:none}

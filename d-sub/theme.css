@@ -53,7 +53,8 @@ body.plan-ds{--bg:#F3F3F2;--s1:#fff;--s2:#F8F8F7;--s3:#ECECEB;--line:rgba(11,13,
 .plan-ds .pback:hover{color:#C70039;box-shadow:0 6px 18px -6px rgba(0,0,0,.2)}
 .plan-ds .pshot{padding:clamp(40px,6vw,80px) 0 clamp(56px,8vw,112px)}
 .plan-ds .pshot .shot{margin:0 auto}
-.plan-ds .sec .shot.pin{width:100%;max-width:430px;margin:0 0 clamp(24px,3vw,40px);background:none;box-shadow:none;border:0}
+.plan-ds .sec .shot.pin{width:100%;max-width:430px;margin:0 auto clamp(24px,3vw,40px);background:none;box-shadow:none;border:0}
+.plan-ds .sec .media:has(>img[src*="roundpic_7"]){background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
 @media (max-width:860px){
   .plan-ds .phero{display:block;min-height:0;padding:calc(60px + env(safe-area-inset-top,0px) + 268px) 0 120px}
   .plan-ds .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:260px}
