@@ -576,19 +576,23 @@ class Component extends DCLogic {
     const sc = Math.round(u);
     g.textBaseline = 'middle'; g.textAlign = 'left';
     let onTag = null;
+    const tip = window.innerWidth <= 860; // phone layout: only the current room is named, as a tooltip
+    const plus = [];
     for (let i = 0; i < this.ROOMS.length; i++) {
       const st = this.STOPS[i], on = i === sc, q = S(st[0], st[1], WH * 0.5 + 30 * ext);
       const label = '0' + (i + 1) + '  ' + this.ROOMS[i].n.toUpperCase();
       if (on) {
         g.font = '600 12px Poppins, sans-serif';
         const tw = g.measureText(label).width, lx = q[0] + 16, ly = q[1] - 22 - 8 * ext;
-        onTag = [label, lx, ly, tw];
+        onTag = [label, lx, ly, tw, q[0], q[1]];
         continue;
       }
       g.beginPath(); g.arc(q[0], q[1], 21, 0, 6.2832); g.fillStyle = 'rgba(11,13,15,' + (0.08 * routeA).toFixed(3) + ')'; g.fill();
       g.beginPath(); g.arc(q[0], q[1], 13, 0, 6.2832); g.fillStyle = 'rgba(38,41,44,' + (0.94 * routeA).toFixed(3) + ')'; g.fill();
       g.strokeStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.lineWidth = 1.6;
       g.beginPath(); g.moveTo(q[0] - 5, q[1]); g.lineTo(q[0] + 5, q[1]); g.moveTo(q[0], q[1] - 5); g.lineTo(q[0], q[1] + 5); g.stroke();
+      plus.push(q);
+      if (tip) continue;
       // label on a white chip so wall lines never run through the letters
       g.font = '600 12px Poppins, sans-serif';
       const tw2 = g.measureText(label).width, cx = q[0] + 19;
@@ -597,7 +601,27 @@ class Component extends DCLogic {
       g.fillStyle = 'rgba(11,13,15,' + (0.92 * routeA).toFixed(3) + ')';
       g.fillText(label, cx + 7, q[1] + 0.5);
     }
-    if (onTag) { // the current room's tag goes on top of the others
+    if (onTag && tip) {
+      // tooltip: a rounded bubble with a pointer aimed at the current room. It takes the first
+      // side (above, below, right, left) where it covers no + button and stays inside the canvas.
+      g.font = '600 12px Poppins, sans-serif';
+      const bw = onTag[3] + 20, bh = 26, ax = onTag[4], ay = onTag[5], gap = 16, CW = g.canvas.clientWidth, CH = g.canvas.clientHeight;
+      const cand = [[ax - bw / 2, ay - gap - bh, 0], [ax - bw / 2, ay + gap, 1], [ax + gap, ay - bh / 2, 2], [ax - gap - bw, ay - bh / 2, 3]];
+      const bad = (c) => c[0] < 6 || c[1] < 6 || c[0] + bw > CW - 6 || c[1] + bh > CH - 6 ||
+        plus.some((q) => q[0] > c[0] - 23 && q[0] < c[0] + bw + 23 && q[1] > c[1] - 23 && q[1] < c[1] + bh + 23);
+      const c = cand.find((k) => !bad(k)) || [Math.max(6, Math.min(CW - 6 - bw, cand[0][0])), cand[0][1], 0];
+      const x = c[0], y = c[1], r = 6, px = Math.max(x + 10, Math.min(x + bw - 10, ax)), py = Math.max(y + 9, Math.min(y + bh - 9, ay));
+      g.fillStyle = 'rgba(11,13,15,' + routeA.toFixed(3) + ')';
+      g.beginPath();
+      g.moveTo(x + r, y); g.arcTo(x + bw, y, x + bw, y + bh, r); g.arcTo(x + bw, y + bh, x, y + bh, r); g.arcTo(x, y + bh, x, y, r); g.arcTo(x, y, x + bw, y, r); g.closePath(); g.fill();
+      g.beginPath();
+      if (c[2] === 0) { g.moveTo(px - 6, y + bh - 1); g.lineTo(px + 6, y + bh - 1); g.lineTo(px, y + bh + 6); }
+      else if (c[2] === 1) { g.moveTo(px - 6, y + 1); g.lineTo(px + 6, y + 1); g.lineTo(px, y - 6); }
+      else if (c[2] === 2) { g.moveTo(x + 1, py - 6); g.lineTo(x + 1, py + 6); g.lineTo(x - 6, py); }
+      else { g.moveTo(x + bw - 1, py - 6); g.lineTo(x + bw - 1, py + 6); g.lineTo(x + bw + 6, py); }
+      g.closePath(); g.fill();
+      g.fillStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.fillText(onTag[0], x + 10, y + bh / 2 + 0.5);
+    } else if (onTag) { // the current room's tag goes on top of the others
       g.font = '600 12px Poppins, sans-serif';
       g.fillStyle = 'rgba(11,13,15,' + routeA.toFixed(3) + ')';
       g.beginPath(); g.rect(onTag[1] - 8, onTag[2] - 12, onTag[3] + 16, 24); g.fill();
