@@ -13,7 +13,7 @@
 <link rel="stylesheet" href="theme.css?v=e3e81166">
 <script src="common.js?v=c165abfb"></script>
 <script src="plan.js?v=9c64f6f4"></script>
-<script src="data.js?v=1350b884"></script>
+<script src="data.js?v=c67e7cf5"></script>
 <script src="../i18n.js?v=83fb2dba" defer></script>
 </head>
 <body class="plan-b2" data-page="business">
@@ -91,7 +91,7 @@
 function fillLogos(id,list){const h=list.map(s=>`<div class="logo-chip"><img src="${s}" alt="고객사 로고" loading="lazy"></div>`).join('');document.getElementById(id).innerHTML=h+h+h;}
 fillLogos('row1',LOGOS);fillLogos('row2',LOGOS.slice(3).concat(LOGOS.slice(0,3)));
 const refCard=r=>`<article class="ncard rv"><div class="th"><img src="${r[3]}" alt="" loading="lazy"></div><div class="bd"><div class="meta"><span class="chip"><span class="dot"></span>Reference</span>${r[2]?`<span>${r[2]}</span>`:''}</div><h3>${r[0]}</h3><p class="sub">${r[1]}</p></div></article>`;
-document.getElementById('refs').innerHTML=REFS.slice(1,4).map(refCard).join('');
+document.getElementById('refs').innerHTML=REFS.slice(0,3).map(refCard).join('');
 </script>
 </body>
 </html>
