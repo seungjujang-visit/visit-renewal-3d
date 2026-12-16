@@ -1,7 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
-<defs><linearGradient id="g" x1="32" y1="12" x2="32" y2="54" gradientUnits="userSpaceOnUse"><stop stop-color="#FF2253"/><stop offset="1" stop-color="#FF8A3C"/></linearGradient></defs>
-<g stroke="url(#g)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-<path d="M14 14h22a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6H26l-10 7v-7h-2a6 6 0 0 1-6-6V20a6 6 0 0 1 6-6z"/>
-<path d="M47.5 22h2.5a6 6 0 0 1 6 6v12a6 6 0 0 1-6 6h-2v7l-10-7h-8a6 6 0 0 1-4-1.5"/>
-</g>
-<g fill="url(#g)"><circle cx="19" cy="26" r="1.8"/><circle cx="25" cy="26" r="1.8"/><circle cx="31" cy="26" r="1.8"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="none" stroke="#0B0D0F" stroke-width="1.5">
+<path d="M8.75 8.75h30.5v23h-16.5l-7 7.5v-7.5h-7z"/>
+<path d="M15 17.25h18"/>
+<path d="M15 22.25h9" stroke="#C70039"/>
+</svg>
