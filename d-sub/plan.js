@@ -120,13 +120,25 @@
       });
       // 방 표시
       cx.textBaseline='middle';cx.textAlign='left';
-      STOPS.forEach((st,k)=>{const q=S(st[0],st[1],WH*.5+30),label='0'+(k+1)+'  '+NAMES[k];
-        if(k===cur){cx.font='600 12px Poppins, sans-serif';const tw=cx.measureText(label).width;cx.fillStyle='#0B0D0F';cx.fillRect(q[0]+8,q[1]-34,tw+16,24);cx.fillStyle='#fff';cx.fillText(label,q[0]+16,q[1]-22);
-          cx.beginPath();cx.arc(q[0],q[1],7,0,6.2832);cx.fillStyle='#FF004D';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();return;}
+      const QS=STOPS.map(st=>S(st[0],st[1],WH*.5+30));
+      QS.forEach((q,k)=>{if(k===cur)return;
         cx.beginPath();cx.arc(q[0],q[1],19,0,6.2832);cx.fillStyle='rgba(11,13,15,.08)';cx.fill();
         cx.beginPath();cx.arc(q[0],q[1],12,0,6.2832);cx.fillStyle='rgba(38,41,44,.94)';cx.fill();
         cx.strokeStyle='#fff';cx.lineWidth=1.6;cx.beginPath();cx.moveTo(q[0]-5,q[1]);cx.lineTo(q[0]+5,q[1]);cx.moveTo(q[0],q[1]-5);cx.lineTo(q[0],q[1]+5);cx.stroke();
       });
+      // 지금 방의 이름표: 다른 방의 + 표시를 가리지 않는 자리를 골라 맨 위에 그립니다
+      {const q=QS[cur],label='0'+(cur+1)+'  '+NAMES[cur];cx.font='600 12px Poppins, sans-serif';
+        const bw=cx.measureText(label).width+16,bh=24,c=[];
+        [34,48,62].forEach(d=>{c.push([q[0]+8,q[1]-d],[q[0]-8-bw,q[1]-d],[q[0]-bw/2,q[1]-d]);});
+        [10,24,38].forEach(d=>{c.push([q[0]+8,q[1]+d],[q[0]-8-bw,q[1]+d],[q[0]-bw/2,q[1]+d]);});
+        c.push([q[0]+16,q[1]-bh/2],[q[0]-16-bw,q[1]-bh/2]);
+        [78,96,116,140].forEach(d=>{c.push([q[0]-bw/2,q[1]-d],[q[0]+8,q[1]-d],[q[0]-8-bw,q[1]-d]);});
+        [54,72,92].forEach(d=>{c.push([q[0]-bw/2,q[1]+d],[q[0]+8,q[1]+d],[q[0]-8-bw,q[1]+d]);});
+        const n=(p,m)=>(p[0]<4||p[1]<4||p[0]+bw>W-4||p[1]+bh>H-4?9:0)+QS.filter((o,k)=>k!==cur&&o[0]>p[0]-m&&o[0]<p[0]+bw+m&&o[1]>p[1]-m&&o[1]<p[1]+bh+m).length;
+        const p=c.find(v=>!n(v,22))||c.find(v=>!n(v,15))||c.slice().sort((u,v)=>n(u,13)-n(v,13))[0];
+        {const ex=Math.max(p[0]+6,Math.min(p[0]+bw-6,q[0])),ey=p[1]+bh<q[1]?p[1]+bh:p[1];if(Math.abs(ey-q[1])>14)ln([q[0],q[1]],[ex,ey],'#0B0D0F',1.4);}
+        cx.fillStyle='#0B0D0F';cx.fillRect(p[0],p[1],bw,bh);cx.fillStyle='#fff';cx.fillText(label,p[0]+8,p[1]+12);
+        cx.beginPath();cx.arc(q[0],q[1],7,0,6.2832);cx.fillStyle='#FF004D';cx.fill();cx.lineWidth=2;cx.strokeStyle='#fff';cx.stroke();}
       if(!still&&Math.abs(mx-sx)>.001)requestAnimationFrame(draw);else live=false;
     }
     let live=false,hits=[];const kick=()=>{if(still){sx=mx;draw();}else if(!live){live=true;requestAnimationFrame(draw);}};
