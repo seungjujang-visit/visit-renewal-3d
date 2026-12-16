@@ -207,3 +207,4 @@ a.card:hover{background:none;border-color:#FF004D}
 .phero .note{margin-top:14px;color:#979797}
 @media (min-width:861px){.phero h1.h-code{font-size:clamp(40px,3.9vw,56px)}}
 .plan-b2 .steps{margin-top:0}
+.plan-b2 .years button{border-radius:10px}

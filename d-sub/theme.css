@@ -207,6 +207,12 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 
 /* Store: 히어로로 올라온 제휴 코드 */
 .plan-ds .phero h1.h-code{font-size:clamp(30px,3.3vw,46px);line-height:1.2}
+.plan-ds .years button{border-radius:8px}
+.plan-ds .vf input,.plan-ds .vf textarea{border-radius:8px}
+.plan-ds .team-card{border-radius:16px;border:0}
+.plan-ds .hdr .lang{display:flex;margin:0 6px 0 14px;gap:8px;font:500 13px Poppins,sans-serif}
+.plan-ds .hdr .lang b,.plan-ds .hdr .lang span{display:flex;align-items:center;min-height:44px}
+@media (max-width:900px){.plan-ds .hdr .lang{display:none}}
 .plan-ds .phero .code{justify-content:flex-start;margin:24px 0 0;gap:10px}
 .plan-ds .phero .code output{min-width:0;height:52px;padding:0 22px 0 calc(22px + .32em);border-radius:8px;border:0;box-shadow:0 1px 2px rgba(0,0,0,.12);font-size:clamp(19px,1.8vw,22px)}
 .plan-ds .phero .code .btn{height:52px;padding:0 20px;border-radius:8px;pointer-events:auto}
