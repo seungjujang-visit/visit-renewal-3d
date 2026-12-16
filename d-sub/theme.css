@@ -7,7 +7,7 @@
 .gnb .dd{position:relative;display:block}
 .gnb .dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;margin:0;transform:translate(-50%,-6px);min-width:150px;display:block;background:var(--g-mbg);border:1px solid var(--g-mbd);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,6,12,.2);opacity:0;visibility:hidden;transition:.2s}
 .gnb .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
-.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu,.gnb .dd.auto .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .gnb .dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:var(--g-mfg)}
 .gnb .dd-menu a:hover{background:var(--g-hov);color:var(--g-fg)}
 .gnb .dd-menu a.on{color:var(--g-on)}

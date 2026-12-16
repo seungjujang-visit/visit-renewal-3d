@@ -7,7 +7,7 @@
 .gnb .dd{position:relative;display:block}
 .gnb .dd-menu{position:absolute;z-index:30;top:calc(100% + 8px);left:50%;margin:0;transform:translate(-50%,-6px);min-width:150px;display:block;background:var(--g-mbg);border:1px solid var(--g-mbd);border-radius:14px;padding:6px;box-shadow:0 12px 30px rgba(0,6,12,.2);opacity:0;visibility:hidden;transition:.2s}
 .gnb .dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
-.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.gnb .dd:hover .dd-menu,.gnb .dd:focus-within .dd-menu,.gnb .dd.auto .dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
 .gnb .dd-menu a{display:block;padding:9px 14px;border-radius:9px;font:500 14px Poppins,sans-serif;color:var(--g-mfg)}
 .gnb .dd-menu a:hover{background:var(--g-hov);color:var(--g-fg)}
 .gnb .dd-menu a.on{color:var(--g-on)}
@@ -221,23 +221,6 @@ a.card:hover{background:none;border-color:#FF004D}
 .pidx a.sub.on{color:#FF004D}
 .pidx a.sub:hover{color:#FFA2BE}
 
-/* INDEX: Service 하위 메뉴 아코디언 */
-.pidx .pacc{display:flex;flex-direction:column}
-.pidx .pacc-h{display:flex;align-items:center;border-top:1px solid rgba(255,255,255,.22)}
-.pidx .pacc-h a{flex:1;border-top:0}
-.pidx .pacc-t{position:relative;flex:none;width:40px;height:46px;padding:0;border:0;background:none;color:#979797;cursor:pointer}
-.pidx .pacc-t::before,.pidx .pacc-t::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:currentColor;transform:translate(-50%,-50%)}
-.pidx .pacc-t::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease}
-.pidx .pacc.open .pacc-t::after{transform:translate(-50%,-50%) rotate(0deg)}
-.pidx .pacc-t:hover{color:#fff}
-.pidx .pacc-t:focus-visible{outline:2px solid #fff;outline-offset:-2px}
-.pidx .pacc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
-.pidx .pacc-b>div{display:flex;flex-direction:column;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .25s}
-.pidx .pacc.open .pacc-b{grid-template-rows:1fr}
-.pidx .pacc.open .pacc-b>div{visibility:visible}
-@media (prefers-reduced-motion:reduce){.pidx .pacc-b,.pidx .pacc-b>div,.pidx .pacc-t::after{transition:none}}
-/* 펼쳐도 위치가 움직이지 않도록 위쪽 기준으로 고정 (접힌 높이의 절반만큼 위로) */
-.pidx{transform:none;top:calc(50% - 154px)}
 
 /* ===== 개인정보 처리방침: 히어로 없는 문서 화면 (visitinc.kr/privacyPolicy 와 같은 구성) ===== */
 body[data-page="privacy"] .phero{min-height:0!important;display:block!important;text-align:left!important;background:none!important;padding:calc(60px + env(safe-area-inset-top,0px) + clamp(40px,5vw,56px)) 0 0!important}
