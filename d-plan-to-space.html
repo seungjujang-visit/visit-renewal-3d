@@ -159,10 +159,10 @@ body{margin:0;background:#F3F3F2}
   </header>
 
   <footer style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: 0 clamp(20px, 5vw, 72px) 32px; pointer-events: none">
-    <p aria-live="polite" style="margin: 0; display: flex; align-items: baseline; gap: 8px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px">
-      <span>{{ num }}</span><span style="color: #5B6066">/ 07</span><span style="margin-left: 6px">{{ name }}</span><span class="v-hide-sm" style="margin-left: 14px; font-family: inherit; font-weight: 400; color: #5B6066">방을 누르거나 스크롤해 이동 · 드래그로 회전 · 숫자 키 1–7</span>
+    <p aria-live="polite" style="margin: 0; display: flex; align-items: baseline; gap: 8px; white-space: nowrap; flex: 0 1 auto; min-width: 0; font-family: Poppins, sans-serif; font-weight: 500; font-size: 14px">
+      <span style="flex: none">{{ num }}</span><span style="flex: none; color: #5B6066">/ 07</span><span style="margin-left: 6px; min-width: 0; overflow: hidden; text-overflow: ellipsis">{{ name }}</span><span class="v-hide-sm" style="margin-left: 14px; font-family: inherit; font-weight: 400; color: #5B6066">방을 누르거나 스크롤해 이동 · 드래그로 회전 · 숫자 키 1–7</span>
     </p>
-    <div style="display: flex; gap: 8px; pointer-events: auto">
+    <div style="display: flex; flex: none; gap: 8px; pointer-events: auto">
       <button type="button" class="p-rec" data-rec onClick="{{ recenter }}" style="opacity: 0; visibility: hidden"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8"></circle><circle cx="12" cy="12" r="2"></circle></svg><span>처음 시점으로</span></button>
       <button type="button" class="p-nav" aria-label="{{ prevLabel }}" title="{{ prevLabel }}" aria-disabled="{{ prevOff }}" onClick="{{ prev }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5"></path><path d="M6 11l6-6 6 6"></path></svg></button>
       <button type="button" class="p-nav" aria-label="{{ nextLabel }}" title="{{ nextLabel }}" aria-disabled="{{ nextOff }}" onClick="{{ next }}"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14"></path><path d="M6 13l6 6 6-6"></path></svg></button>
