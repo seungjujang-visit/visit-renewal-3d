@@ -220,6 +220,20 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .phero .note{margin-top:12px;color:#5B6066;font-size:13px}
 .plan-ds .steps{margin-top:0}
 
+/* ---- 헤더: D안 메인과 같은 모양 ---- */
+.plan-ds .hdr,.plan-ds .hdr.solid{pointer-events:auto;padding-top:env(safe-area-inset-top,0px);background:none;border:0;border-bottom:1px solid transparent;backdrop-filter:none;-webkit-backdrop-filter:none;transition:background-color .2s ease,border-color .2s ease}
+.plan-ds .hdr.solid{background:rgba(243,243,242,.9);border-bottom-color:rgba(11,13,15,.08);backdrop-filter:blur(14px) saturate(1.2);-webkit-backdrop-filter:blur(14px) saturate(1.2)}
+.plan-ds .hdr .wrap{width:auto;max-width:none;height:100px;margin:0;gap:24px;padding:0 clamp(20px,5vw,72px);border-radius:0;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;box-shadow:none}
+.plan-ds .logo img{height:30px}
+.plan-ds .gnb{gap:0;margin:0}
+.plan-ds .gnb>a,.plan-ds .gnb .dd>a{min-height:44px;padding:0 13px;font:500 14px Poppins,sans-serif;color:#5B6066;border-radius:8px}
+.plan-ds .gnb>a:hover,.plan-ds .gnb .dd>a:hover,.plan-ds .gnb .dd:focus-within>a{background:none;color:#0B0D0F}
+.plan-ds .gnb>a.on,.plan-ds .gnb .dd>a.on{color:#0B0D0F;font-weight:500}
+.plan-ds .hdr .lang{margin:0;gap:10px;font:500 16px Poppins,sans-serif}
+@media (max-width:900px){.plan-ds .hdr .wrap{width:auto;padding:0 20px}.plan-ds .hdr .burger{width:44px;height:44px}}
+@media (max-width:900px){.plan-ds .mnav{padding-top:calc(env(safe-area-inset-top,0px) + 112px)}}
+@media (prefers-reduced-motion:reduce){.plan-ds .hdr{transition:none}}
+
 /* ===== 개인정보 처리방침: 히어로 없는 문서 화면 (visitinc.kr/privacyPolicy 와 같은 구성) ===== */
 body[data-page="privacy"] .phero{min-height:0!important;display:block!important;text-align:left!important;background:none!important;padding:calc(60px + env(safe-area-inset-top,0px) + clamp(40px,5vw,56px)) 0 0!important}
 body[data-page="privacy"] .phero::before,body[data-page="privacy"] .phero::after{display:none!important}
