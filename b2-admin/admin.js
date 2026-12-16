@@ -28,7 +28,20 @@
 
   // ---------- 공통 ----------
   let toastT;
-  function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>e.classList.remove('on'),2600);}
+  // 안내 띠. see=[메뉴, 화면]을 주면 "화면에서 보기" 버튼이 붙어, 방금 바꾼 위치의 미리보기를 바로 연다
+  const PVDATA={news:()=>news,jobs:()=>jobs,refs:()=>({refs,logos}),stats:()=>stats,privacy:()=>{const c=polCur();return {lead:c.lead,text:c.text};}};
+  function toast(t,see){
+    const e=$('#toast');e.textContent='';
+    const sp=document.createElement('span');sp.textContent=t;e.appendChild(sp);
+    if(see){const b=document.createElement('button');b.type='button';b.textContent='화면에서 보기';
+      b.addEventListener('click',()=>{toastOff();openPv(see[0],PVDATA[see[0]](),'저장한 내용을 반영한 화면입니다.',see[1]);});e.appendChild(b);}
+    e.classList.add('on');toastHold(see?7000:2600);
+  }
+  let toastMs=2600;
+  function toastHold(ms){toastMs=ms||toastMs;clearTimeout(toastT);toastT=setTimeout(toastOff,toastMs);}
+  function toastOff(){clearTimeout(toastT);$('#toast').classList.remove('on');}
+  ['mouseenter','focusin'].forEach(k=>$('#toast').addEventListener(k,()=>clearTimeout(toastT)));
+  ['mouseleave','focusout'].forEach(k=>$('#toast').addEventListener(k,()=>toastHold()));
   const dlg=$('#dlg');
   function openDlg(html,onSubmit){
     dlg.innerHTML=html;
@@ -96,7 +109,7 @@
       const d={title:f.title.value.trim(),date:f.date.value.trim(),url:f.url.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked,main:f.main.checked&&f.open.checked};
       if(isNew)news.push(Object.assign({id:++uid},d));else Object.assign(n,d);
       news.sort((a,b)=>b.date.localeCompare(a.date));
-      render();toast(isNew?'뉴스를 등록했습니다.':'뉴스를 저장했습니다.');
+      render();toast(isNew?'뉴스를 등록했습니다.':'뉴스를 저장했습니다.',d.open?['news',d.main?'main':'list']:null);
     });
     $('[data-draft]',dlg).addEventListener('click',()=>{
       const f=$('form',dlg),d={id:n.id||-1,title:f.title.value.trim()||'(제목 없음)',date:f.date.value.trim(),url:f.url.value.trim()||'#',thumb:f.thumb.value.trim(),open:f.open.checked,main:f.main.checked&&f.open.checked};
@@ -136,7 +149,7 @@
       if(!check(f,[['title','포지션 이름을 입력해 주세요.'],['url',open?'채용 중인 공고는 https:// 로 시작하는 공고 링크가 필요합니다.':'https:// 로 시작하는 주소를 입력해 주세요.',v=>open?/^https?:\/\/.+/.test(v):(!v||/^https?:\/\/.+/.test(v))]]))return false;
       const d={};['title','place','team','career','type','note','url'].forEach(k=>d[k]=f.elements[k].value.trim());d.open=open;
       if(isNew)jobs.unshift(Object.assign({id:++uid},d));else Object.assign(j,d);
-      render();toast(isNew?'공고를 등록했습니다.':'공고를 저장했습니다.');
+      render();toast(isNew?'공고를 등록했습니다.':'공고를 저장했습니다.',['jobs','team']);
     });
     $('[data-draft]',dlg).addEventListener('click',()=>{
       const f=$('form',dlg),d={id:j.id||-1};['title','place','team','career','type','note','url'].forEach(k=>d[k]=f.elements[k].value.trim());d.title=d.title||'(포지션 없음)';d.open=f.open.checked;
@@ -222,7 +235,7 @@
       if(!check(f,[['title','제목을 입력해 주세요.'],['sub','한 줄 소개를 입력해 주세요.'],['date','2024.08 또는 2024 형식으로 입력해 주세요.',v=>!v||/^\d{4}(\.\d{2}){0,2}$/.test(v)]]))return false;
       const d={title:f.title.value.trim(),sub:f.sub.value.trim(),date:f.date.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked};
       if(isNew)refs.unshift(Object.assign({id:++uid},d));else Object.assign(r,d);
-      render();toast(isNew?'사례를 등록했습니다.':'사례를 저장했습니다.');
+      render();toast(isNew?'사례를 등록했습니다.':'사례를 저장했습니다.',d.open?['refs','case']:null);
     });
     $('[data-draft]',dlg).addEventListener('click',()=>{
       const f=$('form',dlg),d={id:r.id||-1,title:f.title.value.trim()||'(제목 없음)',sub:f.sub.value.trim(),date:f.date.value.trim(),thumb:f.thumb.value.trim(),open:f.open.checked};
@@ -235,12 +248,12 @@
       ${row('src','로고 이미지 주소',inp('src','',{req:1,ph:'https://'}),{req:1,hint:'어두운 바탕 위에 놓이므로 밝은 색 로고를 권합니다.'})}
     </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">등록</button></div></form>`,f=>{
       if(!check(f,[['name','고객사 이름을 입력해 주세요.'],['src','https:// 로 시작하는 이미지 주소를 입력해 주세요.',v=>/^https?:\/\/.+/.test(v)]]))return false;
-      logos.push({id:++uid,name:f.elements.name.value.trim(),src:f.src.value.trim()});render();toast('로고를 등록했습니다.');
+      logos.push({id:++uid,name:f.elements.name.value.trim(),src:f.src.value.trim()});render();toast('로고를 등록했습니다.',['refs','logo']);
     });
   }
   function move(arr,id,by,act){
     const k=arr.findIndex(x=>x.id===+id),t=k+by;if(t<0||t>=arr.length)return;
-    arr.splice(t,0,arr.splice(k,1)[0]);render();
+    arr.splice(t,0,arr.splice(k,1)[0]);render();toast('순서를 바꿨습니다.',['refs',act.indexOf('logo')===0?'logo':'case']);
     const b=$('[data-act="'+act+'"][data-id="'+id+'"]');if(b&&!b.disabled)b.focus();
   }
 
@@ -311,7 +324,7 @@
       polCur().current=false;
       policy.versions.unshift({id:++uid,date:f.date.value.trim(),note:f.note.value.trim(),lead:ui.privacy.lead,text:ui.privacy.text,current:true});
       policy.versions.sort((a,b)=>(b.current-a.current)||b.date.localeCompare(a.date));
-      ui.privacy.dirty=false;render();toast('새 버전을 등록했습니다.');
+      ui.privacy.dirty=false;render();toast('새 버전을 등록했습니다.',['privacy','privacy']);
     });
   }
 
@@ -406,7 +419,7 @@
     if(v){pvS.view=v.dataset.pview;drawPv();$('[data-pview="'+pvS.view+'"]',pv).focus();}
     else if(dv){pvS.dev=dv.dataset.pdev;drawPv();$('[data-pdev="'+pvS.dev+'"]',pv).focus();}
   });
-  pv.addEventListener('close',()=>{pv.innerHTML='';pvS=null;});
+  pv.addEventListener('close',()=>{if(pv.open)return;pv.innerHTML='';pvS=null;});  // 닫자마자 다시 연 경우에는 비우지 않음
   addEventListener('resize',()=>{if(pvS)pvFit();});
 
   // ---------- 화면 그리기와 동작 ----------
@@ -435,26 +448,26 @@
     else if(a==='job-pv')openPv('jobs',jobs);
     else if(a==='news-new')newsForm();
     else if(a==='news-edit')newsForm(byId(news,id));
-    else if(a==='news-del'){const n=byId(news,id);confirmDel(n.title,()=>{news.splice(news.indexOf(n),1);render();toast('뉴스를 삭제했습니다.');});}
+    else if(a==='news-del'){const n=byId(news,id);confirmDel(n.title,()=>{news.splice(news.indexOf(n),1);render();toast('뉴스를 삭제했습니다.',['news','list']);});}
     else if(a==='job-new')jobForm();
     else if(a==='job-edit')jobForm(byId(jobs,id));
-    else if(a==='job-del'){const j=byId(jobs,id);confirmDel(j.title+' 공고',()=>{jobs.splice(jobs.indexOf(j),1);render();toast('공고를 삭제했습니다.');});}
+    else if(a==='job-del'){const j=byId(jobs,id);confirmDel(j.title+' 공고',()=>{jobs.splice(jobs.indexOf(j),1);render();toast('공고를 삭제했습니다.',['jobs','team']);});}
     else if(a==='msg-open')msgForm(byId(inbox,id));
     else if(a==='ref-pv')openPv('refs',{refs,logos},'',ui.refs.tab);
     else if(a==='ref-new')refForm();
     else if(a==='ref-edit')refForm(byId(refs,id));
-    else if(a==='ref-del'){const r=byId(refs,id);confirmDel(r.title,()=>{refs.splice(refs.indexOf(r),1);render();toast('사례를 삭제했습니다.');});}
+    else if(a==='ref-del'){const r=byId(refs,id);confirmDel(r.title,()=>{refs.splice(refs.indexOf(r),1);render();toast('사례를 삭제했습니다.',['refs','case']);});}
     else if(a==='ref-up')move(refs,id,-1,a);
     else if(a==='ref-down')move(refs,id,1,a);
     else if(a==='logo-new')logoForm();
     else if(a==='logo-up')move(logos,id,-1,a);
     else if(a==='logo-down')move(logos,id,1,a);
-    else if(a==='logo-del'){const l=byId(logos,id);confirmDel(l.name+' 로고',()=>{logos.splice(logos.indexOf(l),1);render();toast('로고를 삭제했습니다.');});}
+    else if(a==='logo-del'){const l=byId(logos,id);confirmDel(l.name+' 로고',()=>{logos.splice(logos.indexOf(l),1);render();toast('로고를 삭제했습니다.',['refs','logo']);});}
     else if(a==='stat-pv')openPv('stats',statsFromForm($('#stats-form')),'입력 칸의 내용을 그대로 반영한 화면입니다.');
     else if(a==='pol-pv')openPv('privacy',{lead:ui.privacy.lead,text:ui.privacy.text},ui.privacy.dirty?'저장하지 않은 수정을 반영한 화면입니다.':'');
     else if(a==='pol-save'){
       if(!ui.privacy.text.trim()){toast('본문이 비어 있어 저장할 수 없습니다.');$('#pol-text').focus();return;}
-      const c=polCur();c.lead=ui.privacy.lead;c.text=ui.privacy.text;ui.privacy.dirty=false;render();toast('현재 버전에 저장했습니다.');
+      const c=polCur();c.lead=ui.privacy.lead;c.text=ui.privacy.text;ui.privacy.dirty=false;render();toast('현재 버전에 저장했습니다.',['privacy','privacy']);
     }
     else if(a==='pol-new')polNew();
     else if(a==='pol-load'){const v=byId(policy.versions,id);ui.privacy={lead:v.lead,text:v.text,dirty:true};render();toast(v.date+' 버전을 편집 창에 불러왔습니다. 저장해야 반영됩니다.');}
@@ -462,17 +475,17 @@
   });
   $('#main').addEventListener('change',e=>{
     const t=e.target,a=t.dataset.act;
-    if(a==='ref-open'){const r=byId(refs,t.dataset.id);r.open=t.checked;render();toast(r.open?'Reference 페이지에 공개합니다.':'비공개로 바꿨습니다.');const again=$('[data-act="ref-open"][data-id="'+r.id+'"]');if(again)again.focus();return;}
+    if(a==='ref-open'){const r=byId(refs,t.dataset.id);r.open=t.checked;render();toast(r.open?'Reference 페이지에 공개합니다.':'비공개로 바꿨습니다.',['refs','case']);const again=$('[data-act="ref-open"][data-id="'+r.id+'"]');if(again)again.focus();return;}
     if(a==='news-main'){
       const n=byId(news,t.dataset.id);
       if(t.checked&&news.filter(x=>x.main).length>=3){t.checked=false;toast('메인에는 3건까지 노출할 수 있습니다. 다른 기사를 먼저 꺼 주세요.');return;}
       if(t.checked&&!n.open){t.checked=false;toast('비공개 기사는 메인에 노출할 수 없습니다.');return;}
-      n.main=t.checked;render();toast(n.main?'메인 Newsroom 공간에 노출합니다.':'메인 노출을 껐습니다.');
+      n.main=t.checked;render();toast(n.main?'메인 Newsroom 공간에 노출합니다.':'메인 노출을 껐습니다.',['news','main']);
       const again=$('[data-act="news-main"][data-id="'+n.id+'"]');if(again)again.focus();
     }else if(a==='job-open'){
       const j=byId(jobs,t.dataset.id);
       if(t.checked&&!j.url){t.checked=false;toast('공고 링크가 없습니다. 수정에서 링크를 넣은 뒤 다시 켜 주세요.');return;}
-      j.open=t.checked;render();toast(j.open?'채용 중으로 바꿨습니다.':'마감으로 바꿨습니다.');
+      j.open=t.checked;render();toast(j.open?'채용 중으로 바꿨습니다.':'마감으로 바꿨습니다.',['jobs','team']);
       const again=$('[data-act="job-open"][data-id="'+j.id+'"]');if(again)again.focus();
     }
     else if(t.id==='y-news'){ui.news.year=t.value;render(true);}
@@ -493,7 +506,7 @@
     e.preventDefault();
     const rules=[];stats.forEach((s,k)=>{rules.push(['label'+k,'항목 이름을 입력해 주세요.'],['value'+k,'값을 입력해 주세요.']);});
     if(!check(f,rules))return;
-    statsFromForm(f).forEach((v,k)=>Object.assign(stats[k],v));toast('메인 수치를 저장했습니다.');
+    statsFromForm(f).forEach((v,k)=>Object.assign(stats[k],v));toast('메인 수치를 저장했습니다.',['stats','growth']);
   });
   addEventListener('hashchange',()=>{render();$('#main').focus();scrollTo(0,0);});
   render();
