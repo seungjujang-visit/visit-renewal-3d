@@ -71,7 +71,11 @@
     if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
     // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
     const shot=hero.querySelector('.shot,.shero');
-    if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
+    // 제품 사진(.media)은 혼자 띄우지 않고 바로 다음 구역의 소개 문단 옆에 둔다. 영상·배너는 히어로 아래 한 구역으로.
+    const nh=shot&&shot.matches('.media')&&hero.nextElementSibling&&hero.nextElementSibling.querySelector('.sec-head');
+    if(nh&&PLAN==='ds'){shot.classList.add('pin');nh.after(shot);}
+    else if(nh){const sp=document.createElement('div');sp.className='split pintro';nh.before(sp);sp.appendChild(nh);sp.appendChild(shot);}
+    else if(shot){const sc=document.createElement('section');sc.className='pshot';const w=document.createElement('div');w.className='wrap';w.appendChild(shot);sc.appendChild(w);hero.after(sc);}
     // 돌아가기: 들어온 공간으로
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
