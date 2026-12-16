@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>VISIT 관리자 — B′안 시안</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="admin.css?v=3215cfdd">
+<script src="../b2-sub/data.js?v=1350b884"></script>
+</head>
+<body>
+<a class="skip" href="#main">본문으로 건너뛰기</a>
+<div class="app">
+  <aside class="side">
+    <a class="brand" href="#news" aria-label="VISIT 관리자 처음으로"><img src="../d-sub/img/logo.png" alt="VISIT"><span>Admin</span></a>
+    <nav class="menu" aria-label="관리 메뉴">
+      <a href="#news" data-nav="news"><span>뉴스</span><b data-count="news"></b></a>
+      <a href="#jobs" data-nav="jobs"><span>채용 공고</span><b data-count="jobs"></b></a>
+      <a href="#inbox" data-nav="inbox"><span>문의 내역</span><b data-count="inbox" class="hot"></b></a>
+    </nav>
+    <div class="side-foot">
+      <a href="../b2-walkthrough-360.html" target="_blank" rel="noopener">홈페이지 보기<span class="sr"> (새 창에서 열림)</span></a>
+      <p>관리자 · admin@visitinc.kr</p>
+    </div>
+  </aside>
+  <div class="body">
+    <p class="notice" role="note"><b>디자인 시안</b> 화면에서만 동작합니다. 저장·삭제한 내용은 실제로 남지 않고, 새로고침하면 처음 상태로 돌아갑니다. 문의 내역의 이름과 연락처는 모두 예시입니다.</p>
+    <main id="main" tabindex="-1"></main>
+  </div>
+</div>
+<dialog id="dlg" aria-labelledby="dlg-t"></dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="admin.js?v=20ed1bbc"></script>
+</body>
+</html>
