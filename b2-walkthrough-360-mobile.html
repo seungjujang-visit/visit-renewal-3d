@@ -32,6 +32,13 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w-cta-l:hover{filter:brightness(0.9)}
 .w-copy:hover{color:#ffffff !important}
 [data-rail-i]:hover{color:#ffffff !important}
+.w-dd{position:relative;display:flex}
+.w-dd-menu{position:absolute;z-index:3;top:calc(100% + 8px);left:50%;min-width:150px;box-sizing:border-box;display:flex;flex-direction:column;padding:6px;background:#00060C;border:1px solid rgba(255,255,255,0.3);opacity:0;visibility:hidden;transform:translate(-50%,-6px);transition:opacity .2s,transform .2s,visibility .2s}
+.w-dd-menu::before{content:"";position:absolute;left:0;right:0;top:-10px;height:10px}
+.w-dd:hover .w-dd-menu,.w-dd:focus-within .w-dd-menu{opacity:1;visibility:visible;transform:translate(-50%,0)}
+.w-dd-menu button,.w-dd-menu a{display:block;min-height:40px;padding:0 14px;border:0;background:none;text-align:left;font-family:Poppins,sans-serif;font-weight:500;font-size:14px;line-height:40px;color:#979797;white-space:nowrap}
+.w-dd-menu button:hover,.w-dd-menu a:hover{color:#ffffff !important}
+@media (prefers-reduced-motion:reduce){.w-dd-menu{transition:none}}
 [data-nav][aria-disabled="true"]{opacity:0.32;cursor:default}
 [data-nav][aria-disabled="true"]:hover{background:rgba(0,6,12,0.6) !important}
 [data-nav][aria-disabled="true"]:active{transform:none}
@@ -81,7 +88,7 @@ button{font:inherit;color:inherit;cursor:pointer}
         <p data-st="2" class="w-leaf" style="margin: 0; opacity: 0; font-family: Poppins, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); white-space: nowrap; transform: translate3d(-190px, -440px, -1080px) translate(0, -50%)">THAILAND</p>
         <p data-st="2" class="w-leaf" style="margin: 0; opacity: 0; font-family: Poppins, sans-serif; font-weight: 400; font-size: 34px; line-height: 1; letter-spacing: 0.1em; color: rgba(255,255,255,0.5); white-space: nowrap; transform: translate3d(10px, -310px, -1080px) translate(0, -50%)">SINGAPORE</p>
         <div data-st="2" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 340px, -250px) translate(-50%, -50%)">
-          <button type="button" onClick="{{ go3 }}" aria-label="다음 공간 04 Technology(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">04</span>Technology</button>
+          <button type="button" onClick="{{ go3 }}" aria-label="다음 공간 Technology(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap">Technology</button>
         </div>
         <div data-st="2" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 130px, 1000px) translate(-50%, -50%) rotateY(180deg) scale(0.37)">
           <button type="button" onClick="{{ back2 }}" aria-label="이전 공간 02 About(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">02</span>About</button>
@@ -91,7 +98,7 @@ button{font:inherit;color:inherit;cursor:pointer}
       <!-- 04 Technology · 실내 -->
       <div class="w-group" style="transform: translate3d(0px, 0px, -6600px) rotateY(0deg)">
         <div data-st="3" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 340px, -250px) translate(-50%, -50%)">
-          <button type="button" onClick="{{ go4 }}" aria-label="다음 공간 05 Growth(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">05</span>Growth</button>
+          <button type="button" onClick="{{ go4 }}" aria-label="다음 공간 04 Growth(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">04</span>Growth</button>
         </div>
         <div data-st="3" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 130px, 1000px) translate(-50%, -50%) rotateY(180deg) scale(0.37)">
           <button type="button" onClick="{{ back3 }}" aria-label="이전 공간 03 Service(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">03</span>Service</button>
@@ -101,20 +108,20 @@ button{font:inherit;color:inherit;cursor:pointer}
       <!-- 05 Growth · 실외 테라스 -->
       <div class="w-group" style="transform: translate3d(0px, 0px, -8800px) rotateY(0deg)">
         <div data-st="4" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 340px, -250px) translate(-50%, -50%)">
-          <button type="button" onClick="{{ go5 }}" aria-label="다음 공간 06 Newsroom(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">06</span>Newsroom</button>
+          <button type="button" onClick="{{ go5 }}" aria-label="다음 공간 05 Newsroom(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">05</span>Newsroom</button>
         </div>
         <div data-st="4" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 130px, 1000px) translate(-50%, -50%) rotateY(180deg) scale(0.37)">
-          <button type="button" onClick="{{ back4 }}" aria-label="이전 공간 04 Technology(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">04</span>Technology</button>
+          <button type="button" onClick="{{ back4 }}" aria-label="이전 공간 Technology(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap">Technology</button>
         </div>
       </div>
 
       <!-- 06 Newsroom · 실내 -->
       <div class="w-group" style="transform: translate3d(0px, 0px, -11000px) rotateY(0deg)">
         <div data-st="5" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 340px, -250px) translate(-50%, -50%)">
-          <button type="button" onClick="{{ go6 }}" aria-label="다음 공간 07 Contact(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">07</span>Contact</button>
+          <button type="button" onClick="{{ go6 }}" aria-label="다음 공간 06 Contact(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">06</span>Contact</button>
         </div>
         <div data-st="5" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 130px, 1000px) translate(-50%, -50%) rotateY(180deg) scale(0.37)">
-          <button type="button" onClick="{{ back5 }}" aria-label="이전 공간 05 Growth(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">05</span>Growth</button>
+          <button type="button" onClick="{{ back5 }}" aria-label="이전 공간 04 Growth(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">04</span>Growth</button>
         </div>
       </div>
 
@@ -124,7 +131,7 @@ button{font:inherit;color:inherit;cursor:pointer}
           <button type="button" onClick="{{ go0 }}" aria-label="처음 공간 01 Main(으)로 돌아가기" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">01</span>Main</button>
         </div>
         <div data-st="6" class="w-leaf" style="opacity: 0; transform: translate3d(0px, 130px, 1000px) translate(-50%, -50%) rotateY(180deg) scale(0.37)">
-          <button type="button" onClick="{{ back6 }}" aria-label="이전 공간 06 Newsroom(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">06</span>Newsroom</button>
+          <button type="button" onClick="{{ back6 }}" aria-label="이전 공간 05 Newsroom(으)로 이동" style="display: inline-flex; align-items: center; gap: 14px; min-height: 80px; padding: 0 28px; border-radius: 10px; border: 1.5px solid rgba(255,255,255,0.45); background: rgba(0,6,12,0.72); font-family: Poppins, sans-serif; font-weight: 500; font-size: 28px; white-space: nowrap"><span style="font-size: 20px; color: #979797">05</span>Newsroom</button>
         </div>
       </div>
 
@@ -207,7 +214,7 @@ button{font:inherit;color:inherit;cursor:pointer}
   <footer style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px 24px; pointer-events: none">
     <p aria-live="polite" style="margin: 0; display: flex; align-items: baseline; gap: 10px; font-family: Poppins, sans-serif; font-weight: 500">
       <span style="font-size: 28px; line-height: 1">{{ num }}</span>
-      <span style="font-size: 13px; color: #979797">/ 07</span>
+      <span style="font-size: 13px; color: #979797">/ 06</span>
       <span style="font-size: 15px; color: {{accent}}">{{ name }}</span>
     </p>
     <div style="display: flex; gap: 10px; pointer-events: auto">
@@ -233,6 +240,11 @@ class Component extends DCLogic {
     { n: 'Newsroom', g: [0, 5], lay: 0, view: 0, out: 0 },
     { n: 'Contact', g: [0, 6], lay: 0, view: 0, out: 1 }
   ];
+  // 메뉴 기준 번호와 이름: Technology 공간은 Service(03) 아래 항목
+  NUM = [1, 2, 3, 3, 4, 5, 6];
+  NAME = ['Main', 'About', 'Service', 'Technology', 'Growth', 'Newsroom', 'Contact'];
+  RAIL = [0, 1, 2, 2, 3, 4, 5];
+  KEY = [0, 1, 2, 4, 5, 6];
   u = 0; a0 = 0; a1 = 0; t0 = -1; dur = 1; l0y = 0; l0p = 0;
   lookY = 0; lookP = 0; px = 0; py = 0; hx = 0; hy = 0;
   drag = null; moved = false; wheelAcc = 0; wheelAt = 0; intro = 1; vy = 0; vp = 0;
@@ -271,7 +283,7 @@ class Component extends DCLogic {
       }
       else if (ev.key === 'Home') { ev.preventDefault(); this.go(0); }
       else if (ev.key === 'End') { ev.preventDefault(); this.go(this.ST.length - 1); }
-      else if (/^[1-7]$/.test(ev.key)) this.go(Number(ev.key) - 1);
+      else if (/^[1-6]$/.test(ev.key)) this.go(this.KEY[Number(ev.key) - 1]);
     };
     window.addEventListener('keydown', this.onKey);
     const tick = (t) => {
@@ -360,7 +372,7 @@ class Component extends DCLogic {
 
   cur() { return this.turnTo != null ? this.turnTo : (this.cutTo != null ? this.cutTo : (this.t0 >= 0 ? this.a1 : this.u)); }
 
-  mark(i) { if (i > 0) { document.documentElement.setAttribute('data-moved', ''); } try { if (/^https?:$/.test(window.location.protocol)) window.history.replaceState(null, '', '#' + (i + 1)); document.title = '0' + (i + 1) + ' ' + this.ST[i].n + ' · ' + this.title0; } catch (e) { /* not allowed here */ } }
+  mark(i) { if (i > 0) { document.documentElement.setAttribute('data-moved', ''); } try { if (/^https?:$/.test(window.location.protocol)) window.history.replaceState(null, '', '#' + (i + 1)); document.title = '0' + this.NUM[i] + ' ' + this.NAME[i] + ' · ' + this.title0; } catch (e) { /* not allowed here */ } }
 
   go(i, walk) {
     const n = this.ST.length - 1;
@@ -514,7 +526,7 @@ class Component extends DCLogic {
       this.hud = root.querySelector('[data-hud]');
       this.rail = root.querySelector('[data-rail]');
       this.railBtns = Array.prototype.slice.call(root.querySelectorAll('[data-rail-i]'));
-      this.railC = null;
+      this.railC = null; this.subBtns = null;
       this.rec = root.querySelector('[data-recenter]');
     }
     const cv = this.cv;
@@ -596,11 +608,16 @@ class Component extends DCLogic {
     }
 
     // space rail: where you are along the route and which way you are looking
-    if (this.rail && this.railBtns.length === this.ST.length) {
-      const at = Math.round(u), acs = this.props.accent ?? '#FF004D';
+    if (this.rail && this.railBtns.length) {
+      const at = this.RAIL[Math.round(u)], ru = this.RAIL[Math.floor(u)] + (u % 1), acs = this.props.accent ?? '#FF004D';
+      if (!this.subBtns) this.subBtns = Array.prototype.slice.call(this.root.querySelectorAll('[data-sub-i]'));
+      for (let i = 0; i < this.subBtns.length; i++) {
+        const el = this.subBtns[i], on = Number(el.getAttribute('data-sub-i')) === Math.round(u), key = (on ? 'c' : 'n') + acs;
+        if (el.__k !== key) { el.__k = key; el.style.color = on ? acs : ''; if (on) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); }
+      }
       for (let i = 0; i < this.railBtns.length; i++) {
-        const el = this.railBtns[i], key = (i === at ? 'c' : (i < u ? 'v' : 'n')) + acs;
-        if (el.__k !== key) { el.__k = key; el.style.color = i === at ? acs : (i < u ? '#ffffff' : '#979797'); if (i === at) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); }
+        const el = this.railBtns[i], key = (i === at ? 'c' : (i < ru ? 'v' : 'n')) + acs;
+        if (el.__k !== key) { el.__k = key; el.style.color = i === at ? acs : (i < ru ? '#ffffff' : '#979797'); if (i === at) el.setAttribute('aria-current', 'step'); else el.removeAttribute('aria-current'); }
       }
     }
 
@@ -768,11 +785,11 @@ class Component extends DCLogic {
     const step = (d) => () => { this.go(Math.round(this.cur()) + d); };
     const jump = (i) => () => { if (!this.moved) this.go(i); };
     const back = (i) => () => { if (!this.moved) this.go(i, true); };
-    const last = this.ST.length - 1, nm = (i) => '0' + (i + 1) + ' ' + this.ST[i].n, MAIL = 'info@visitinc.kr';
+    const last = this.ST.length - 1, nm = (i) => (i === 3 ? '' : '0' + this.NUM[i] + ' ') + this.ST[i].n, MAIL = 'info@visitinc.kr';
     return {
       accent: this.props.accent ?? '#FF004D',
-      num: '0' + (sc + 1),
-      name: this.ST[sc].n,
+      num: '0' + this.NUM[sc],
+      name: this.NAME[sc],
       go0: jump(0), go1: jump(1), go2: jump(2), go3: jump(3), go4: jump(4), go5: jump(5), go6: jump(6),
       back1: back(0), back2: back(1), back3: back(2), back4: back(3), back5: back(4), back6: back(5),
       next: step(1), prev: step(-1),
