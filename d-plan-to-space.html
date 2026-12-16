@@ -586,8 +586,13 @@ class Component extends DCLogic {
       g.beginPath(); g.arc(q[0], q[1], 13, 0, 6.2832); g.fillStyle = 'rgba(38,41,44,' + (0.94 * routeA).toFixed(3) + ')'; g.fill();
       g.strokeStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.lineWidth = 1.6;
       g.beginPath(); g.moveTo(q[0] - 5, q[1]); g.lineTo(q[0] + 5, q[1]); g.moveTo(q[0], q[1] - 5); g.lineTo(q[0], q[1] + 5); g.stroke();
-      g.font = '500 11px Poppins, sans-serif'; g.fillStyle = 'rgba(' + INK + ',' + (0.6 * routeA).toFixed(3) + ')';
-      g.fillText(label, q[0] + 20, q[1]);
+      // label on a white chip so wall lines never run through the letters
+      g.font = '600 12px Poppins, sans-serif';
+      const tw2 = g.measureText(label).width, cx = q[0] + 19;
+      g.fillStyle = 'rgba(255,255,255,' + (0.94 * routeA).toFixed(3) + ')';
+      g.beginPath(); g.rect(cx, q[1] - 11, tw2 + 14, 22); g.fill();
+      g.fillStyle = 'rgba(11,13,15,' + (0.92 * routeA).toFixed(3) + ')';
+      g.fillText(label, cx + 7, q[1] + 0.5);
     }
     if (ext < 0.5) {
       g.font = '500 11px Poppins, sans-serif'; g.fillStyle = 'rgba(' + INK + ',' + (0.5 * (1 - ext * 2) * routeA).toFixed(3) + ')';
