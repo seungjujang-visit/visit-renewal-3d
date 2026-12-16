@@ -61,7 +61,7 @@
   }
 
   function decor(){
-    if(page()==='privacy'||page()==='contact')return; // 문서·문의 화면: 히어로 장식·페이지 이동 없이
+    if(page()==='privacy'||page()==='contact'||page()==='coffeechat')return; // 문서·문의·커피챗 화면: 히어로 장식·페이지 이동 없이
     const i=idx(),[pv,nx]=prevNext();
     // 오른쪽 세로 목록
     document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}><span>${pad(k+1)}</span><span>${o[1]}</span><i></i></a>`).join('')}</nav>`);
