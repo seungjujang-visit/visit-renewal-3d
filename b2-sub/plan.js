@@ -2,7 +2,7 @@
   const PLAN='b2', HOME='../b2-walkthrough-360.html', HOME_M='../b2-walkthrough-360-mobile.html', LOGO='logo_white.png';
   // 상세페이지 → 워크스루의 어느 공간에서 들어왔는지 (돌아갈 공간)
   const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[2,'About'],contact:[7,'Contact'],coffeechat:[2,'About']};
-  const ORDER=[['business','Business','business.html'],['shop','Product','shop.html'],['tech','Tech','tech.html'],['store','Store','store.html'],['news','Newsroom','news.html'],['team','Team','team.html']];
+  const ORDER=[['business','About','business.html'],['shop','Service','shop.html'],['tech','Technology','tech.html'],['store','Store','store.html'],['news','Newsroom','news.html'],['team','Team','team.html']];
   const page=()=>document.body.dataset.page||'';
   const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
   const put=html=>document.currentScript.insertAdjacentHTML('beforebegin',html);
@@ -11,7 +11,7 @@
   const ARROW_L='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const ARROW_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  // 헤더: A안 모양 GNB (Main / Business / Shop / Newsroom / Team, KR | EN)
+  // 헤더: A안 모양 GNB (Main / About / Service / Newsroom / Team, KR | EN)
   VISIT.header=function(){
     const p=page(), shop=['shop','tech','store'].includes(p);
     put(`<header class="hdr" id="hdr">
@@ -19,12 +19,12 @@
     <a href="${home()}" class="logo" aria-label="VISIT 홈"><img src="img/${LOGO}" alt="VISIT"></a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="${home()}">Main</a>
-      <a href="business.html"${on(p==='business'||p==='reference')}>Business</a>
+      <a href="business.html"${on(p==='business'||p==='reference')}>About</a>
       <div class="dd">
-        <a href="shop.html"${onp(shop)} aria-haspopup="true">Product</a>
+        <a href="shop.html"${onp(shop)} aria-haspopup="true">Service</a>
         <div class="dd-menu">
           <a href="shop.html"${on(p==='shop')}>RoundPic</a>
-          <a href="tech.html"${on(p==='tech')}>Tech</a>
+          <a href="tech.html"${on(p==='tech')}>Technology</a>
           <a href="store.html"${on(p==='store')}>Store</a>
         </div>
       </div>
@@ -38,8 +38,8 @@
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
   <a href="${home()}">Main</a>
-  <a href="business.html"${on(p==='business')}>Business</a>
-  <div class="mgrp"><a href="shop.html"${onp(shop)}>Product</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Tech</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
+  <a href="business.html"${on(p==='business')}>About</a>
+  <div class="mgrp"><a href="shop.html"${onp(shop)}>Service</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Technology</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="team.html"${on(p==='team')}>Team</a>
   <a href="${home()}#7">Contact</a>
