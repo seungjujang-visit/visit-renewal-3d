@@ -1,7 +1,7 @@
 (function(){
   const PLAN='b2', HOME='../b2-walkthrough-360.html', HOME_M='../b2-walkthrough-360-mobile.html', LOGO='logo_white.png';
   // 상세페이지 → 워크스루의 어느 공간에서 들어왔는지 (돌아갈 공간)
-  const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[2,'About'],contact:[7,'Contact']};
+  const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[2,'About'],contact:[7,'Contact'],coffeechat:[2,'About']};
   const ORDER=[['business','Business','business.html'],['shop','Product','shop.html'],['tech','Tech','tech.html'],['store','Store','store.html'],['news','Newsroom','news.html'],['team','Team','team.html']];
   const page=()=>document.body.dataset.page||'';
   const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
