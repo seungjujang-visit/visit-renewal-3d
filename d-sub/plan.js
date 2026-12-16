@@ -68,7 +68,7 @@
     if(page()==='privacy'||page()==='contact'||page()==='coffeechat')return; // 문서·문의·커피챗 화면: 히어로 장식·페이지 이동 없이
     const i=idx(),[pv,nx]=prevNext();
     // 오른쪽 세로 목록
-    document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${GNB.map((g,k)=>`<a href="${g[1]}"${on(k===gi())}><span>${pad(k+1)}</span><span>${g[0]}</span><i></i></a>`+(g[0]==='Service'&&k===gi()?SUBS.map(u=>`<a class="sub${u[0]===page()?' on':''}" href="${u[2]}"><span></span><span>${u[1]}</span><i></i></a>`).join(''):'')).join('')}<a href="${home()}#7"><span>${pad(GN)}</span><span>Contact</span><i></i></a></nav>`);
+    document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${GNB.map((g,k)=>(g[0]==='Service'?`<div class="pacc${k===gi()?' open':''}"><div class="pacc-h"><a href="${g[1]}"${on(k===gi())}><span>${pad(k+1)}</span><span>${g[0]}</span><i></i></a><button type="button" class="pacc-t" aria-label="Service" aria-expanded="${k===gi()}"></button></div><div class="pacc-b"><div>${SUBS.map(u=>`<a class="sub${u[0]===page()?' on':''}" href="${u[2]}"><span></span><span>${u[1]}</span><i></i></a>`).join('')}</div></div></div>`:`<a href="${g[1]}"${on(k===gi())}><span>${pad(k+1)}</span><span>${g[0]}</span><i></i></a>`)).join('')}<a href="${home()}#7"><span>${pad(GN)}</span><span>Contact</span><i></i></a></nav>`);
     // 아래 이전 / 다음
     const ftr=document.querySelector('.ftr');
     if(ftr)ftr.insertAdjacentHTML('beforebegin',`<nav class="pnext" aria-label="이전 다음 페이지"><div class="wrap"><div class="cnt"><b>${i<0?'–':pad(gi()+1)}</b><span>/ ${pad(GN)}</span></div><div class="to"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><span>${nx[1]}</span><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div></div></nav>`);
@@ -193,6 +193,7 @@
     // 돌아가는 로고 띠: 같은 로고가 여러 번 읽히지 않게
     document.querySelectorAll('.marq .row img').forEach(im=>{im.alt='';});
     // 목차는 히어로 안에만 (본문 위를 따라다니며 가리지 않게)
+    document.querySelectorAll('.pacc-t').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',String(o));b.closest('.pacc').classList.toggle('open',o);}));
     const hero=document.querySelector('.phero'),pidx=document.querySelector('.pidx');
     if(hero&&pidx)hero.appendChild(pidx);
   }

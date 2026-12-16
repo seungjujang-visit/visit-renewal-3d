@@ -17,6 +17,16 @@ a{color:#ffffff;text-decoration:none}a:hover{color:#FFA2BE}
 a:focus-visible,button:focus-visible{outline:2px solid #ffffff;outline-offset:3px}
 button{font:inherit;color:inherit;cursor:pointer}
 .w-link:hover{color:#FFA2BE}
+.w-acc-t{position:relative;flex:none;width:48px;height:64px;padding:0;border:0;background:none;color:#979797}
+.w-acc-t::before,.w-acc-t::after{content:"";position:absolute;left:50%;top:50%;width:16px;height:2px;background:currentColor;transform:translate(-50%,-50%)}
+.w-acc-t::after{transform:translate(-50%,-50%) rotate(90deg);transition:transform .2s ease}
+.w-acc[data-open="true"] .w-acc-t::after{transform:translate(-50%,-50%) rotate(0deg)}
+.w-acc-t:hover{color:#ffffff}
+.w-acc-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .25s ease}
+.w-acc-b>div{display:flex;flex-direction:column;min-height:0;overflow:hidden;visibility:hidden;transition:visibility .25s}
+.w-acc[data-open="true"] .w-acc-b{grid-template-rows:1fr}
+.w-acc[data-open="true"] .w-acc-b>div{visibility:visible}
+@media (prefers-reduced-motion:reduce){.w-acc-b,.w-acc-b>div,.w-acc-t::after{transition:none}}
 .w-leaf{position:absolute;left:0;top:0;backface-visibility:hidden;pointer-events:none}
 .w-leaf a,.w-leaf button{pointer-events:auto}
 .w-flat{position:absolute;left:0;top:0;pointer-events:none}
@@ -229,7 +239,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 </x-dc>
 <script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#FF004D","options":["#FF004D","#FF5A1F","#FFFFFF"],"section":"브랜드"},"fov":{"editor":"range","default":1,"min":0.7,"max":1.4,"step":0.05,"section":"3D 공간"},"walk":{"editor":"range","default":1,"min":0.5,"max":2,"step":0.1,"section":"3D 공간"},"$preview":{"width":390,"height":844}}'>
 class Component extends DCLogic {
-  state = { scene: 0 };
+  state = { scene: 0, idxOpen: false };
   S = 2200; FLOOR = 420; CEIL = -680; FAR = 6800;
   ST = [
     { n: 'Main', g: [0, 0], lay: 0, view: 0, out: 1 },
@@ -854,6 +864,9 @@ class Component extends DCLogic {
       prevOff: sc > 0 ? 'false' : 'true', nextOff: sc < last ? 'false' : 'true',
       home: (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (!this.moved) this.go(0); },
       recenter: () => { if (!this.moved) this.go(Math.round(this.cur()), true); },
+      // INDEX: Service 하위 메뉴(RoundPic·Technology·Store) 펼치기/접기
+      idxOpen: this.state.idxOpen ? 'true' : 'false',
+      toggleIdx: () => { if (!this.moved) this.setState({ idxOpen: !this.state.idxOpen }); },
       copyMail: (ev) => {
         if (this.moved) return;
         const el = ev.currentTarget.querySelector('[data-copy-t]');
