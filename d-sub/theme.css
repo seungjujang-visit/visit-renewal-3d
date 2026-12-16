@@ -55,6 +55,7 @@ body.plan-ds{--bg:#F3F3F2;--s1:#fff;--s2:#F8F8F7;--s3:#ECECEB;--line:rgba(11,13,
 .plan-ds .pshot .shot{margin:0 auto}
 .plan-ds .sec .shot.pin{width:100%;max-width:430px;margin:0 auto clamp(24px,3vw,40px);background:none;box-shadow:none;border:0}
 .plan-ds .sec .media:has(>img[src*="roundpic_7"]){background:none;border:0;box-shadow:none;border-radius:0;overflow:visible}
+.plan-ds .btn .arr,.plan-ds .more>span{display:none}
 @media (max-width:860px){
   .plan-ds .phero{display:block;min-height:0;padding:calc(60px + env(safe-area-inset-top,0px) + 268px) 0 120px}
   .plan-ds .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:260px}
@@ -110,7 +111,7 @@ body.plan-ds::before{content:"";position:fixed;z-index:3;top:0;bottom:0;left:50%
 .plan-ds .gnb>a.on::before,.plan-ds .gnb .dd>a.on::before{content:"";width:5px;height:5px;background:#FF004D}
 .plan-ds .hdr .lang{display:none}
 .plan-ds .hcta{min-height:40px;padding:0 16px;border-radius:10px;font:500 14px/1 "Pretendard Variable",Pretendard,sans-serif;gap:8px}
-.plan-ds .hcta::after{content:"↗";font:400 14px Poppins,sans-serif}
+
 @media (max-width:900px){.plan-ds .hdr .wrap{width:calc(100% - 24px);padding:0 6px 0 16px}.plan-ds .hdr .burger{width:40px;height:40px}}
 /* 글자: 얇고 크게 */
 .plan-ds .h-xl,.plan-ds .h-lg,.plan-ds .phero h1,.plan-ds .quote{font-weight:600;letter-spacing:-.035em}

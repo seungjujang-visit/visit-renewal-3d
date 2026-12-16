@@ -80,7 +80,7 @@
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
     // 화면을 채우는 큰 글자: 페이지 이름
-    hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(i+1)}<small>/ ${pad(ORDER.length)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}<small>→</small></b><span>다음 페이지</span></a></div></div></div>`);
+    hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(i+1)}<small>/ ${pad(ORDER.length)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}</b><span>다음 페이지</span></a></div></div></div>`);
     // 히어로 오른쪽: D안 메인과 같은 건물 모형. 들어온 방이 켜져 있고, 누르면 그 방으로 돌아갑니다.
     const cv=document.createElement('canvas');cv.className='room';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const cx=cv.getContext('2d');let W=0,H=0,mx=.5,sx=.5;
