@@ -215,6 +215,12 @@ a.card:hover{background:none;border-color:#FF004D}
 .plan-b2 .steps{margin-top:0}
 .plan-b2 .years button{border-radius:10px}
 
+/* INDEX: Service 아래 항목(헤더의 펼침 메뉴와 같은 구성) */
+.pidx a.sub{min-height:36px;font-size:15px;color:rgba(255,255,255,.72);border-top-color:rgba(255,255,255,.1)}
+.pidx a.sub span:first-child{width:1.25em}
+.pidx a.sub.on{color:#FF004D}
+.pidx a.sub:hover{color:#FFA2BE}
+
 /* ===== 개인정보 처리방침: 히어로 없는 문서 화면 (visitinc.kr/privacyPolicy 와 같은 구성) ===== */
 body[data-page="privacy"] .phero{min-height:0!important;display:block!important;text-align:left!important;background:none!important;padding:calc(60px + env(safe-area-inset-top,0px) + clamp(40px,5vw,56px)) 0 0!important}
 body[data-page="privacy"] .phero::before,body[data-page="privacy"] .phero::after{display:none!important}

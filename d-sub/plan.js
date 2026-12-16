@@ -48,14 +48,18 @@
 
   const idx=()=>{const k=page()==='reference'?'business':page();return ORDER.findIndex(o=>o[0]===k);};
   const pad=n=>String(n).padStart(2,'0');
+  // 헤더 메뉴와 같은 묶음: [이름, 주소, 속한 페이지]
+  const GNB=[['About','business.html',['business','reference']],['Service','shop.html',['shop','tech','store']],['Newsroom','news.html',['news']],['Team','team.html',['team']]];
+  const SUBS=[['shop','RoundPic','shop.html'],['tech','Technology','tech.html'],['store','Store','store.html']];
+  const gof=k=>GNB.findIndex(g=>g[2].includes(k)), gi=()=>gof(page()), gno=k=>gof(ORDER[k][0])+1, GN=GNB.length+1;
   const prevNext=()=>{const i=idx(),n=ORDER.length;return i<0?[null,ORDER[0]]:[i>0?ORDER[i-1]:null,ORDER[(i+1)%n]];};
 
   function bar(label){
     const i=idx(),[pv,nx]=prevNext();
     document.body.insertAdjacentHTML('beforeend',`<nav class="pbar" aria-label="${label}">
-  <div class="cnt" aria-label="현재 페이지"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div>
+  <div class="cnt" aria-label="현재 페이지"><b>${i<0?'–':pad(gi()+1)}</b><span>/ ${pad(GN)}</span></div>
   ${PLAN==='d'?'<span class="t">전시 안내도</span>':''}
-  <div class="tabs">${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(k+1)}</b><span>${o[1]}</span></a>`).join('')}</div>
+  <div class="tabs">${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}${k===i?' aria-current="page"':''} aria-label="${o[1]}"><b>${pad(gno(k))}</b><span>${o[1]}</span></a>`).join('')}</div>
   <div class="arr"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div>
 </nav>`);
   }
@@ -64,12 +68,12 @@
     if(page()==='privacy'||page()==='contact'||page()==='coffeechat')return; // 문서·문의·커피챗 화면: 히어로 장식·페이지 이동 없이
     const i=idx(),[pv,nx]=prevNext();
     // 오른쪽 세로 목록
-    document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${ORDER.map((o,k)=>`<a href="${o[2]}"${on(k===i)}><span>${pad(k+1)}</span><span>${o[1]}</span><i></i></a>`).join('')}</nav>`);
+    document.body.insertAdjacentHTML('beforeend',`<nav class="pidx" aria-label="페이지 이동"><a href="${home()}"><span>00</span><span>Main</span><i></i></a>${GNB.map((g,k)=>`<a href="${g[1]}"${on(k===gi())}><span>${pad(k+1)}</span><span>${g[0]}</span><i></i></a>`+(g[0]==='Service'&&k===gi()?SUBS.map(u=>`<a class="sub${u[0]===page()?' on':''}" href="${u[2]}"><span></span><span>${u[1]}</span><i></i></a>`).join(''):'')).join('')}<a href="${home()}#7"><span>${pad(GN)}</span><span>Contact</span><i></i></a></nav>`);
     // 아래 이전 / 다음
     const ftr=document.querySelector('.ftr');
-    if(ftr)ftr.insertAdjacentHTML('beforebegin',`<nav class="pnext" aria-label="이전 다음 페이지"><div class="wrap"><div class="cnt"><b>${i<0?'–':pad(i+1)}</b><span>/ ${pad(ORDER.length)}</span></div><div class="to"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><span>${nx[1]}</span><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div></div></nav>`);
+    if(ftr)ftr.insertAdjacentHTML('beforebegin',`<nav class="pnext" aria-label="이전 다음 페이지"><div class="wrap"><div class="cnt"><b>${i<0?'–':pad(gi()+1)}</b><span>/ ${pad(GN)}</span></div><div class="to"><a href="${pv?pv[2]:home()}" aria-label="이전: ${pv?pv[1]:'Main'}">${ARROW_L}</a><span>${nx[1]}</span><a class="next" href="${nx[2]}" aria-label="다음: ${nx[1]}">${ARROW_R}</a></div></div></nav>`);
     const hero=document.querySelector('.phero'); if(!hero)return;
-    if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(i+1)}</span>`);
+    if(i>=0)hero.insertAdjacentHTML('beforeend',`<span class="pno" aria-hidden="true">${pad(gi()+1)}</span>`);
     // 히어로 안의 제품 이미지는 히어로 아래 구역으로 내려서 방·문 표지와 겹치지 않게
     const shot=hero.querySelector('.shot,.shero');
     // 제품 사진(.media)은 혼자 띄우지 않고 바로 다음 구역의 소개 문단 옆에 둔다. 영상·배너는 히어로 아래 한 구역으로.
@@ -81,7 +85,7 @@
     const room=ROOM[page()];
     const wrap=hero.querySelector('.wrap');
     // 화면을 채우는 큰 글자: 페이지 이름
-    hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(i+1)}<small>/ ${pad(ORDER.length)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}</b><span>다음 페이지</span></a></div></div></div>`);
+    hero.insertAdjacentHTML('beforeend',`<div class="pmeta"><div class="wrap"><div><b>${room?pad(room[0]):'–'}</b><span>${room?room[1]+' 공간에서 들어옴':'Main'}</span></div><div><b>${i<0?'–':pad(gi()+1)}<small>/ ${pad(GN)}</small></b><span>${i<0?'VISIT':ORDER[i][1]}</span></div><div><b>${pad(document.querySelectorAll('main>section').length)}</b><span>이 페이지의 구역</span></div><div><a href="${nx[2]}"><b>${nx[1]}</b><span>다음 페이지</span></a></div></div></div>`);
     // 히어로 오른쪽: D안 메인과 같은 건물 모형. 들어온 방이 켜져 있고, 누르면 그 방으로 돌아갑니다.
     const cv=document.createElement('canvas');cv.className='room';cv.setAttribute('aria-hidden','true');hero.prepend(cv);
     const cx=cv.getContext('2d');let W=0,H=0,mx=.5,sx=.5;
