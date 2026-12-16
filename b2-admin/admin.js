@@ -298,7 +298,8 @@
     if(!policy.ready)return `<div class="head"><div><h1>개인정보 처리방침</h1></div></div><div class="card"><p class="empty">본문을 불러오는 중입니다.</p></div>`;
     const u=ui.privacy,cur=polCur(),old=policy.versions.filter(v=>!v.current);
     return `<div class="head"><div><h1>개인정보 처리방침</h1><p>홈페이지 하단의 개인정보 처리방침 페이지 본문입니다. 내용이 바뀌면 새 버전으로 등록해 이전 내용을 남겨 두세요.</p></div>
-      <div class="acts"><button type="button" class="btn" data-act="pol-pv">화면 미리보기</button><button type="button" class="btn" data-act="pol-save">현재 버전에 저장</button><button type="button" class="btn pri" data-act="pol-new">새 버전으로 등록</button></div></div>
+      <div class="acts"><button type="button" class="btn" data-act="pol-pv">화면 미리보기</button><button type="button" class="btn" data-act="pol-save">현재 버전에 저장</button><button type="button" class="btn pri" data-act="pol-new">새 버전으로 등록</button></div>
+      <p class="acthint"><b>현재 버전에 저장</b>은 시행 중인 내용을 그 자리에서 고치고, <b>새 버전으로 등록</b>은 지금 내용을 이전 버전으로 남긴 뒤 새 시행본으로 올립니다.</p></div>
     ${policy.failed?'<p class="notice" role="alert">시안의 처리방침 본문을 불러오지 못했습니다. 빈 상태에서 시작합니다.</p>':''}
     <div class="pol"><div class="card pad">
         <div class="row"><label for="pol-lead">첫 안내문</label><textarea class="field" id="pol-lead" style="min-height:96px">${esc(u.lead)}</textarea></div>
@@ -306,26 +307,73 @@
           <p class="hint" id="pol-h">줄 맨 앞에 <code>## </code>은 큰 제목, <code>### </code>은 작은 제목, <code>- </code>은 글머리표입니다. 두 칸 띄운 <code>- </code>은 들여쓴 항목이고, 그 밖의 줄은 일반 문단입니다.</p></div>
         <p class="state" aria-live="polite" id="pol-state">${u.dirty?'저장하지 않은 수정이 있습니다.':'저장된 내용과 같습니다.'}</p>
       </div>
-      <div class="card pad"><h2 class="h2">버전</h2>
-        <ul class="vlist"><li><span><b>${esc(cur.date||'시행일자 없음')}</b><small>${esc(cur.note||'')}</small></span><span class="chip on">시행 중</span></li>
-        ${old.map(v=>`<li><span><b>${esc(v.date)}</b><small>${esc(v.note||'')}</small></span><span class="chip">이전</span>
-          <span class="lact"><button type="button" class="btn sm" data-act="pol-load" data-id="${v.id}">불러오기<span class="sr">: ${esc(v.date)} 버전</span></button><button type="button" class="btn sm danger" data-act="pol-del" data-id="${v.id}">삭제<span class="sr">: ${esc(v.date)} 버전</span></button></span></li>`).join('')}</ul>
-        ${old.length?'':'<p class="hint" style="margin-top:12px">이전 버전이 없습니다. 새 버전으로 등록하면 지금 시행 중인 내용이 이전 버전으로 남습니다.</p>'}
+      <div class="card pad"><h2 class="h2">버전 기록</h2>
+        <ul class="vlist">${policy.versions.map(v=>{const st=v.base?polStat(polOps(v.base,v)):null;return `<li><span><b>${esc(v.date||'시행일자 없음')}</b><small>${esc(v.note||'')}</small>${st?`<small class="vstat">추가 ${st.add}줄 · 삭제 ${st.del}줄 · ${esc(v.base.date)} 대비</small>`:''}</span><span class="chip${v.current?' on':''}">${v.current?'시행 중':'이전'}</span>
+          ${v.base||!v.current?`<span class="lact">${v.base?`<button type="button" class="btn sm" data-act="pol-diff" data-id="${v.id}">변경 내용 보기<span class="sr">: ${esc(v.date)} 버전</span></button>`:''}${v.current?'':`<button type="button" class="btn sm" data-act="pol-load" data-id="${v.id}">불러오기<span class="sr">: ${esc(v.date)} 버전</span></button><button type="button" class="btn sm danger" data-act="pol-del" data-id="${v.id}">삭제<span class="sr">: ${esc(v.date)} 버전</span></button>`}</span>`:''}</li>`;}).join('')}</ul>
+        ${old.length?'':'<p class="hint" style="margin-top:12px">이전 버전이 없습니다. 새 버전으로 등록하면 지금 시행 중인 내용이 이전 버전으로 남고, 무엇이 바뀌었는지 함께 기록됩니다.</p>'}
       </div></div>`;
   }
+  // --- 버전 비교: 줄 단위로 이전 시행본과 달라진 곳을 찾는다 (규칙 계산, AI 아님) ---
+  const polDoc=v=>['첫 안내문: '+(v.lead||'').trim()].concat((v.text||'').split('\n').map(l=>l.replace(/\s+$/,'')).filter(l=>l.trim()));
+  function polOps(a,b){
+    a=polDoc(a);b=polDoc(b);
+    const n=a.length,m=b.length,dp=Array.from({length:n+1},()=>new Uint16Array(m+1));
+    for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)dp[i][j]=a[i]===b[j]?dp[i+1][j+1]+1:Math.max(dp[i+1][j],dp[i][j+1]);
+    const out=[];let i=0,j=0;
+    while(i<n&&j<m){if(a[i]===b[j]){out.push(['=',a[i]]);i++;j++;}else if(dp[i+1][j]>=dp[i][j+1])out.push(['-',a[i++]]);else out.push(['+',b[j++]]);}
+    while(i<n)out.push(['-',a[i++]]);while(j<m)out.push(['+',b[j++]]);
+    return out;
+  }
+  const polStat=ops=>({add:ops.filter(o=>o[0]==='+').length,del:ops.filter(o=>o[0]==='-').length});
+  // 변경 요약 초안: "2번 항목 1줄 수정" 식으로 항목별로 센다
+  function polSummary(ops){
+    const secs=[],by={};let sec='첫 안내문',d=0,a=0;
+    const flush=()=>{if(!d&&!a)return;if(!by[sec]){by[sec]={mod:0,add:0,del:0};secs.push(sec);}const k=Math.min(d,a);by[sec].mod+=k;by[sec].add+=a-k;by[sec].del+=d-k;d=0;a=0;};
+    ops.forEach(o=>{
+      const h=o[1].match(/^## (\d+)\./),isLead=o[1].indexOf('첫 안내문: ')===0;
+      if(o[0]==='='){flush();if(h)sec=h[1]+'번 항목';else if(!isLead&&sec==='첫 안내문')sec='본문';return;}
+      if(h){if(sec!==h[1]+'번 항목'){flush();sec=h[1]+'번 항목';}}
+      else if(!isLead&&sec==='첫 안내문'){flush();sec='본문';}
+      if(o[0]==='-')d++;else a++;
+    });flush();
+    return secs.map(k=>{const v=by[k],p=[];if(v.mod)p.push(v.mod+'줄 수정');if(v.add)p.push(v.add+'줄 추가');if(v.del)p.push(v.del+'줄 삭제');return k+' '+p.join('·');}).join(', ');
+  }
+  function diffHtml(ops){
+    const show=new Set();
+    ops.forEach((o,k)=>{if(o[0]!=='='){show.add(k);if(k>0)show.add(k-1);if(k<ops.length-1)show.add(k+1);}});
+    let h='',last=-1;
+    ops.forEach((o,k)=>{
+      if(!show.has(k))return;
+      if(last>=0&&k>last+1)h+='<li class="skip" aria-hidden="true">⋯</li>';
+      last=k;
+      h+=o[0]==='='?`<li class="same"><span>${esc(o[1])}</span></li>`:`<li class="${o[0]==='+'?'add':'del'}"><b>${o[0]==='+'?'추가':'삭제'}</b><span>${esc(o[1])}</span></li>`;
+    });
+    return h?`<ul class="diff">${h}</ul>`:'<p class="hint">달라진 곳이 없습니다.</p>';
+  }
   function polNew(){
+    const cur=polCur(),draft={lead:ui.privacy.lead,text:ui.privacy.text};
+    if(!draft.text.trim()){toast('본문이 비어 있어 등록할 수 없습니다.');return;}
+    const ops=polOps(cur,draft),st=polStat(ops);
+    if(!st.add&&!st.del){toast('시행 중인 내용과 달라진 곳이 없어 새 버전으로 등록할 수 없습니다.');return;}
     openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">새 버전으로 등록</h2></div><div class="db">
       <p style="margin:0;font-size:14px;color:var(--t2)">지금 편집 창의 내용이 새 시행본이 되고, 시행 중이던 내용은 이전 버전으로 남습니다.</p>
       ${row('date','시행일자',inp('date',today(),{req:1,ph:'2026.12.16',hint:1}),{req:1,hint:'예) 2026.12.16'})}
-      ${row('note','변경 요약',inp('note','',{ph:'예) 보유기간 변경'}))}
+      ${row('note','변경 요약',inp('note',polSummary(ops),{hint:1}),{hint:'달라진 곳을 세어 자동으로 채운 초안입니다. 읽어 보고 고쳐 주세요. 실제 구현에서는 이 칸을 AI가 문장으로 요약해 채웁니다.'})}
+      <div class="row"><span class="lb">${esc(cur.date||'이전')} 시행본과 달라진 곳 · 추가 ${st.add}줄, 삭제 ${st.del}줄</span>${diffHtml(ops)}</div>
     </div><div class="df"><button type="button" class="btn" data-close>취소</button><button type="submit" class="btn pri">등록</button></div></form>`,f=>{
       if(!check(f,[['date','시행일자를 2026.12.16 형식으로 입력해 주세요.',v=>/^\d{4}\.\d{2}\.\d{2}$/.test(v)]]))return false;
-      if(!ui.privacy.text.trim()){toast('본문이 비어 있어 등록할 수 없습니다.');return false;}
-      polCur().current=false;
-      policy.versions.unshift({id:++uid,date:f.date.value.trim(),note:f.note.value.trim(),lead:ui.privacy.lead,text:ui.privacy.text,current:true});
+      cur.current=false;
+      policy.versions.unshift({id:++uid,date:f.date.value.trim(),note:f.note.value.trim(),lead:draft.lead,text:draft.text,current:true,base:{date:cur.date,lead:cur.lead,text:cur.text}});
       policy.versions.sort((a,b)=>(b.current-a.current)||b.date.localeCompare(a.date));
       ui.privacy.dirty=false;render();toast('새 버전을 등록했습니다.',['privacy','privacy']);
     });
+  }
+  function polDiff(v){
+    const ops=polOps(v.base,v),st=polStat(ops);
+    openDlg(`<form novalidate><div class="dh"><h2 id="dlg-t">${esc(v.date)} 시행본에서 바뀐 내용</h2><span class="chip${v.current?' on':''}">${v.current?'시행 중':'이전'}</span></div><div class="db">
+      <dl class="info"><dt>비교 대상</dt><dd>${esc(v.base.date||'이전')} 시행본</dd><dt>변경 요약</dt><dd>${esc(v.note||'없음')}</dd><dt>달라진 줄</dt><dd>추가 ${st.add}줄, 삭제 ${st.del}줄</dd></dl>
+      ${diffHtml(ops)}
+    </div><div class="df"><button type="button" class="btn pri" data-close>닫기</button></div></form>`,()=>{});
   }
 
   // ---------- 화면 미리보기: 같은 저장소의 시안 페이지를 띄우고 어드민 내용을 그 위에 반영 ----------
@@ -470,6 +518,7 @@
       const c=polCur();c.lead=ui.privacy.lead;c.text=ui.privacy.text;ui.privacy.dirty=false;render();toast('현재 버전에 저장했습니다.',['privacy','privacy']);
     }
     else if(a==='pol-new')polNew();
+    else if(a==='pol-diff')polDiff(byId(policy.versions,id));
     else if(a==='pol-load'){const v=byId(policy.versions,id);ui.privacy={lead:v.lead,text:v.text,dirty:true};render();toast(v.date+' 버전을 편집 창에 불러왔습니다. 저장해야 반영됩니다.');}
     else if(a==='pol-del'){const v=byId(policy.versions,id);confirmDel(v.date+' 시행 버전',()=>{policy.versions.splice(policy.versions.indexOf(v),1);render();toast('이전 버전을 삭제했습니다.');});}
   });
