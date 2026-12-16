@@ -564,22 +564,25 @@ class Component extends DCLogic {
     }
 
     // position marker
-    const mk = S(me[0], me[1], 2);
-    g.beginPath(); g.arc(mk[0], mk[1], 7, 0, 6.2832); g.fillStyle = 'rgba(' + AC + ',' + routeA.toFixed(3) + ')'; g.fill();
-    g.lineWidth = 2; g.strokeStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.stroke();
+    // the marker is a small target lying on the floor: white plate, thin ring, solid centre.
+    // The plate ends the route line cleanly at the ring instead of letting it run into the dot.
+    const disc = (rad) => { g.beginPath(); for (let k = 0; k < 36; k++) { const an = k / 36 * 6.2832, q = S(me[0] + Math.cos(an) * rad, me[1] + Math.sin(an) * rad, 1); if (k) g.lineTo(q[0], q[1]); else g.moveTo(q[0], q[1]); } g.closePath(); };
+    g.lineJoin = 'round';
+    disc(0.24); g.fillStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.fill();
+    g.lineWidth = 2; g.strokeStyle = 'rgba(' + AC + ',' + routeA.toFixed(3) + ')'; g.stroke();
+    disc(0.115); g.fillStyle = 'rgba(' + AC + ',' + routeA.toFixed(3) + ')'; g.fill();
 
     // ---------- hotspots: a plus on every room you can step into ----------
     const sc = Math.round(u);
     g.textBaseline = 'middle'; g.textAlign = 'left';
+    let onTag = null;
     for (let i = 0; i < this.ROOMS.length; i++) {
       const st = this.STOPS[i], on = i === sc, q = S(st[0], st[1], WH * 0.5 + 30 * ext);
       const label = '0' + (i + 1) + '  ' + this.ROOMS[i].n.toUpperCase();
       if (on) {
         g.font = '600 12px Poppins, sans-serif';
         const tw = g.measureText(label).width, lx = q[0] + 16, ly = q[1] - 22 - 8 * ext;
-        g.fillStyle = 'rgba(11,13,15,' + routeA.toFixed(3) + ')';
-        g.beginPath(); g.rect(lx - 8, ly - 12, tw + 16, 24); g.fill();
-        g.fillStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.fillText(label, lx, ly);
+        onTag = [label, lx, ly, tw];
         continue;
       }
       g.beginPath(); g.arc(q[0], q[1], 21, 0, 6.2832); g.fillStyle = 'rgba(11,13,15,' + (0.08 * routeA).toFixed(3) + ')'; g.fill();
@@ -593,6 +596,12 @@ class Component extends DCLogic {
       g.beginPath(); g.rect(cx, q[1] - 11, tw2 + 14, 22); g.fill();
       g.fillStyle = 'rgba(11,13,15,' + (0.92 * routeA).toFixed(3) + ')';
       g.fillText(label, cx + 7, q[1] + 0.5);
+    }
+    if (onTag) { // the current room's tag goes on top of the others
+      g.font = '600 12px Poppins, sans-serif';
+      g.fillStyle = 'rgba(11,13,15,' + routeA.toFixed(3) + ')';
+      g.beginPath(); g.rect(onTag[1] - 8, onTag[2] - 12, onTag[3] + 16, 24); g.fill();
+      g.fillStyle = 'rgba(255,255,255,' + routeA.toFixed(3) + ')'; g.fillText(onTag[0], onTag[1], onTag[2]);
     }
     if (ext < 0.5) {
       g.font = '500 11px Poppins, sans-serif'; g.fillStyle = 'rgba(' + INK + ',' + (0.5 * (1 - ext * 2) * routeA).toFixed(3) + ')';

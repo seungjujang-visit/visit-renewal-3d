@@ -77,8 +77,8 @@ document.documentElement.classList.add('js');
       <div><dt>싱가폴 법인</dt><dd>1 Raffles Place, #20-02 One Raffles Place, Singapore<span>(048616)</span></dd></div>
     </dl>
     <div class="etc rv">
-      <a href="${IR}" target="_blank" rel="noopener"><span class="ic"><img src="img/doc_icon.png" alt=""></span><span><b>회사 소개서</b><small>다운로드하기</small></span></a>
-      <a href="${CONTACT}"><span class="ic"><img src="img/qa_icon.png" alt=""></span><span><b>1:1 문의하기</b><small>제휴 문의하기</small></span></a>
+      <a href="${IR}" target="_blank" rel="noopener"><span class="ic"><img src="img/doc_icon.svg" alt=""></span><span><b>회사 소개서</b><small>다운로드하기</small></span></a>
+      <a href="${CONTACT}"><span class="ic"><img src="img/qa_icon.svg" alt=""></span><span><b>1:1 문의하기</b><small>제휴 문의하기</small></span></a>
     </div>
   </div>
 </section>`);
