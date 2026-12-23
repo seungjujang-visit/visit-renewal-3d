@@ -288,9 +288,9 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
 .pdoor svg{display:none}
 .pdoor:hover{background:rgba(60,66,74,.9);color:#fff}
 /* 작은 도면: 메인으로 돌아가 도면 전체를 봄 */
-.pmini{position:absolute;z-index:2;right:clamp(20px,5vw,72px);bottom:36px;display:flex;flex-direction:column;gap:10px;width:168px;padding:14px 14px 11px;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(0,6,12,.74);color:#fff;transition:border-color .15s ease}
-.pmini canvas{display:block;width:100%;height:124px}
-.pmini span{font-size:14px;line-height:20px;text-align:center}
+.pmini{position:absolute;z-index:2;right:clamp(20px,5vw,72px);bottom:36px;display:flex;align-items:center;justify-content:center;gap:8px;width:124px;height:48px;padding:0 6px;box-sizing:border-box;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(0,6,12,.74);color:#fff;transition:border-color .15s ease}
+.pmini canvas{flex:none;display:block;width:38px;height:34px}
+.pmini span{font-family:Poppins,sans-serif;font-weight:500;font-size:14px;line-height:20px;white-space:nowrap}
 .pmini:hover{border-color:#fff}
 /* 히어로 바로 아래 구역에는 안내선 장식을 겹치지 않음 */
 .plan-ds main>.phero+section{border-top:0}

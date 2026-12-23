@@ -148,7 +148,7 @@
     addEventListener('resize',()=>{size();sx=mx;sy=my;draw();});
     hero.addEventListener('pointermove',e=>{if(e.pointerType==='touch')return;const r=hero.getBoundingClientRect();mx=(e.clientX-r.left)/r.width;my=(e.clientY-r.top)/r.height;kick();});
     // 작은 도면: 이 상세가 속한 방. 누르면 메인의 도면으로
-    if(room){hero.insertAdjacentHTML('beforeend',`<a class="pmini" href="${home()}"><canvas aria-hidden="true"></canvas><span>도면 보기</span></a>`);
+    if(room){hero.insertAdjacentHTML('beforeend',`<a class="pmini" href="${home()}"><canvas aria-hidden="true"></canvas><span>Top view</span></a>`);
       const mc=hero.querySelector('.pmini canvas'),dm=()=>PlanView.mini(mc,room[0]-1,0);dm();addEventListener('resize',dm);}
     // 헤더 글자색: 어두운 히어로 위에 있는 동안만 밝게
     const dk=()=>document.body.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>48);dk();addEventListener('scroll',dk,{passive:true});addEventListener('resize',dk);

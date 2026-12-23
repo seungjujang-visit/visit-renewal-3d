@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <title>VISIT — 도면에서 걸어 들어가는 360 공간</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><script>if(matchMedia('(max-width:860px)').matches)location.replace('mobile.html'+location.search+location.hash);</script>
-<script src="./plan-view.js?v=47d098eb"></script>
+<script src="./plan-view.js?v=49ff3111"></script>
 <script src="./dc-lite.js?v=8d7e279e"></script>
-<script src="./i18n.js?v=cd908e4e" defer></script>
+<script src="./i18n.js?v=e1a48ce0" defer></script>
 </head>
 <body>
 <x-dc>
@@ -64,12 +64,12 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 .pl-tag b{font-weight:500;font-size:12px;color:#5B6066;transition:color .15s ease}
 .pl-tag[data-on="1"],.pl-tag:hover,.pl-tag:focus-visible{background:#0B0D0F;color:#fff}
 .pl-tag[data-on="1"] b,.pl-tag:hover b,.pl-tag:focus-visible b{color:#B9BDC2}
+/* 높이는 화살표 버튼(48px)과 같음. 휴대폰 폭은 화살표 두 개를 합친 폭(106px) */
 /* 작은 도면: 360 공간에서 지금 위치와 바라보는 방향 */
-.pl-mini{position:absolute;z-index:4;right:calc(clamp(20px,5vw,72px) + 120px);bottom:32px;display:flex;flex-direction:column;gap:10px;width:168px;padding:14px 14px 11px;box-sizing:border-box;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(0,6,12,.74);color:#fff;text-align:left;transition:opacity .25s ease,visibility .25s ease,border-color .15s ease}
-.pl-mini canvas{display:block;width:100%;height:124px}
-.pl-mini span{font-size:14px;line-height:20px;text-align:center}
+.pl-mini{position:absolute;z-index:4;right:calc(clamp(20px,5vw,72px) + 116px);bottom:32px;display:flex;align-items:center;justify-content:center;gap:8px;width:124px;height:48px;padding:0 6px;box-sizing:border-box;border:1px solid rgba(255,255,255,.32);border-radius:10px;background:rgba(0,6,12,.74);color:#fff;text-align:left;transition:opacity .25s ease,visibility .25s ease,border-color .15s ease,background-color .35s ease,color .35s ease,filter .15s ease,transform .15s ease}
+.pl-mini canvas{flex:none;display:block;width:38px;height:34px}
+.pl-mini span{font-family:Poppins,sans-serif;font-weight:500;font-size:14px;line-height:20px;white-space:nowrap}
 .pl-mini:hover{border-color:#fff}
-@media (max-height:800px){.pl-mini{width:132px;padding:10px 10px 8px;gap:6px}.pl-mini canvas{height:96px}}
 [data-walk-root] footer [data-recenter]{position:absolute;right:clamp(20px,5vw,72px);bottom:92px}
 /* 글자와 버튼 색은 도면이 어두워지는 순간 한 번만 바뀜 */
 [data-hud] section[data-st="0"] *,header img,header button,header a,footer span,footer p{transition:color .35s ease,background-color .35s ease,filter .35s ease,opacity .35s ease}
@@ -79,7 +79,12 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="plan"]{cursor:default}
 [data-mode="plan"] .pl-only{display:block}
 [data-mode="plan"] .walk-only{display:none}
-[data-mode="plan"] .pl-mini,[data-mode="plan"] [data-prev],[data-mode="plan"] [data-recenter]{opacity:0!important;visibility:hidden!important}
+[data-mode="plan"] .pl-mini{background:rgba(255,255,255,.94);border-color:rgba(11,13,15,.22);color:#0B0D0F}
+[data-walk-root][data-mode="plan"] .pl-mini{right:calc(clamp(20px,5vw,72px) + 58px)}
+/* 호버: 흰 CTA 버튼(.w-cta-l)과 같게 바탕만 살짝 어둡게 */
+[data-mode="plan"] .pl-mini:hover{border-color:rgba(11,13,15,.22);filter:brightness(.9)}
+.pl-mini:active{transform:scale(.97)}
+[data-mode="plan"] [data-prev],[data-mode="plan"] [data-recenter]{opacity:0!important;visibility:hidden!important}
 [data-mode="plan"] header img{filter:invert(1) hue-rotate(180deg)}
 [data-mode="plan"] header button[data-rail-i],[data-mode="plan"] header a{color:#5B6066!important}
 [data-mode="plan"] header button[data-rail-i]:hover,[data-mode="plan"] header a:hover,[data-mode="plan"] header a[aria-current]{color:#0B0D0F!important}
@@ -103,10 +108,11 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-walk-m][data-mode="plan"] section[data-st="0"]{translate:0 -205px}
 [data-walk-m] .pl-tag{min-height:32px;padding:0 9px;gap:6px;font-size:12px;border-radius:8px}
 [data-walk-m] .pl-tag b{font-size:11px}
-[data-walk-m] .pl-mini{right:20px;bottom:84px;width:72px;padding:7px 7px 5px;gap:3px}
-[data-walk-m] .pl-mini canvas{height:50px}
-[data-walk-m] .pl-mini span{font-size:12px;line-height:16px;white-space:nowrap}
-[data-walk-m] [data-recenter]{bottom:174px!important}
+[data-walk-m] .pl-mini{right:20px;bottom:82px;width:106px;gap:5px}
+[data-walk-m] .pl-mini canvas{width:32px;height:32px}
+@media (max-height:700px){[data-walk-m] .pl-mini{width:98px;bottom:80px;gap:3px;padding:0 3px}}
+[data-walk-m] .pl-mini span{font-size:12px;line-height:16px}
+[data-walk-m] [data-recenter]{bottom:140px!important}
 /* 언어 표시: 번역 스크립트가 처음 색을 고정하므로 화면에 맞춰 다시 지정 */
 [data-mode="walk"] header a[data-vl="on"]{color:#fff!important}
 [data-mode="walk"] header a[data-vl="off"]{color:#979797!important}
@@ -226,7 +232,7 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
   <div data-hud style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(0.77); pointer-events: none">
     <section data-st="0" class="w-flat" style="width: 680px; display: flex; flex-direction: column; gap: 26px; transform: translate(-480px, -40px) translate(-50%, -50%)">
       <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.4; color: {{accent}}">Indoor · Outdoor · 360°</p>
-      <h1 style="margin: 0; font-size: 82px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
+      <h1 style="margin: 0; font-size: 72px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
       <p style="margin: 0; max-width: 560px; font-size: 25px; line-height: 1.55; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
       <div style="display: flex; gap: 14px"><a class="w-cta w-cta-l" href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 72px; padding: 0 38px; border-radius: 10px; background: #ffffff; color: #212324; font-weight: 700; font-size: 25px"><span style="color: #D6003F">360VR</span> 서비스 보러가기<span class="w-sr"> (새 창에서 열림)</span></a><button type="button" class="w-cta pl-enter" onClick="{{ enter }}" style="border: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 72px; padding: 0 38px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 25px">360 공간 걷기</button></div>
     </section>
@@ -319,8 +325,8 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
   <!-- 도면의 방 이름표: 누르면 그 공간으로 들어감 -->
   <div data-tags style="display: none"><button type="button" class="pl-tag" data-tag="0" onClick="{{ go0 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>01</b>Main</button><button type="button" class="pl-tag" data-tag="1" onClick="{{ go1 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>02</b>About</button><button type="button" class="pl-tag" data-tag="2" onClick="{{ go2 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>03</b>Service</button><button type="button" class="pl-tag" data-tag="3" onClick="{{ go3 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}">Technology</button><button type="button" class="pl-tag" data-tag="4" onClick="{{ go4 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>04</b>Growth</button><button type="button" class="pl-tag" data-tag="5" onClick="{{ go5 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>05</b>Newsroom</button><button type="button" class="pl-tag" data-tag="6" onClick="{{ go6 }}" onFocus="{{ tagFocus }}" onBlur="{{ tagBlur }}"><b>06</b>Contact</button></div>
 
-  <!-- 작은 도면: 지금 있는 방과 바라보는 방향 -->
-  <button type="button" class="pl-mini" onClick="{{ toPlan }}"><canvas data-stage="mini" aria-hidden="true"></canvas><span>도면 보기</span></button>
+  <!-- 작은 지도: 두 화면에 모두 뜨고, 누르면 반대쪽 화면으로 (360 공간 ↔ 탑뷰) -->
+  <button type="button" class="pl-mini" onClick="{{ miniGo }}"><canvas data-stage="mini" aria-hidden="true"></canvas><span class="walk-only">Top view</span><span class="pl-only">360 view</span></button>
 
 
 </div>
@@ -1014,9 +1020,13 @@ class Component extends Walk {
     if (this.pTo === 1 && k < 0.7 && !this.reduce) { this.intro = 1; this.ti = null; }
     if (vis > 0 || fresh) super.frame(t);
     this.scn.style.display = vis > 0 ? '' : 'none';
+    // 오른쪽 아래 작은 그림: 360 공간에서는 지도, 탑뷰에서는 도는 360 구
+    if (this.mcv) {
+      if (mode === 'plan') P.orb(this.mcv, this.reduce ? 12 : (now * 0.012) % 360);
+      else P.mini(this.mcv, this.u, this.lookY + (this.turnT != null ? this.turnDeg() : 0));
+    }
     if (k >= 1) {
       this.pcv.style.display = 'none'; this.tagBox.style.display = 'none';
-      if (this.mcv) P.mini(this.mcv, this.u, this.lookY + (this.turnT != null ? this.turnDeg() : 0));
       return;
     }
     const cv = this.pcv; cv.style.display = 'block'; cv.style.opacity = (1 - vis).toFixed(3);
@@ -1053,6 +1063,7 @@ class Component extends Walk {
     const tag = ev.target.closest && ev.target.closest('[data-tag]');
     if (tag) return Number(tag.getAttribute('data-tag'));
     if (ev.target.closest && ev.target.closest('a,button,header,[data-hud] section')) return -1;
+    if (!this.r2) return -1; // 첫 장면을 그리기 전
     const b = this.r2.getBoundingClientRect();
     return this.hits ? window.PlanView.hit(this.hits, ev.clientX - b.left, ev.clientY - b.top) : -1;
   }
@@ -1078,11 +1089,11 @@ class Component extends Walk {
     });
     v.mode = this.pk < 0.4 ? 'plan' : 'walk';
     v.home = (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (!this.moved) this.toPlan(); };
-    v.toPlan = () => { if (!this.moved) this.toPlan(); };
+    v.miniGo = () => { if (this.moved) return; if (this.pTo === 0) this.enter(Math.round(this.u)); else this.toPlan(); };
     v.enter = () => { this.enter(Math.round(this.u)); };
     v.tagFocus = (ev) => { this.hov = Number(ev.currentTarget.getAttribute('data-tag')); };
     v.tagBlur = () => { this.hov = -1; };
-    if (sc === 0) { v.prevOff = 'false'; v.prevLabel = '도면 보기'; }
+    if (sc === 0) { v.prevOff = 'false'; v.prevLabel = 'Top view'; }
     return v;
   }
 }

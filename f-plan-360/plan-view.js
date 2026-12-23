@@ -62,13 +62,13 @@ window.PlanView = (function () {
 
     // 카메라: 위에서 내려다보다가 고른 방 안으로 내려와 문을 바라봄
     var f0 = H * 1.6, f1 = Math.max(W, H * 1.25) * .6;
-    var D0 = Math.max(1000 * f0 / ((wide ? .74 : .4) * H), 1180 * f0 / ((wide ? .5 : .9) * W));
+    var D0 = Math.max(1000 * f0 / ((wide ? .74 : .39) * H), 1180 * f0 / ((wide ? .5 : .9) * W));
     var zo = ss(0, 1, k), mv = ss(0, .62, k), s = STOPS[i], h = HEAD[i];
     var f = f0 * Math.pow(f1 / f0, zo), D = D0 * Math.pow(26 / D0, zo);
     var yaw0 = -26 * ss(0, 1, intro) + (o.still ? 0 : o.px * 3), yaw = turn(yaw0, h + o.look, ss(.12, .95, k)) * RAD;
     var el = lerp(lerp(90, 54, ss(0, 1, intro)), 2, ss(.08, .95, k)) * RAD, ty = 57 * ss(.4, 1, k);
     var tx = (lerp(5, s[0] - Math.sin(h * RAD) * .7, mv) - 5) * U, tz = (lerp(4.5, s[1] - Math.cos(h * RAD) * .7, mv) - 4.5) * U;
-    var ox = lerp(W * (wide ? .705 : .5), W * .5, mv), oy = lerp(H * (wide ? .5 : .7), H * .5, mv);
+    var ox = lerp(W * (wide ? .705 : .5), W * .5, mv), oy = lerp(H * (wide ? .5 : .66), H * .5, mv);
     var cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(el), se = Math.sin(el), N = 14;
     var cam = function (x, z, y) {
       var dx = (x - 5) * U - tx, dz = (z - 4.5) * U - tz, a = dx * cy - dz * sy, b = dx * sy + dz * cy, v = y - ty;
@@ -162,7 +162,39 @@ window.PlanView = (function () {
     g.strokeStyle = 'rgba(255,255,255,.72)'; g.lineWidth = 1; g.stroke();
     var pt = at(u), c = P(pt[0], pt[1]), an = ((face == null ? head(u) : face) + look - 90) * RAD, R = sc * 2.1;
     g.beginPath(); g.moveTo(c[0], c[1]); g.arc(c[0], c[1], R, an - .62, an + .62); g.closePath(); g.fillStyle = 'rgba(255,255,255,.34)'; g.fill();
-    g.beginPath(); g.arc(c[0], c[1], 3.6, 0, 6.2832); g.fillStyle = '#FF004D'; g.fill(); g.lineWidth = 1.4; g.strokeStyle = '#fff'; g.stroke();
+    g.beginPath(); g.arc(c[0], c[1], Math.min(3.6, sc * .75), 0, 6.2832); g.fillStyle = '#FF004D'; g.fill(); g.lineWidth = sc < 6 ? .8 : 1.4; g.strokeStyle = '#fff'; g.stroke();
   }
-  return { draw: draw, mini: mini, hit: hit, ss: ss, head: head };
+  // 탑뷰의 360 view 버튼 그림: 천천히 도는 구와 둘레를 도는 화살표 (spin: 도)
+  function orb(cv, spin) {
+    var W = cv.clientWidth, H = cv.clientHeight, dpr = Math.min(window.devicePixelRatio || 1, 2);
+    if (!W || !H) return;
+    if (cv.width !== Math.round(W * dpr) || cv.height !== Math.round(H * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+    var g = cv.getContext('2d'), R = Math.min(H * .42, W * .33), cx = W / 2, cy = H / 2, small = R < 26, T = 20 * RAD, ct = Math.cos(T), st = Math.sin(T);
+    g.setTransform(dpr, 0, 0, dpr, 0, 0); g.clearRect(0, 0, W, H); g.lineCap = 'round'; g.lineJoin = 'round';
+    // 구 위의 점: 경도 a, 위도 b, 반지름 r → 화면 위치와 앞뒤
+    var pt = function (a, b, r) {
+      var x = Math.cos(b) * Math.sin(a), y = Math.sin(b), z = Math.cos(b) * Math.cos(a);
+      return [cx + x * r, cy - (y * ct - z * st) * r, y * st + z * ct];
+    };
+    var curve = function (fn, n, front) {
+      var pen = false; g.beginPath();
+      for (var k = 0; k <= n; k++) { var p = fn(k / n); if ((p[2] >= 0) === front) { if (pen) g.lineTo(p[0], p[1]); else g.moveTo(p[0], p[1]); pen = true; } else pen = false; }
+      g.stroke();
+    };
+    var ring = function (q) { return pt((58 + 304 * q) * RAD, 0, R * 1.42); }, red = function () { g.strokeStyle = '#FF004D'; g.lineWidth = small ? 1.6 : 2.2; };
+    red(); curve(ring, 96, false);
+    g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.fillStyle = '#fff'; g.fill(); g.fillStyle = 'rgba(11,13,15,.045)'; g.fill();
+    g.strokeStyle = 'rgba(11,13,15,.4)'; g.lineWidth = 1;
+    var m = small ? 4 : 6, n;
+    for (n = 0; n < m; n++) (function (a) { curve(function (q) { return pt(a, q * 6.2832, R); }, 72, true); })((n * 180 / m + spin) * RAD);
+    (small ? [0] : [-38, 0, 38]).forEach(function (b) { curve(function (q) { return pt(q * 6.2832, b * RAD, R); }, 72, true); });
+    g.beginPath(); g.arc(cx, cy, R, 0, 6.2832); g.strokeStyle = 'rgba(11,13,15,.8)'; g.lineWidth = 1.2; g.stroke();
+    red(); curve(ring, 96, true);
+    // 화살촉: 둘레 선의 끝, 진행 방향으로
+    var e = ring(1), b = ring(.965), an = Math.atan2(e[1] - b[1], e[0] - b[0]), L = small ? 4.5 : 8;
+    g.beginPath(); g.moveTo(e[0] + Math.cos(an) * L * .7, e[1] + Math.sin(an) * L * .7);
+    [2.5, -2.5].forEach(function (d) { g.lineTo(e[0] + Math.cos(an + d) * L, e[1] + Math.sin(an + d) * L); });
+    g.closePath(); g.fillStyle = '#FF004D'; g.fill();
+  }
+  return { draw: draw, mini: mini, orb: orb, hit: hit, ss: ss, head: head };
 })();
