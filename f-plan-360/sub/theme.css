@@ -261,7 +261,7 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
 .plan-ds .phero>.wrap{position:relative;width:100%;max-width:1200px;z-index:1}
 .plan-ds .phero>.wrap>*{max-width:min(600px,100%)}
 .plan-ds .phero .eyebrow{font:600 clamp(16px,1.4vw,20px)/1.4 Poppins,sans-serif;color:#FF004D}
-.plan-ds .phero h1{margin-top:18px;font-size:clamp(36px,4.6vw,66px);font-weight:700;letter-spacing:-.02em;line-height:1.2;color:#fff}
+.plan-ds .phero h1{margin-top:18px;font-weight:700;letter-spacing:-.02em;line-height:1.2;color:#fff}
 .plan-ds .phero .k{color:#FF004D}
 .plan-ds .phero .lead{max-width:min(560px,100%);margin:24px 0 0;font-size:17px;line-height:1.65;color:rgba(255,255,255,.82)}
 .plan-ds .phero .acts{justify-content:flex-start;margin-top:32px}
@@ -277,7 +277,6 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
 .plan-ds .phero .code .btn{height:56px;padding:0 22px}
 .plan-ds .phero .code output{min-width:0;height:56px;padding:0 24px 0 calc(24px + .32em);font-size:clamp(20px,2vw,24px);background:rgba(255,255,255,.08);color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.4);border-radius:10px}
 .plan-ds .phero .note{margin-top:14px;color:#979797}
-.plan-ds .phero h1.h-code{font-size:clamp(36px,3.9vw,56px)}
 .plan-ds .phero a:focus-visible,.plan-ds .phero button:focus-visible,.plan-ds.on-dark:not(.menu-open) .hdr a:focus-visible{outline-color:#fff}
 /* 눈금은 밝은 본문에서만 */
 .pticks{transition:opacity .2s}
@@ -300,7 +299,6 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
   .plan-ds .phero{display:block;min-height:0;padding:calc(60px + env(safe-area-inset-top,0px) + 208px) 0 56px}
   .plan-ds .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:200px;opacity:.75}
   .plan-ds .phero::after{background:linear-gradient(180deg,rgba(0,6,12,0) 0,rgba(0,6,12,0) 170px,#00060C 262px)}
-  .plan-ds .phero h1{font-size:clamp(32px,9vw,44px)}
   .plan-ds .phero .lead{font-size:16px}
   .pdoor,.pmini{display:none}
 }
@@ -315,3 +313,8 @@ body.plan-ds:is([data-page="contact"],[data-page="coffeechat"]) .phero .lead{col
 .plan-ds .hdr .lang [data-vl="off"]{color:#5B6066!important}
 .plan-ds.on-dark:not(.menu-open) .hdr .lang [data-vl="on"]{color:#fff!important}
 .plan-ds.on-dark:not(.menu-open) .hdr .lang [data-vl="off"]{color:#979797!important}
+/* 상세 10개의 제목 크기를 하나로: 메인의 방 제목과 눈에 같은 크기 */
+body.plan-ds .phero h1,body.plan-ds .phero h1.h-code{font-size:clamp(36px,3.86vw,66px)!important;line-height:1.22!important;letter-spacing:-.02em!important;word-break:keep-all}
+@media (max-width:860px){body.plan-ds .phero h1,body.plan-ds .phero h1.h-code{font-size:clamp(28px,8.1vw,40px)!important}}
+/* 어두운 히어로 위 App Store 아이콘은 B′안처럼 흰색 */
+body.plan-ds .phero img[style*="invert"]{filter:invert(1)!important}
