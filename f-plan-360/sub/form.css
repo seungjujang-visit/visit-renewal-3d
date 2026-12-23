@@ -1,0 +1,37 @@
+/* 입력 화면: 1:1 문의하기, 커피챗 신청하기 */
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.vform,.vdone{max-width:820px;margin:0 auto}
+.vreq{margin:0 0 28px;font-size:14px;color:var(--t3)}
+.vreq span,.vstar{color:var(--accent)}
+.vgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px 20px}
+.vf{display:flex;flex-direction:column;gap:8px;min-width:0}
+.vf.full{grid-column:1/-1}
+.vf label,.vset legend{font-size:15px;font-weight:700;color:var(--t1)}
+.vset legend small{font-weight:500;font-size:13px;color:var(--t3)}
+.vf input,.vf textarea{width:100%;box-sizing:border-box;min-height:52px;padding:14px 16px;border:1px solid var(--line2);border-radius:10px;background:var(--s1);color:var(--t1);font:inherit;font-size:16px;line-height:1.5;transition:border-color .15s ease,box-shadow .15s ease}
+.vf textarea{resize:vertical;min-height:160px}
+.vf input::placeholder,.vf textarea::placeholder{color:var(--t4)}
+.vf input:hover,.vf textarea:hover{border-color:var(--t3)}
+.vf input:focus,.vf textarea:focus{outline:0;border-color:var(--t1);box-shadow:0 0 0 3px color-mix(in srgb,var(--t1) 22%,transparent)}
+.vf [aria-invalid="true"]{border-color:var(--accent)}
+.verr{margin:0;font-size:14px;color:var(--accent)}
+.verr::before{content:"! ";font-weight:700}
+.vset{margin:32px 0;padding:0;border:0;min-width:0}
+.vset legend{padding:0;margin-bottom:10px}
+.vck{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line)}
+.vset>.vck:last-of-type,.vsub .vck:last-child{border-bottom:1px solid var(--line)}
+.vck label{display:flex;align-items:center;gap:12px;min-height:52px;flex:1;cursor:pointer;font-size:15px;font-weight:500;color:var(--t1)}
+.vck input{flex:none;width:20px;height:20px;margin:0;accent-color:var(--accent);cursor:pointer}
+.vck a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-size:14px;color:var(--t3);text-decoration:underline;text-underline-offset:3px}
+.vck a:hover{color:var(--t1)}
+.vsub{padding-left:32px}
+.vsub .vck:last-child{border-bottom:0}
+.vagree{margin-bottom:0}
+.vacts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.vacts .btn{min-width:150px}
+.vsum{margin:18px 0 0;font-size:15px;color:var(--accent)}
+.vdone .lead{margin:18px 0 0}
+.vdone .lead a{text-decoration:underline;text-underline-offset:3px}
+.vdone:focus{outline:0}
+@media (max-width:700px){.vgrid{grid-template-columns:1fr}.vacts .btn{flex:1}.vsub{padding-left:20px}}
+@media (prefers-reduced-motion:reduce){.vf input,.vf textarea{transition:none}}

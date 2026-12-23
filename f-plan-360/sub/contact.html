@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>1:1 문의하기 · VISIT</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
+<link rel="stylesheet" href="common.css?v=a757d53f">
+<link rel="stylesheet" href="theme.css?v=d1bd2600">
+<link rel="stylesheet" href="form.css?v=749297e7">
+<script src="common.js?v=c165abfb"></script>
+<script src="../plan-view.js?v=47d098eb"></script>
+<script src="plan.js?v=0c6973ac"></script>
+<script src="../i18n.js?v=cd908e4e" defer></script>
+</head>
+<body class="lt plan-ds" data-page="contact">
+<script>VISIT.header()</script>
+<main id="top">
+<section class="phero">
+    <div class="wrap">
+      <p class="eyebrow">Contact</p>
+      <h1>1:1 문의하기</h1>
+      <p class="lead">비지트에 대해 궁금한 점을 남겨주세요. 아래의 내용을 제출하시면 빠른 시일 내에 답변드리겠습니다.</p>
+    </div>
+  </section>
+
+  <section class="sec tight line">
+    <div class="wrap">
+      <form class="vform" id="vform" novalidate>
+        <p class="vreq"><span aria-hidden="true">*</span> 표시는 꼭 입력해야 하는 항목입니다.</p>
+        <div class="vgrid">
+          <div class="vf"><label for="name">성명 <span class="vstar" aria-hidden="true">*</span></label><input id="name" name="name" type="text" placeholder="성명을 입력해주세요" required aria-required="true" autocomplete="name" aria-describedby="name-e"><p class="verr" id="name-e" hidden></p></div>
+          <div class="vf"><label for="tel">휴대폰 번호 <span class="vstar" aria-hidden="true">*</span></label><input id="tel" name="tel" type="tel" placeholder="ex) 010-1234-5678" required aria-required="true" autocomplete="tel" inputmode="tel" aria-describedby="tel-e"><p class="verr" id="tel-e" hidden></p></div>
+          <div class="vf"><label for="mail">이메일 주소 <span class="vstar" aria-hidden="true">*</span></label><input id="mail" name="mail" type="email" placeholder="ex) visit@gmail.com" required aria-required="true" autocomplete="email" inputmode="email" aria-describedby="mail-e"><p class="verr" id="mail-e" hidden></p></div>
+          <div class="vf"><label for="org">회사/브랜드 명 <span class="vstar" aria-hidden="true">*</span></label><input id="org" name="org" type="text" placeholder="회사/브랜드 명을 입력해주세요." required aria-required="true" autocomplete="organization" aria-describedby="org-e"><p class="verr" id="org-e" hidden></p></div>
+        </div>
+        <fieldset class="vset" id="topic" aria-describedby="topic-e"><legend>문의사항 <span class="vstar" aria-hidden="true">*</span> <small>(중복선택 가능합니다.)</small></legend>
+          <div class="vck"><label><input type="checkbox" id="t0" name="t0"><span>투자 문의</span></label></div>
+          <div class="vck"><label><input type="checkbox" id="t1" name="t1"><span>국내 제휴 및 협력 문의</span></label></div>
+          <div class="vck"><label><input type="checkbox" id="t2" name="t2"><span>글로벌 제휴 및 협력 문의</span></label></div>
+          <div class="vck"><label><input type="checkbox" id="t3" name="t3"><span>기타 문의</span></label></div>
+          <p class="verr" id="topic-e" hidden></p>
+        </fieldset>
+        <div class="vgrid">
+          <div class="vf full"><label for="body">내용</label><textarea id="body" name="body" rows="6" placeholder="비지트에 대해 문의할 내용을 자세하게 작성해주세요." aria-describedby="body-e"></textarea><p class="verr" id="body-e" hidden></p></div>
+        </div>
+        <fieldset class="vset vagree"><legend class="sr">동의 항목</legend>
+          <div class="vck"><label><input type="checkbox" id="agree" name="agree" required aria-required="true" aria-describedby="agree-e"><span>(필수) 개인정보 수집 및 이용에 동의합니다.</span></label> <a href="privacy.html" target="_blank" rel="noopener">보기<span class="sr"> (새 창에서 열림)</span></a></div>
+          <p class="verr" id="agree-e" hidden></p>
+          <div class="vck"><label><input type="checkbox" id="mkt" name="mkt"><span>(선택) 마케팅 정보수신에 동의합니다.</span></label> <a href="privacy.html" target="_blank" rel="noopener">보기<span class="sr"> (새 창에서 열림)</span></a></div>
+          <div class="vsub">
+          <div class="vck"><label><input type="checkbox" id="mkt1" name="mkt1"><span>(선택) 마케팅 활용에 의한 개인정보 수집 및 이용동의</span></label></div>
+          <div class="vck"><label><input type="checkbox" id="mkt2" name="mkt2"><span>(선택) SMS 수신 동의</span></label></div>
+          <div class="vck"><label><input type="checkbox" id="mkt3" name="mkt3"><span>(선택) E-Mail 수신 동의</span></label></div>
+          </div>
+        </fieldset>
+        <div class="vacts"><a class="btn btn-glass" href="business.html">이전으로</a><button class="btn btn-white" type="submit">신청하기</button></div>
+        <p class="vsum" id="vsum" role="alert" hidden></p>
+      </form>
+      <div class="vdone" id="vdone" tabindex="-1" hidden>
+        <p class="eyebrow">Preview</p>
+        <h2 class="h-xl">입력이 확인되었습니다.</h2>
+        <p class="lead">지금 보시는 화면은 디자인 시안이라 내용이 실제로 전송되지는 않습니다. 실제 접수는 <a href="mailto:info@visitinc.kr">info@visitinc.kr</a> 로 보내 주세요.</p>
+        <div class="vacts"><a class="btn btn-white" href="business.html">About으로 돌아가기</a><button class="btn btn-glass" type="button" id="vagain">다시 작성하기</button></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>VISIT.footer()</script>
+<script src="form.js?v=81c03cbf"></script>
+</body>
+</html>
