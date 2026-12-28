@@ -28,9 +28,9 @@
           <a href="store.html"${on(p==='store')}>Store</a>
         </div>
       </div>
-      <a href="team.html"${on(p==='team')}>Team</a>
+      <a href="team.html"${p==='coffeechat'?onp(1):on(p==='team')}>Team</a>
       <a href="news.html"${on(p==='news')}>Newsroom</a>
-      <a href="${home()}#7">Contact</a>
+      <a href="${home()}#7"${onp(p==='contact')}>Contact</a>
     </nav>
     <div class="hright"><div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div></div>
     <button class="burger" id="burger" type="button" aria-label="메뉴 열기" aria-expanded="false" aria-controls="mnav"><span></span></button>
@@ -38,11 +38,11 @@
 </header>
 <nav class="mnav" id="mnav" aria-label="모바일 메뉴">
   <a href="${home()}">Main</a>
-  <a href="business.html"${on(p==='business')}>About</a>
+  <a href="business.html"${on(p==='business'||p==='reference')}>About</a>
   <div class="mgrp"><a href="shop.html"${onp(shop)}>Service</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Technology</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
-  <a href="team.html"${on(p==='team')}>Team</a>
+  <a href="team.html"${p==='coffeechat'?onp(1):on(p==='team')}>Team</a>
   <a href="news.html"${on(p==='news')}>Newsroom</a>
-  <a href="${home()}#7">Contact</a>
+  <a href="${home()}#7"${onp(p==='contact')}>Contact</a>
   <div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div>
 </nav>`);
     if(shop){const dd=document.querySelector('.hdr .gnb .dd.auto');if(dd){const sc=()=>{if(scrollY>40)off();},off=()=>{dd.classList.remove('auto');removeEventListener('scroll',sc);};addEventListener('scroll',sc,{passive:true});dd.addEventListener('mouseleave',off);}}

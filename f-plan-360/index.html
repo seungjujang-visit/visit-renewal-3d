@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <title>VISIT — 도면에서 걸어 들어가는 360 공간</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><script>(function(){/* 좁은 화면은 모바일 메인으로. 휴대폰을 가로로 돌린 낮은 화면은 이 PC 배치를 그대로 씀 */var q=matchMedia('(max-width:500px),(max-width:860px) and (min-height:500px)');function go(){if(q.matches)location.replace('mobile.html'+location.search+location.hash);}go();q.addEventListener('change',go);})();</script>
-<script src="./plan-view.js?v=b668f51b"></script>
+<script src="./plan-view.js?v=3418713e"></script>
 <script src="./dc-lite.js?v=8d7e279e"></script>
 <script src="./i18n.js?v=e1a48ce0" defer></script>
 </head>
@@ -34,7 +34,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 .w-flat{position:absolute;left:0;top:0;pointer-events:none}
 .w-flat a,.w-flat button,a.w-flat{pointer-events:auto}
 .w-group{position:absolute;left:0;top:0;transform-style:preserve-3d}
-@media (max-width:700px){.v-hide-sm{display:none !important}}
+@media (max-width:500px){.v-hide-sm{display:none !important}}
+@media (max-width:760px){[data-walk-root] header{gap:10px!important}[data-walk-root] header img{height:22px!important}[data-walk-root] [data-rail-i]{padding:0 7px!important;font-size:13px!important}}
 @media (max-width:1200px){.v-hint{display:none !important}}
 .w-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .w-leaf button,[data-nav],.w-cta,.w-copy{transition:background-color 150ms ease,color 150ms ease,filter 150ms ease,transform 150ms ease,opacity 150ms ease}
@@ -79,11 +80,9 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="plan"] .pl-only{display:block}
 [data-mode="plan"] .walk-only{display:none}
 [data-mode="plan"] .pl-mini{background:rgba(255,255,255,.94);border-color:rgba(11,13,15,.22);color:#0B0D0F}
-[data-walk-root][data-mode="plan"] .pl-mini{right:calc(clamp(20px,5vw,72px) + 58px)}
 /* 호버: 흰 CTA 버튼(.w-cta-l)과 같게 바탕만 살짝 어둡게 */
 [data-mode="plan"] .pl-mini:hover{border-color:rgba(11,13,15,.22);filter:brightness(.9)}
 .pl-mini:active{transform:scale(.97)}
-[data-mode="plan"] [data-prev]{opacity:0!important;visibility:hidden!important}
 [data-mode="plan"] header img{filter:invert(1) hue-rotate(180deg)}
 [data-mode="plan"] header button[data-rail-i],[data-mode="plan"] header a{color:#5B6066!important}
 [data-mode="plan"] header button[data-rail-i]:hover,[data-mode="plan"] header a:hover,[data-mode="plan"] header a[aria-current]{color:#0B0D0F!important}
@@ -101,6 +100,8 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="plan"] a:focus-visible,[data-mode="plan"] button:focus-visible{outline-color:#0B0D0F}
 [data-mode="plan"] footer [data-nav]{background:#0B0D0F!important;border-color:#0B0D0F!important;color:#fff}
 [data-mode="plan"] footer [data-nav]:hover{background:#C70039!important;border-color:#C70039!important}
+/* 도면에서는 돌아갈 방이 없으므로 아래쪽 화살표는 비활성 모양으로 자리만 지킴 */
+[data-mode="plan"] footer [data-prev],[data-mode="plan"] footer [data-prev]:hover{opacity:1;background:rgba(255,255,255,.6)!important;border-color:rgba(11,13,15,.14)!important;color:rgba(11,13,15,.3);cursor:default}
 @media (prefers-reduced-motion:reduce){[data-hud] section *,header *,footer *,.pl-mini,.pl-tag,.pl-enter{transition:none!important}}
 /* 모바일 */
 [data-walk-m] section[data-st="0"]{transition:translate .7s ease}
@@ -116,6 +117,8 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="walk"] header a[data-vl="off"]{color:#979797!important}
 [data-mode="plan"] header a[data-vl="on"]{color:#0B0D0F!important}
 [data-mode="plan"] header a[data-vl="off"]{color:#5B6066!important}
+/* 한글은 낱말 중간에서 줄을 바꾸지 않음 */
+[data-walk-root]{word-break:keep-all;overflow-wrap:break-word}
 /* 폭이 좁은 창: 글자 묶음이 창 폭만큼 줄어드므로 본문은 읽을 수 있는 크기로 키움 */
 @media (max-width:1100px){[data-walk-root] .v-b{font-size:30px!important;max-width:none!important}[data-walk-root] [data-hud] .w-cta{font-size:30px!important}}
 @media (min-height:500px) and (max-height:719px){[data-walk-root] [data-hud] section:not([data-st="0"]){translate:0 30px}}
@@ -133,7 +136,7 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
   [data-walk-root] .v-b{width:740px;line-height:1.4!important}
   [data-walk-root] .v-stat{position:absolute;left:1010px;top:150px;white-space:nowrap}
   [data-walk-root] dl[data-st="4"]{translate:0 64px}
-  [data-walk-root] .v-news{translate:0 100px}
+  [data-walk-root] .v-news{translate:0 50px}
   [data-walk-root] .v-news3{display:none!important}
 }
 </style>
@@ -304,9 +307,11 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
       <p class="v-t" style="margin: 0; width: max-content; word-break: keep-all; font-size: 72px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">VISIT의 최신 소식을<br>공유합니다.</p>
       <div><a class="w-cta" aria-label="Newsroom 더보기" href="sub/news.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <a data-st="5" class="w-flat v-news" href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250201" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72); opacity: 0; pointer-events: auto; transform: translate(538px, -291px) translate(-50%, -50%)"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.20<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span><span class="w-sr"> (새 창에서 열림)</span></a>
-    <a data-st="5" class="w-flat v-news" href="https://www.sisunnews.co.kr/news/articleView.html?idxno=249282" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72); opacity: 0; pointer-events: auto; transform: translate(535px, -59px) translate(-50%, -50%)"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.06<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span><span class="w-sr"> (새 창에서 열림)</span></a>
-    <a data-st="5" class="w-flat v-news v-news3" href="https://www.bizwnews.com/news/articleView.html?idxno=145645" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72); opacity: 0; pointer-events: auto; transform: translate(532px, 138px) translate(-50%, -50%)"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.09.08<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span><span class="w-sr"> (새 창에서 열림)</span></a>
+    <div data-st="5" class="w-flat v-news" style="width: 620px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(535px, -76px) translate(-50%, -50%)">
+      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250201" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.20<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span><span class="w-sr"> (새 창에서 열림)</span></a>
+      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=249282" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.06<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span><span class="w-sr"> (새 창에서 열림)</span></a>
+      <a class="v-news3" href="https://www.bizwnews.com/news/articleView.html?idxno=145645" target="_blank" rel="noopener" style="width: 620px; box-sizing: border-box; display: flex; flex-direction: column; gap: 10px; padding: 26px 30px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.09.08<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span><span class="w-sr"> (새 창에서 열림)</span></a>
+    </div>
     <section data-st="6" class="w-flat" style="width: 660px; display: flex; flex-direction: column; gap: 26px; opacity: 0; transform: translate(-480px, -40px) translate(-50%, -50%)">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Contact</h2>
       <p class="v-t" style="margin: 0; font-family: Poppins, sans-serif; width: max-content; word-break: keep-all; font-size: 72px; line-height: 1.22; font-weight: 600"><a href="mailto:info@visitinc.kr">info@visitinc.kr</a></p>
@@ -1029,7 +1034,9 @@ class Component extends Walk {
     if (root.getAttribute('data-mode') !== mode) root.setAttribute('data-mode', mode);
     // 360 공간은 보일 때만 그림. 들어가는 동안에는 문 쪽으로 걸어 들어오는 첫 움직임을 이어 붙임
     if (this.pTo === 1 && k < 0.7 && !this.reduce) { this.intro = 1; this.ti = null; }
-    if (vis > 0 || fresh) super.frame(t);
+    // 도면만 보일 때도 창 크기가 바뀌면 글자 크기를 다시 맞춤
+    const size = root.clientWidth + 'x' + root.clientHeight, resized = size !== this.size0; this.size0 = size;
+    if (vis > 0 || fresh || resized) super.frame(t);
     this.scn.style.display = vis > 0 ? '' : 'none';
     // 오른쪽 아래 작은 그림: 360 공간에서는 지도, 탑뷰에서는 도는 360 구
     if (this.mcv) {
@@ -1053,11 +1060,11 @@ class Component extends Walk {
     // 방 이름표
     const ta = ss(0.55, 1, this.pi) * (1 - ss(0, 0.22, k));
     this.tagBox.style.display = ta > 0.01 ? '' : 'none'; this.tagBox.style.opacity = ta.toFixed(2);
-    if (ta > 0.01) this.tags.forEach((el, n) => {
-      const p = out.tags[n]; if (!p) return;
+    if (ta > 0.01) { const pos = P.spread(out.tags, this.tags); this.tags.forEach((el, n) => {
+      const p = pos[n]; if (!p) return;
       el.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) translate(-50%,-50%)';
       const on = n === this.hov ? '1' : '0'; if (el.getAttribute('data-on') !== on) el.setAttribute('data-on', on);
-    });
+    }); }
     // 첫 문장은 Main에 들어갈 때 그대로 남고, 다른 방으로 가면 그 방의 글로 바뀜
     this.flats.forEach((el) => {
       const st = Number(el.getAttribute('data-st'));
@@ -1105,6 +1112,8 @@ class Component extends Walk {
     v.tagFocus = (ev) => { this.hov = Number(ev.currentTarget.getAttribute('data-tag')); };
     v.tagBlur = () => { this.hov = -1; };
     if (sc === 0) { v.prevOff = 'false'; v.prevLabel = 'Top view'; }
+    // 도면의 화살표: 왼쪽 아래에 적힌 방으로 들어감 (Contact를 보고 나와도 다시 들어갈 수 있게)
+    if (this.state.plan) { v.next = () => { this.enter(Math.round(this.u)); }; v.nextOff = 'false'; v.nextLabel = '0' + this.NUM[sc] + ' ' + this.NAME[sc] + ' · 360 view'; v.prev = () => {}; v.prevOff = 'true'; v.prevLabel = '이전 공간 없음 (첫 공간)'; }
     return v;
   }
 }

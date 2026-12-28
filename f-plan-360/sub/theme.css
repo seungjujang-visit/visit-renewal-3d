@@ -300,7 +300,10 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
   .plan-ds .phero canvas.room{inset:calc(60px + env(safe-area-inset-top,0px)) 0 auto 0;height:200px;opacity:.75}
   .plan-ds .phero::after{background:linear-gradient(180deg,rgba(0,6,12,0) 0,rgba(0,6,12,0) 170px,#00060C 262px)}
   .plan-ds .phero .lead{font-size:16px}
-  .pdoor,.pmini{display:none}
+  .pdoor{display:none}
+  .pmini{right:20px;bottom:auto;top:calc(60px + env(safe-area-inset-top,0px) + 140px);width:106px;gap:5px}
+  .pmini canvas{width:32px;height:32px}
+  .pmini span{font-size:12px;line-height:16px}
 }
 @media (prefers-reduced-motion:reduce){.pdoor,.pmini,.plan-ds .hdr .wrap{transition:none}}
 /* 문서·입력 화면: 그래픽 없이 처음부터 밝게 */

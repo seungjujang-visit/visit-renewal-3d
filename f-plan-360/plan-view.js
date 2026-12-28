@@ -142,6 +142,19 @@ window.PlanView = (function () {
     };
   }
 
+  // 이름표가 겹치면 위아래로 벌림. 옆으로 살짝만 걸칠 때는 조금만 밀어 움직임이 튀지 않게
+  function spread(pts, els) {
+    var GAP = 8, p = pts.map(function (q) { return q && [q[0], q[1]]; }), z = els.map(function (e) { return [e.offsetWidth, e.offsetHeight]; });
+    for (var r = 0; r < 12; r++) for (var a = 0; a < p.length; a++) for (var b = a + 1; b < p.length; b++) {
+      if (!p[a] || !p[b]) continue;
+      var ox = (z[a][0] + z[b][0]) / 2 + 4 - Math.abs(p[a][0] - p[b][0]), oy = (z[a][1] + z[b][1]) / 2 + GAP - Math.abs(p[a][1] - p[b][1]);
+      if (ox <= 0 || oy <= 0) continue;
+      var m = oy / 2 * Math.min(1, ox / 8), s = pts[a][1] <= pts[b][1] ? 1 : -1;
+      p[a][1] -= m * s; p[b][1] += m * s;
+    }
+    return p;
+  }
+
   function inside(pt, poly) {
     var c = false;
     for (var a = 0, b = poly.length - 1; a < poly.length; b = a++) { var p = poly[a], q = poly[b]; if ((p[1] > pt[1]) !== (q[1] > pt[1]) && pt[0] < (q[0] - p[0]) * (pt[1] - p[1]) / (q[1] - p[1]) + p[0]) c = !c; }
@@ -196,5 +209,5 @@ window.PlanView = (function () {
     [2.5, -2.5].forEach(function (d) { g.lineTo(e[0] + Math.cos(an + d) * L, e[1] + Math.sin(an + d) * L); });
     g.closePath(); g.fillStyle = '#FF004D'; g.fill();
   }
-  return { draw: draw, mini: mini, orb: orb, hit: hit, ss: ss, head: head };
+  return { draw: draw, spread: spread, mini: mini, orb: orb, hit: hit, ss: ss, head: head };
 })();
