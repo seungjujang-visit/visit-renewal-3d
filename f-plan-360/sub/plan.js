@@ -95,7 +95,7 @@
     function size(){const r=Math.min(devicePixelRatio||1,2);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*r;cv.height=H*r;cx.setTransform(r,0,0,r,0,0);}
     function draw(){
       sx+=(mx-sx)*.08;sy+=(my-sy)*.08;
-      const f=Math.max(W,H*1.25)*.6,narrow=W<860,ox=W*(narrow?.5:.64),oy=H*(narrow?.46:.5);
+      const f=Math.max(W,H*1.25)*.6,narrow=W<860,ox=W*(narrow?.5:.64),oy=H*(narrow?.36:.5);
       const yaw=(sx-.5)*.1,pit=(sy-.5)*.05,cy=Math.cos(yaw),sn=Math.sin(yaw),cp=Math.cos(pit),sp=Math.sin(pit);
       const tc=(x,y,z)=>{const x1=x*cy-z*sn,z1=x*sn+z*cy;return [x1,y*cp-z1*sp,y*sp+z1*cp];};
       const pr=c=>[ox+c[0]*f/c[2],oy+c[1]*f/c[2]];
@@ -151,6 +151,7 @@
     // 작은 도면: 이 상세가 속한 방. 누르면 메인의 도면으로
     if(room){hero.insertAdjacentHTML('beforeend',`<a class="pmini" href="${home()}"><canvas aria-hidden="true"></canvas><span>Top view</span></a>`);
       const mc=hero.querySelector('.pmini canvas'),dm=()=>PlanView.mini(mc,room[0]-1,0);dm();addEventListener('resize',dm);}
+    hero.insertAdjacentHTML('beforeend','<span class="pcue" aria-hidden="true">Scroll<i></i></span>');
     // 헤더 글자색: 어두운 히어로 위에 있는 동안만 밝게
     const dk=()=>document.body.classList.toggle('on-dark',hero.getBoundingClientRect().bottom>48);dk();addEventListener('scroll',dk,{passive:true});addEventListener('resize',dk);
     // 오른쪽 눈금: 지금 보고 있는 구역

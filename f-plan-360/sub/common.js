@@ -28,7 +28,6 @@ document.documentElement.classList.add('js');
     ['https://privatepark.co.kr/','privatepark'],
     ['https://www.camp360v.com/','camp360v'],
     ['https://roadon.co.kr/','로드온'],
-    ['https://rankingfish.com/','랭킹피쉬'],
   ];
 
   const page=()=>document.body.dataset.page||'';

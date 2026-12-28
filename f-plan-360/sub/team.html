@@ -10,10 +10,10 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap">
 <link rel="stylesheet" href="common.css?v=a757d53f">
-<link rel="stylesheet" href="theme.css?v=a77f8ed7">
-<script src="common.js?v=c165abfb"></script>
+<link rel="stylesheet" href="theme.css?v=fed885a5">
+<script src="common.js?v=c4c3f816"></script>
 <script src="../plan-view.js?v=3418713e"></script>
-<script src="plan.js?v=f0fbd898"></script>
+<script src="plan.js?v=a7183206"></script>
 <style>
 .culture{list-style:none;margin:0;padding:0}
 .crow{display:grid;grid-template-columns:80px minmax(0,1fr) 180px;gap:clamp(20px,4vw,56px);align-items:center;padding:clamp(28px,4vw,44px) 0;border-top:1px solid var(--line)}
@@ -21,20 +21,33 @@
 .crow .num{font:600 clamp(28px,3vw,40px) var(--f-en);color:var(--accent);letter-spacing:-.02em}
 .crow h3{font-size:clamp(20px,2.4vw,28px);font-weight:700;letter-spacing:-.03em;line-height:1.35}
 .crow p{color:var(--t3);font-size:15px;line-height:1.75;margin-top:12px;max-width:62ch}
-.crow img{width:180px;height:auto;justify-self:end;opacity:.95}
-@media (max-width:760px){.crow{grid-template-columns:1fr;gap:12px}.crow img{grid-row:1;justify-self:start;width:120px}}
+.pic{display:block;width:180px;height:auto;justify-self:end;overflow:visible}
+/* 메인 도면과 같은 각도와 선: 검정 바탕에 흰 얇은 선, 핑크 동선 */
+.pic path,.pic circle{vector-effect:non-scaling-stroke;stroke-linejoin:round;stroke-linecap:round}
+.pic .b{fill:#0A1016;stroke:rgba(255,255,255,.4)}
+.pic .t{fill:rgba(255,0,77,.26)}
+.pic .f,.pic .s,.pic .p,.pic .c{stroke:rgba(255,255,255,.75);stroke-width:1.2}
+.pic .f{fill:#1B232B}.pic .s{fill:#11181F}.pic .p{fill:#5A0F2A}.pic .c{fill:rgba(255,255,255,.05);stroke:rgba(255,255,255,.5)}
+.pic .r{fill:none;stroke:#FF004D;stroke-width:1.8}
+.pic .g{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-dasharray:3 4}
+.pic .d{fill:#FF004D}.pic .o{fill:#00060C;stroke:rgba(255,255,255,.7);stroke-width:1.2}
+@media (max-width:760px){.crow{grid-template-columns:1fr;gap:12px}.pic{grid-row:1;justify-self:start;width:140px;margin-bottom:8px}}
 .person{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
 .person blockquote{margin:0;color:var(--t2);font-size:15px;line-height:1.8}
 .person figcaption{display:flex;gap:10px;align-items:baseline;padding-top:18px;border-top:1px solid var(--line)}
 .person b{font-size:17px}.person span{color:var(--t4);font-size:14px}
 .jobs a,.jobs .closed{display:grid;grid-template-columns:80px 1fr 20px;gap:20px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
 .jobs li:first-child>*{border-top:0}
+/* 마감 공고도 채용 중 공고와 같은 줄에 맞춤 */
+.plan-ds .jobs :is(a,.closed){padding-inline:0;border-top:0;border-bottom:1px solid var(--line)}
 .jobs .closed{color:var(--t4)}
 .jobs .tt{font-size:16px;font-weight:700;color:var(--t1)}
 .jobs .closed .tt{color:var(--t3)}
 .jobs .tt small{display:block;font-size:13px;font-weight:500;color:var(--t4);margin-top:4px}
 .jobs .st{justify-self:start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--grad);color:#fff}
-.jobs .st.off{background:rgba(255,255,255,.08);color:var(--t4)}
+.plan-ds .jobs .st.off{background:rgba(255,255,255,.12);color:var(--t3)}
+.proc{text-align:center;margin:clamp(64px,8vw,96px) 0 32px}
+@media (min-width:1024px){.proc{text-align:left}}
 @media (max-width:600px){.jobs a,.jobs .closed{grid-template-columns:1fr 16px;gap:8px 12px;padding:18px}.jobs .st{grid-column:1/-1}}
 .card h3 small{font:500 13px var(--f-en);color:var(--t4);margin-left:6px}
 .notes{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:6px;color:var(--t4);font-size:13px;text-align:center}
@@ -42,7 +55,7 @@
 </style>
 <script src="../i18n.js?v=e1a48ce0" defer></script>
 </head>
-<body class="lt plan-ds on-dark" data-page="team">
+<body class="lt plan-ds on-dark dk" data-page="team">
 <script>VISIT.header()</script>
 <main id="top">
 <section class="phero">
@@ -57,11 +70,11 @@
   <section class="sec tight line">
     <div class="wrap">
       <ul class="culture">
-<li class="crow rv"><span class="num">01</span><div><h3>신뢰를 바탕으로 일해요.</h3><p>구성원 개개인의 직무 전문성을 존중합니다. 서로에게 약속한 규칙과 기한을 지켜 같은 방향으로 나아가고 있다는 것을 신뢰합니다. 이는 자유로운 소통과 뛰어난 성장의 원동력이 됩니다.</p></div><img src="https://visitinc.kr/assets/img/team/culture_1.png" alt="" loading="lazy"></li>
-<li class="crow rv"><span class="num">02</span><div><h3>지속 가능한 도전을 계속해요.</h3><p>논리와 지식을 기반으로 원인과 방안을 찾습니다. 생산적인 토론은 지속적인 도전을 가능하게 합니다. 더불어 일과 생활의 균형과 건강한 문화를 만들고, 어제의 구성원들과 내일도 함께 나아갑니다.</p></div><img src="https://visitinc.kr/assets/img/team/culture_2.png" alt="" loading="lazy"></li>
-<li class="crow rv"><span class="num">03</span><div><h3>실패를 두려워하지 않고 소통해요.</h3><p>새로운 것에 용기를 내어 의견을 제시합니다. 시행착오의 과정을 받아들이고 이야기하며, 발전하는 서로를 응원합니다. 명확한 전달 방식으로 구성원 모두의 시간과 에너지를 효율적으로 사용합니다.</p></div><img src="https://visitinc.kr/assets/img/team/culture_3.png" alt="" loading="lazy"></li>
-<li class="crow rv"><span class="num">04</span><div><h3>자율적으로 결단하고, 책임감을 가져요.</h3><p>전사적인 목표에 맞춰 담당자로서의 업무와 역할을 찾아냅니다. 작은 요소도 구체적으로 이해하고, 무한한 수용보다는 자율적으로 결단합니다. 도출된 최종 결과물에 책임 의식을 가집니다.</p></div><img src="https://visitinc.kr/assets/img/team/culture_4.png" alt="" loading="lazy"></li>
-<li class="crow rv"><span class="num">05</span><div><h3>정보를 투명하게 공유해요.</h3><p>빠르게 전달되는 팩트로 모두가 실시간으로 대응하고 소통합니다. 원인을 알고, 불필요한 일과 필요한 일을 구분하는 데이터를 쌓아 나갑니다. 이것이 우리의 전략적인 의사결정을 만듭니다.</p></div><img src="https://visitinc.kr/assets/img/team/culture_5.png" alt="" loading="lazy"></li>
+<li class="crow rv"><span class="num">01</span><div><h3>신뢰를 바탕으로 일해요.</h3><p>구성원 개개인의 직무 전문성을 존중합니다. 서로에게 약속한 규칙과 기한을 지켜 같은 방향으로 나아가고 있다는 것을 신뢰합니다. 이는 자유로운 소통과 뛰어난 성장의 원동력이 됩니다.</p></div><svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><path class="b" d="M9.0 84.2L152.8 141.0L191.0 77.5L47.2 20.8Z"/><path class="t" d="M80.9 112.6L152.8 141.0L191.0 77.5L119.1 49.2Z"/><path class="f" d="M47.2 20.8L119.1 49.2L119.1 37.4L47.2 9.0Z"/><path class="s" d="M9.0 84.2L47.2 20.8L47.2 9.0L9.0 72.5Z"/><path class="s" d="M107.2 69.0L119.1 49.2L119.1 37.4L107.2 57.2Z"/><path class="f" d="M119.1 49.2L191.0 77.5L191.0 65.8L119.1 37.4Z"/><path class="f" d="M9.0 84.2L80.9 112.6L80.9 100.8L9.0 72.5Z"/><path class="s" d="M80.9 112.6L92.8 92.8L92.8 81.0L80.9 100.8Z"/><path class="s" d="M152.8 141.0L191.0 77.5L191.0 65.8L152.8 129.2Z"/><path class="f" d="M80.9 112.6L152.8 141.0L152.8 129.2L80.9 100.8Z"/><path class="r" d="M64.1 66.7L135.9 95.1"/><circle class="d" cx="64.1" cy="66.7" r="4.6"/><circle class="d" cx="135.9" cy="95.1" r="4.6"/></svg></li>
+<li class="crow rv"><span class="num">02</span><div><h3>지속 가능한 도전을 계속해요.</h3><p>논리와 지식을 기반으로 원인과 방안을 찾습니다. 생산적인 토론은 지속적인 도전을 가능하게 합니다. 더불어 일과 생활의 균형과 건강한 문화를 만들고, 어제의 구성원들과 내일도 함께 나아갑니다.</p></div><svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><path class="b" d="M50.2 114.3L108.1 137.2L149.8 68.0L91.9 45.2Z"/><path class="p" d="M81.5 26.3L139.3 49.1L149.8 31.8L91.9 9.0Z"/><path class="f" d="M81.5 35.3L139.3 58.2L139.3 49.1L81.5 26.3Z"/><path class="s" d="M139.3 85.3L149.8 68.0L149.8 31.8L139.3 49.1Z"/><path class="f" d="M71.1 52.6L128.9 75.4L139.3 58.2L81.5 35.3Z"/><path class="f" d="M71.1 61.7L128.9 84.5L128.9 75.4L71.1 52.6Z"/><path class="s" d="M128.9 102.6L139.3 85.3L139.3 58.2L128.9 75.4Z"/><path class="f" d="M60.7 79.0L118.5 101.8L128.9 84.5L71.1 61.7Z"/><path class="f" d="M60.7 88.0L118.5 110.8L118.5 101.8L60.7 79.0Z"/><path class="s" d="M118.5 119.9L128.9 102.6L128.9 84.5L118.5 101.8Z"/><path class="f" d="M50.2 105.3L108.1 128.1L118.5 110.8L60.7 88.0Z"/><path class="f" d="M50.2 114.3L108.1 137.2L108.1 128.1L50.2 105.3Z"/><path class="s" d="M108.1 137.2L118.5 119.9L118.5 110.8L108.1 128.1Z"/><path class="r" d="M70.0 141.0L79.2 125.7L79.2 116.7L89.6 99.4L89.6 90.4L100.0 73.1L100.0 64.0L110.4 46.7L110.4 37.7L115.6 29.1"/><circle class="d" cx="115.6" cy="29.1" r="4.6"/></svg></li>
+<li class="crow rv"><span class="num">03</span><div><h3>실패를 두려워하지 않고 소통해요.</h3><p>새로운 것에 용기를 내어 의견을 제시합니다. 시행착오의 과정을 받아들이고 이야기하며, 발전하는 서로를 응원합니다. 명확한 전달 방식으로 구성원 모두의 시간과 에너지를 효율적으로 사용합니다.</p></div><svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><path class="b" d="M24.4 100.9L126.0 141.0L175.6 58.7L74.0 18.6Z"/><path class="t" d="M24.4 100.9L75.2 120.9L100.0 79.8L49.2 59.8Z"/><path class="f" d="M74.0 18.6L124.8 38.7L124.8 29.1L74.0 9.0Z"/><path class="s" d="M49.2 59.8L74.0 18.6L74.0 9.0L49.2 50.1Z"/><path class="s" d="M117.0 51.7L124.8 38.7L124.8 29.1L117.0 42.0Z"/><path class="f" d="M124.8 38.7L175.6 58.7L175.6 49.1L124.8 29.1Z"/><path class="f" d="M49.2 59.8L65.2 66.1L65.2 56.5L49.2 50.1Z"/><path class="s" d="M100.0 79.8L107.8 66.8L107.8 57.2L100.0 70.2Z"/><path class="f" d="M83.9 73.5L100.0 79.8L100.0 70.2L83.9 63.9Z"/><path class="s" d="M150.8 99.9L175.6 58.7L175.6 49.1L150.8 90.2Z"/><path class="s" d="M24.4 100.9L49.2 59.8L49.2 50.1L24.4 91.3Z"/><path class="f" d="M100.0 79.8L116.1 86.1L116.1 76.5L100.0 70.2Z"/><path class="s" d="M92.2 92.8L100.0 79.8L100.0 70.2L92.2 83.2Z"/><path class="f" d="M134.8 93.5L150.8 99.9L150.8 90.2L134.8 83.9Z"/><path class="f" d="M24.4 100.9L75.2 120.9L75.2 111.3L24.4 91.3Z"/><path class="s" d="M75.2 120.9L83.0 108.0L83.0 98.3L75.2 111.3Z"/><path class="s" d="M126.0 141.0L150.8 99.9L150.8 90.2L126.0 131.4Z"/><path class="f" d="M75.2 120.9L126.0 141.0L126.0 131.4L75.2 111.3Z"/><path class="r" d="M62.2 90.3L113.0 110.4L137.8 69.3L87.0 49.2L62.2 90.3"/><circle class="d" cx="62.2" cy="90.3" r="4.6"/><circle class="d" cx="113.0" cy="110.4" r="4.6"/><circle class="d" cx="137.8" cy="69.3" r="4.6"/><circle class="d" cx="87.0" cy="49.2" r="4.6"/></svg></li>
+<li class="crow rv"><span class="num">04</span><div><h3>자율적으로 결단하고, 책임감을 가져요.</h3><p>전사적인 목표에 맞춰 담당자로서의 업무와 역할을 찾아냅니다. 작은 요소도 구체적으로 이해하고, 무한한 수용보다는 자율적으로 결단합니다. 도출된 최종 결과물에 책임 의식을 가집니다.</p></div><svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><path class="b" d="M25.4 101.4L125.7 141.0L174.6 59.9L74.3 20.3Z"/><path class="f" d="M74.3 20.3L111.3 34.9L111.3 23.6L74.3 9.0Z"/><path class="s" d="M56.3 50.2L74.3 20.3L74.3 9.0L56.3 38.9Z"/><path class="f" d="M137.6 45.3L174.6 59.9L174.6 48.6L137.6 34.0Z"/><path class="s" d="M156.6 89.8L174.6 59.9L174.6 48.6L156.6 78.5Z"/><path class="s" d="M25.4 101.4L43.4 71.5L43.4 60.2L25.4 90.1Z"/><path class="f" d="M25.4 101.4L62.4 116.0L62.4 104.7L25.4 90.1Z"/><path class="s" d="M125.7 141.0L143.7 111.1L143.7 99.8L125.7 129.7Z"/><path class="f" d="M88.7 126.4L125.7 141.0L125.7 129.7L88.7 115.1Z"/><path class="g" d="M100.0 80.6L26.3 51.6"/><path class="g" d="M100.0 80.6L173.7 109.7"/><circle class="o" cx="26.3" cy="51.6" r="4"/><circle class="o" cx="173.7" cy="109.7" r="4"/><path class="r" d="M64.1 140.2L137.5 18.5"/><circle class="d" cx="137.5" cy="18.5" r="4.6"/></svg></li>
+<li class="crow rv"><span class="num">05</span><div><h3>정보를 투명하게 공유해요.</h3><p>빠르게 전달되는 팩트로 모두가 실시간으로 대응하고 소통합니다. 원인을 알고, 불필요한 일과 필요한 일을 구분하는 데이터를 쌓아 나갑니다. 이것이 우리의 전략적인 의사결정을 만듭니다.</p></div><svg class="pic" viewBox="0 0 200 150" aria-hidden="true"><path class="b" d="M33.1 101.9L132.1 141.0L166.9 83.1L67.9 44.1Z"/><path class="t" d="M33.1 101.9L132.1 141.0L166.9 83.1L67.9 44.1Z"/><path class="c" d="M67.9 44.1L166.9 83.1L166.9 48.1L67.9 9.0Z"/><path class="c" d="M33.1 101.9L67.9 44.1L67.9 9.0L33.1 66.9Z"/><path class="f" d="M60.2 85.1L76.7 91.6L76.7 85.3L60.2 78.8Z"/><path class="s" d="M76.7 91.6L84.8 78.3L84.8 72.0L76.7 85.3Z"/><path class="f" d="M60.2 78.8L76.7 85.3L84.8 72.0L68.3 65.5Z"/><path class="f" d="M87.7 96.0L104.2 102.5L104.2 86.3L87.7 79.8Z"/><path class="s" d="M104.2 102.5L112.3 89.1L112.3 72.9L104.2 86.3Z"/><path class="f" d="M87.7 79.8L104.2 86.3L112.3 72.9L95.8 66.4Z"/><path class="f" d="M115.2 106.8L131.7 113.3L131.7 86.3L115.2 79.8Z"/><path class="s" d="M131.7 113.3L139.8 100.0L139.8 73.0L131.7 86.3Z"/><path class="p" d="M115.2 79.8L131.7 86.3L139.8 73.0L123.3 66.5Z"/><path class="c" d="M132.1 141.0L166.9 83.1L166.9 48.1L132.1 105.9Z"/><path class="c" d="M33.1 101.9L132.1 141.0L132.1 105.9L33.1 66.9Z"/><circle class="d" cx="127.5" cy="76.4" r="4.6"/></svg></li>
       </ul>
     </div>
   </section>
@@ -100,7 +113,7 @@
 <li><div class="closed"><span class="st off">마감</span><span class="tt">CTO<small>서울 · 경력 · 정규직·계약직 · 기업부설연구소 · 1년 이상</small></span><span class="ar"></span></div></li>
 <li><div class="closed"><span class="st off">마감</span><span class="tt">AI 엔지니어 인턴<small>서울 · 신입 · 인턴 · 기업부설연구소</small></span><span class="ar"></span></div></li>
       </ul>
-      <h3 class="h-lg rv" style="text-align:center;margin:clamp(64px,8vw,96px) 0 32px">채용 절차</h3>
+      <h3 class="h-lg rv proc">채용 절차</h3>
       <div class="grid g4">
 <div class="card rv"><span class="num">STEP 01</span><h3>서류 전형</h3><p>채용 공고는 채용 플랫폼과 회사 홈페이지에 게시됩니다.</p></div>
 <div class="card rv"><span class="num">STEP 02</span><h3>1차 면접 <small>Online</small></h3><p>온라인으로 진행하며, 임원진과의 대화로 조직 문화 적합성을 살펴봅니다.</p></div>
