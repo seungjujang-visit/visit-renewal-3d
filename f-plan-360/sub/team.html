@@ -32,9 +32,9 @@
 .pic .g{fill:none;stroke:rgba(255,255,255,.55);stroke-width:1.2;stroke-dasharray:3 4}
 .pic .d{fill:#FF004D}.pic .o{fill:#00060C;stroke:rgba(255,255,255,.7);stroke-width:1.2}
 @media (max-width:760px){.crow{grid-template-columns:1fr;gap:12px}.pic{grid-row:1;justify-self:start;width:140px;margin-bottom:8px}}
-.person{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:28px}
+.person{margin:0;display:flex;flex-direction:column;justify-content:space-between;gap:16px}
 .person blockquote{margin:0;color:var(--t2);font-size:15px;line-height:1.8}
-.person figcaption{display:flex;gap:10px;align-items:baseline;padding-top:18px;border-top:1px solid var(--line)}
+.person figcaption{display:flex;gap:10px;align-items:baseline}
 .person b{font-size:17px}.person span{color:var(--t4);font-size:14px}
 .jobs a,.jobs .closed{display:grid;grid-template-columns:80px 1fr 20px;gap:20px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
 .jobs li:first-child>*{border-top:0}
@@ -44,13 +44,15 @@
 .jobs .tt{font-size:16px;font-weight:700;color:var(--t1)}
 .jobs .closed .tt{color:var(--t3)}
 .jobs .tt small{display:block;font-size:13px;font-weight:500;color:var(--t4);margin-top:4px}
-.jobs .st{justify-self:start;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--grad);color:#fff}
+.jobs .st{justify-self:start;font-size:13px;font-weight:700;padding:4px 10px;border-radius:999px;background:#DB0042;color:#fff}
 .plan-ds .jobs .st.off{background:rgba(255,255,255,.12);color:var(--t3)}
 .proc{text-align:center;margin:clamp(64px,8vw,96px) 0 32px}
 @media (min-width:1024px){.proc{text-align:left}}
 @media (max-width:600px){.jobs a,.jobs .closed{grid-template-columns:1fr 16px;gap:8px 12px;padding:18px}.jobs .st{grid-column:1/-1}}
 .card h3 small{font:500 13px var(--f-en);color:var(--t4);margin-left:6px}
-.notes{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:6px;color:var(--t4);font-size:13px;text-align:center}
+.notes{list-style:none;margin:28px 0 0;padding:0;display:grid;gap:8px;color:rgba(255,255,255,.82);font-size:14px;line-height:1.65}
+.notes li{position:relative;padding-left:14px}
+.notes li::before{content:"";position:absolute;left:0;top:.72em;width:4px;height:4px;border-radius:50%;background:var(--t4)}
 #coffee{padding-bottom:clamp(40px,6vw,80px)}
 </style>
 <script src="../i18n.js?v=e1a48ce0" defer></script>
