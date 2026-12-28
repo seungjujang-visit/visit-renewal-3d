@@ -99,9 +99,9 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="plan"] footer [data-fname]{color:#C70039!important}
 [data-mode="plan"] a:focus-visible,[data-mode="plan"] button:focus-visible{outline-color:#0B0D0F}
 [data-mode="plan"] footer [data-nav]{background:#0B0D0F!important;border-color:#0B0D0F!important;color:#fff}
-[data-mode="plan"] footer [data-nav]:hover{background:#C70039!important;border-color:#C70039!important}
-/* 도면에서는 돌아갈 방이 없으므로 아래쪽 화살표는 비활성 모양으로 자리만 지킴 */
-[data-mode="plan"] footer [data-prev],[data-mode="plan"] footer [data-prev]:hover{opacity:1;background:rgba(255,255,255,.6)!important;border-color:rgba(11,13,15,.14)!important;color:rgba(11,13,15,.3);cursor:default}
+@media (hover:hover){[data-mode="plan"] footer [data-nav]:hover{background:#C70039!important;border-color:#C70039!important}}
+/* 도면에서 더 갈 방이 없는 쪽 화살표는 비활성 모양으로 자리만 지킴 */
+[data-mode="plan"] footer [data-nav][aria-disabled="true"],[data-mode="plan"] footer [data-nav][aria-disabled="true"]:hover{opacity:1;background:rgba(255,255,255,.6)!important;border-color:rgba(11,13,15,.14)!important;color:rgba(11,13,15,.3);cursor:default}
 @media (prefers-reduced-motion:reduce){[data-hud] section *,header *,footer *,.pl-mini,.pl-tag,.pl-enter{transition:none!important}}
 /* 모바일 */
 [data-walk-m] section[data-st="0"]{transition:translate .7s ease}
@@ -976,34 +976,50 @@ class Walk extends DCLogic {
 class Component extends Walk {
   state = { scene: 0, idxOpen: false, plan: !/^#[1-7]$/.test(window.location.hash || '') };
   pk = this.state.plan ? 0 : 1; pTo = this.pk; pFrom = 0; pT = null; pDur = 1;
-  hov = -1; hv = [0, 0, 0, 0, 0, 0, 0]; pi = null; visited = false; dn = null;
+  hov = -1; sel = -1; hv = [0, 0, 0, 0, 0, 0, 0]; pi = null; visited = false; dn = null;
 
   componentDidMount() {
-    // 도면이 떠 있을 때의 키: 위쪽 = 들어가기. 360 공간에서 Esc = 도면으로
+    // 도면이 떠 있을 때의 키: 위·아래 = 방 고르기, Enter = 고른 방으로 들어가기. 360 공간에서 Esc = 도면으로
     this.onKey2 = (ev) => {
       if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
       if (this.pTo === 1) { if (ev.key === 'Escape') { ev.preventDefault(); this.toPlan(); } return; }
-      if (/^(Arrow|Page|Home$|End$)/.test(ev.key)) { ev.preventDefault(); ev.stopImmediatePropagation(); if (ev.key === 'ArrowUp' || ev.key === 'PageDown') this.enter(Math.round(this.u)); }
+      if (/^(Arrow|Page|Home$|End$)/.test(ev.key)) { ev.preventDefault(); ev.stopImmediatePropagation(); if (ev.key === 'ArrowUp' || ev.key === 'PageDown') this.step(1); else if (ev.key === 'ArrowDown' || ev.key === 'PageUp') this.step(-1); }
+      else if (ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('a,button'))) { ev.preventDefault(); this.enter(this.spot()); }
     };
     window.addEventListener('keydown', this.onKey2, true);
     super.componentDidMount();
   }
   componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('keydown', this.onKey2, true); }
 
+  // 도면의 화살표: 들어가지 않고 다음·이전 방의 이름표를 검정으로 강조 (sel: 고른 방, -1이면 지금 방)
+  spot() { return this.sel >= 0 ? this.sel : Math.round(this.u); }
+  arrows() {
+    const n = this.spot(), nm = (i) => (i === 3 ? '' : '0' + this.NUM[i] + ' ') + this.ST[i].n;
+    return { prevOff: n > 0 ? 'false' : 'true', prevLabel: n > 0 ? '이전 공간 ' + nm(n - 1) : '이전 공간 없음 (첫 공간)', nextOff: n < 6 ? 'false' : 'true', nextLabel: n < 6 ? '다음 공간 ' + nm(n + 1) : '다음 공간 없음 (마지막 공간)' };
+  }
+  step(d) {
+    const n = this.spot() + d; if (this.pT != null || n < 0 || n > 6) return;
+    this.sel = n; this.hov = -1;
+    const a = this.arrows(); // 다시 그리지 않고 버튼만 고침 (초점과 움직임이 끊기지 않게)
+    this.r2.querySelectorAll('footer [data-nav]').forEach((b) => {
+      const k = b.hasAttribute('data-prev') ? 'prev' : 'next';
+      b.setAttribute('aria-disabled', a[k + 'Off']); b.setAttribute('aria-label', a[k + 'Label']); b.setAttribute('title', a[k + 'Label']);
+    });
+  }
   settle() { this.u = Math.round(this.cur()); this.t0 = -1; this.cutTo = null; this.cutT = null; this.turnTo = null; this.turnT = null; this.vy = 0; this.vp = 0; this.drag = null; }
   fly(to, ms) { this.pFrom = this.pk; this.pTo = to; this.pT = performance.now(); this.pDur = this.reduce ? 1 : Math.max(200, ms * Math.abs(to - this.pk)); this.wheelAt = performance.now() + this.pDur - 500; this.wheelAcc = 0; }
 
   enter(i) {
     i = Math.max(0, Math.min(6, i));
     if (this.pk > 0.5) { this.settle(); }
-    this.settle(); this.u = i; this.lookY = 0; this.lookP = 0; this.hov = -1; this.visited = true;
+    this.settle(); this.u = i; this.lookY = 0; this.lookP = 0; this.hov = -1; this.sel = -1; this.visited = true;
     if (!this.reduce) { this.intro = 1; this.ti = null; }
     this.fly(1, 1900);
     this.mark(i); this.setState({ scene: i, plan: false });
   }
   toPlan() {
     if (this.pTo === 0) return;
-    this.settle(); this.visited = true; this.pi = 1; this.fly(0, 1500);
+    this.settle(); this.sel = -1; this.visited = true; this.pi = 1; this.fly(0, 1500);
     try { if (/^https?:$/.test(window.location.protocol)) window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* not allowed here */ }
     document.title = this.title0; this.setState({ scene: this.u, plan: true });
   }
@@ -1054,7 +1070,9 @@ class Component extends Walk {
     if (this.reduce) this.pi = 1;
     else if (this.pi !== 1) { if (this.pi0 == null) this.pi0 = now; this.pi = Math.min(1, Math.max(0, (now - this.pi0 - 350) / 1500)); }
     this.hx += (this.px - this.hx) * 0.06;
-    for (let n = 0; n < 7; n++) this.hv[n] += ((n === this.hov ? 1 : 0) - this.hv[n]) * (this.reduce ? 1 : 0.14);
+    // 강조할 방: 가리킨 방이 먼저, 없으면 화살표로 고른 방이나 지금 방 (첫 화면은 Main). 들어가고 나오는 동안에는 없음
+    const lit = this.hov >= 0 ? this.hov : this.pTo === 0 && this.pT == null && this.pi > 0.55 ? this.spot() : -1;
+    for (let n = 0; n < 7; n++) this.hv[n] += ((n === lit ? 1 : 0) - this.hv[n]) * (this.reduce ? 1 : 0.14);
     const out = P.draw(cv.getContext('2d'), W, H, dpr, { k: k, i: i, look: this.lookY, intro: this.pi, hv: this.hv, u: this.u, t: t, px: this.hx, still: this.reduce, here: this.visited });
     this.hits = out.hit;
     // 방 이름표
@@ -1063,7 +1081,7 @@ class Component extends Walk {
     if (ta > 0.01) { const pos = P.spread(out.tags, this.tags); this.tags.forEach((el, n) => {
       const p = pos[n]; if (!p) return;
       el.style.transform = 'translate(' + p[0].toFixed(1) + 'px,' + p[1].toFixed(1) + 'px) translate(-50%,-50%)';
-      const on = n === this.hov ? '1' : '0'; if (el.getAttribute('data-on') !== on) el.setAttribute('data-on', on);
+      const on = n === lit ? '1' : '0'; if (el.getAttribute('data-on') !== on) el.setAttribute('data-on', on);
     }); }
     // 첫 문장은 Main에 들어갈 때 그대로 남고, 다른 방으로 가면 그 방의 글로 바뀜
     this.flats.forEach((el) => {
@@ -1072,7 +1090,7 @@ class Component extends Walk {
       el.__o = null; el.style.opacity = o.toFixed(2); el.style.visibility = o <= 0.01 ? 'hidden' : 'visible';
     });
     // 왼쪽 아래: 가리킨 방의 번호와 이름
-    const w = this.hov >= 0 ? this.hov : i;
+    const w = lit >= 0 ? lit : i;
     if (this.lastF !== w && this.fnum) { this.lastF = w; this.fnum.textContent = '0' + this.NUM[w]; this.fname.textContent = this.NAME[w]; }
   }
   turnDeg() { const k = Math.min(1, (performance.now() - this.turnT) / 700), e = k * k * (3 - 2 * k); return (this.turnTo != null ? e : e - 1) * 180; }
@@ -1103,17 +1121,16 @@ class Component extends Walk {
     wrap('onLeave', () => { this.hov = -1; this.px = 0; });
     wrap('onWheel', (ev) => {
       if (performance.now() - this.wheelAt < 900) return;
-      this.wheelAcc = Math.max(0, this.wheelAcc + ev.deltaY); if (this.wheelAcc > 50) this.enter(Math.round(this.u));
+      this.wheelAcc = Math.max(0, this.wheelAcc + ev.deltaY); if (this.wheelAcc > 50) this.enter(this.spot());
     });
     v.mode = this.pk < 0.4 ? 'plan' : 'walk';
     v.home = (ev) => { if (ev && ev.preventDefault) ev.preventDefault(); if (!this.moved) this.toPlan(); };
-    v.miniGo = () => { if (this.moved) return; if (this.pTo === 0) this.enter(Math.round(this.u)); else this.toPlan(); };
-    v.enter = () => { this.enter(Math.round(this.u)); };
+    v.miniGo = () => { if (this.moved) return; if (this.pTo === 0) this.enter(this.spot()); else this.toPlan(); };
+    v.enter = () => { this.enter(this.spot()); };
     v.tagFocus = (ev) => { this.hov = Number(ev.currentTarget.getAttribute('data-tag')); };
     v.tagBlur = () => { this.hov = -1; };
     if (sc === 0) { v.prevOff = 'false'; v.prevLabel = 'Top view'; }
-    // 도면의 화살표: 왼쪽 아래에 적힌 방으로 들어감 (Contact를 보고 나와도 다시 들어갈 수 있게)
-    if (this.state.plan) { v.next = () => { this.enter(Math.round(this.u)); }; v.nextOff = 'false'; v.nextLabel = '0' + this.NUM[sc] + ' ' + this.NAME[sc] + ' · 360 view'; v.prev = () => {}; v.prevOff = 'true'; v.prevLabel = '이전 공간 없음 (첫 공간)'; }
+    if (this.state.plan) Object.assign(v, this.arrows(), { next: () => { this.step(1); }, prev: () => { this.step(-1); } });
     return v;
   }
 }
