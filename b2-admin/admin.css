@@ -1,4 +1,4 @@
-/* VISIT 관리자 시안 (B′안). 밝은 화면, 버튼 모양은 둥근 사각형 하나로 통일 */
+/* VISIT 관리자 시안 (F안). 밝은 화면, 버튼 모양은 둥근 사각형 하나로 통일 */
 :root{--bg:#F5F5F4;--card:#fff;--line:#E4E4E2;--line2:#D0D0CD;--t1:#0B0D0F;--t2:#3D4146;--t3:#5B6066;--acc:#C70039;--acc2:#FF004D;--ok:#0B6B3A;--okbg:#E5F4EB;--warn:#8A4B00;--warnbg:#FDF0DC;--newbg:#FDE7EC;--r:8px;--side:232px}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}

@@ -1,4 +1,4 @@
-/* VISIT 관리자 시안 (B′안). 서버 없이 화면에서만 동작합니다. */
+/* VISIT 관리자 시안 (F안). 서버 없이 화면에서만 동작합니다. */
 (function(){
   const $=(s,r)=>(r||document).querySelector(s), $$=(s,r)=>[...(r||document).querySelectorAll(s)];
   const esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -79,7 +79,7 @@
     const u=ui.news,years=[...new Set(news.map(n=>n.date.slice(0,4)))].sort().reverse();
     const rows=news.filter(n=>(!u.year||n.date.startsWith(u.year))&&(!u.q||n.title.toLowerCase().includes(u.q.toLowerCase()))&&(!u.show||(u.show==='main'?n.main:u.show==='open'?n.open:!n.open)));
     const mainN=news.filter(n=>n.main).length;
-    return `<div class="head"><div><h1>뉴스</h1><p>Newsroom 페이지와 메인 06 Newsroom 공간에 나오는 기사입니다. 메인에는 최대 3건이 나옵니다.</p></div>
+    return `<div class="head"><div><h1>뉴스</h1><p>Newsroom 페이지와 메인 05 Newsroom 공간에 나오는 기사입니다. 메인에는 최대 3건이 나옵니다.</p></div>
       <div class="acts"><button type="button" class="btn" data-act="news-pv">화면 미리보기</button><button type="button" class="btn pri" data-act="news-new">뉴스 등록</button></div></div>
     <div class="bar">
       <div class="grow"><label class="sr" for="q-news">제목 검색</label><input class="field" id="q-news" type="search" placeholder="제목으로 검색" value="${esc(u.q)}"></div>
@@ -204,7 +204,7 @@
   const refs=(typeof REFS!=='undefined'?REFS:[]).map(r=>({id:++uid,title:r[0],sub:r[1],date:r[2],thumb:r[3],open:true}));
   // 로고 이름은 시안 데이터에 없어 번호로 채운 임시 이름
   const logos=(typeof LOGOS!=='undefined'?LOGOS:[]).map((s,k)=>({id:++uid,src:s,name:'고객사 '+(k+1)}));
-  const logoSrc=s=>/^(https?:)?\/\//.test(s)?s:'../b2-sub/'+s;
+  const logoSrc=s=>/^(https?:)?\/\//.test(s)?s:'../f-plan-360/sub/'+s;
   function viewRefs(){
     const c=ui.refs.tab==='case';
     return `<div class="head"><div><h1>레퍼런스</h1><p>Reference 페이지에 나오는 고객 사례와 고객사 로고입니다. 목록 순서대로 화면에 나옵니다.</p></div>
@@ -257,10 +257,10 @@
     const b=$('[data-act="'+act+'"][data-id="'+id+'"]');if(b&&!b.disabled)b.focus();
   }
 
-  // ---------- 메인 수치: 메인 05 Growth 공간의 숫자 4개 ----------
+  // ---------- 메인 수치: 메인 04 Team 공간의 숫자 4개 ----------
   const stats=[{label:'누적 콘텐츠 · 2026 Q1',value:'1,219',unit:'만건'},{label:'누적 투자금액',value:'11',unit:'억+'},{label:'작년도 대비 성장률',value:'130',unit:'%'},{label:'국내 민간 지도 공급',value:'최초',unit:''}];
   function viewStats(){
-    return `<form id="stats-form" novalidate><div class="head"><div><h1>메인 수치</h1><p>메인 05 Growth 공간에 나오는 숫자 4개입니다. 항목 이름에 기준 시점을 함께 적을 수 있습니다.</p></div>
+    return `<form id="stats-form" novalidate><div class="head"><div><h1>메인 수치</h1><p>메인 04 Team 공간에 나오는 숫자 4개입니다. 항목 이름에 기준 시점을 함께 적을 수 있습니다.</p></div>
       <div class="acts"><button type="button" class="btn" data-act="stat-pv">화면 미리보기</button><button type="submit" class="btn pri">저장</button></div></div>
     <div class="sgrid">${stats.map((s,k)=>`<fieldset class="card scard"><legend class="sr">수치 ${k+1}</legend>
       <p class="sbig" aria-hidden="true"><b data-sv="${k}">${esc(s.value)}</b><span data-su="${k}">${esc(s.unit)}</span><small data-sl="${k}">${esc(s.label)}</small></p>
@@ -284,7 +284,7 @@
       return h;
     }).join('\n');
   }
-  fetch('../b2-sub/privacy.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
+  fetch('../f-plan-360/sub/privacy.html').then(r=>r.ok?r.text():Promise.reject()).then(t=>{
     const d=new DOMParser().parseFromString(t,'text/html'),lead=d.querySelector('.phero .lead');
     const lines=[...d.querySelectorAll('article.prose > *')].map(e=>{
       const x=e.textContent.trim();
@@ -379,7 +379,7 @@
 
   // ---------- 화면 미리보기: 같은 저장소의 시안 페이지를 띄우고 어드민 내용을 그 위에 반영 ----------
   const pv=$('#pv');
-  const PV={news:[['main','메인 Newsroom 공간'],['list','Newsroom 페이지']],jobs:[['team','Team 페이지 채용 목록']],refs:[['case','Reference 페이지 · 고객 사례'],['logo','Reference 페이지 · 고객사 로고']],stats:[['growth','메인 Growth 공간']],privacy:[['privacy','개인정보 처리방침 페이지']]};
+  const PV={news:[['main','메인 Newsroom 공간'],['list','Newsroom 페이지']],jobs:[['team','Team 페이지 채용 목록']],refs:[['case','Reference 페이지 · 고객 사례'],['logo','Reference 페이지 · 고객사 로고']],stats:[['stat','메인 Team 공간']],privacy:[['privacy','개인정보 처리방침 페이지']]};
   const SIZE={pc:[1360,800],mo:[375,740]};
   let pvS=null;
   function openPv(kind,data,note,view){
@@ -388,9 +388,9 @@
   }
   function pvSrc(){
     const s=pvS;
-    if(s.view==='main')return (s.dev==='mo'?'../b2-walkthrough-360-mobile.html':'../b2-walkthrough-360.html')+'#6';
-    if(s.view==='growth')return (s.dev==='mo'?'../b2-walkthrough-360-mobile.html':'../b2-walkthrough-360.html')+'#5';
-    return {list:'../b2-sub/news.html',team:'../b2-sub/team.html',case:'../b2-sub/reference.html',logo:'../b2-sub/reference.html',privacy:'../b2-sub/privacy.html'}[s.view];
+    if(s.view==='main')return (s.dev==='mo'?'../f-plan-360/mobile.html':'../f-plan-360/index.html')+'#6';
+    if(s.view==='stat')return (s.dev==='mo'?'../f-plan-360/mobile.html':'../f-plan-360/index.html')+'#5';
+    return {list:'../f-plan-360/sub/news.html',team:'../f-plan-360/sub/team.html',case:'../f-plan-360/sub/reference.html',logo:'../f-plan-360/sub/reference.html',privacy:'../f-plan-360/sub/privacy.html'}[s.view];
   }
   function drawPv(){
     const s=pvS,views=PV[s.kind];
@@ -416,7 +416,7 @@
     const s=pvS,d=fr.contentDocument,w=fr.contentWindow;
     if(s.view==='main'){
       const mains=s.data.filter(n=>n.open&&n.main).slice(0,3);
-      const cards=[...d.querySelectorAll('a.w-flat[data-st="5"]')].filter(a=>/^\s*\d{4}\.\d\d\.\d\d/.test(a.textContent));
+      const cards=[...d.querySelectorAll('.w-flat[data-st="5"] a')].filter(a=>/^\s*\d{4}\.\d\d\.\d\d/.test(a.textContent));
       cards.forEach((a,k)=>{
         const n=mains[k];
         if(!n){a.style.display='none';return;}
@@ -430,7 +430,7 @@
         +"list.addEventListener('error',e=>{if(e.target.tagName==='IMG')e.target.style.visibility='hidden';},true);render();");
       d.querySelectorAll('.rv').forEach(e=>e.classList.add('in'));
       const y=d.getElementById('years');if(y)w.scrollTo(0,y.getBoundingClientRect().top+w.scrollY-110);
-    }else if(s.view==='growth'){
+    }else if(s.view==='stat'){
       const dl=[...d.querySelectorAll('dl')].find(x=>x.querySelectorAll('dt').length>=4);if(!dl)return;
       [...dl.children].forEach((div,k)=>{
         const v=s.data[k],dt=div.querySelector('dt'),dd=div.querySelector('dd');if(!v||!dt||!dd)return;
@@ -479,7 +479,7 @@
     const r=route(),main=$('#main');
     const act=document.activeElement,fid=keep&&act&&act.id,pos=fid&&act.selectionStart;
     main.innerHTML=VIEWS[r]();
-    document.title=TITLES[r]+' · VISIT 관리자 — B′안 시안';
+    document.title=TITLES[r]+' · VISIT 관리자 — F안 시안';
     $$('[data-nav]').forEach(a=>a.dataset.nav===r?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
     const curNav=$('[data-nav][aria-current="page"]'),side=$('.side');if(curNav&&side.scrollWidth>side.clientWidth)side.scrollLeft=curNav.offsetLeft-(side.clientWidth-curNav.offsetWidth)/2;
     $('[data-count="news"]').textContent=news.length;$('[data-count="jobs"]').textContent=jobs.filter(j=>j.open).length||'';
@@ -556,7 +556,7 @@
     e.preventDefault();
     const rules=[];stats.forEach((s,k)=>{rules.push(['label'+k,'항목 이름을 입력해 주세요.'],['value'+k,'값을 입력해 주세요.']);});
     if(!check(f,rules))return;
-    statsFromForm(f).forEach((v,k)=>Object.assign(stats[k],v));toast('메인 수치를 저장했습니다.',['stats','growth']);
+    statsFromForm(f).forEach((v,k)=>Object.assign(stats[k],v));toast('메인 수치를 저장했습니다.',['stats','stat']);
   });
   addEventListener('hashchange',()=>{render();$('#main').focus();scrollTo(0,0);});
   render();
