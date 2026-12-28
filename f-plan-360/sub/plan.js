@@ -1,17 +1,17 @@
 (function(){
   const PLAN='ds', HOME='../index.html', HOME_M='../mobile.html', LOGO='logo_white.png';
   // 상세페이지 → 워크스루의 어느 공간에서 들어왔는지 (돌아갈 공간)
-  const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[2,'About'],contact:[7,'Contact'],coffeechat:[2,'About']};
-  const ORDER=[['business','About','business.html'],['shop','Service','shop.html'],['tech','Technology','tech.html'],['store','Store','store.html'],['news','Newsroom','news.html'],['team','Team','team.html']];
+  const ROOM={business:[2,'About'],reference:[2,'About'],shop:[3,'Service'],store:[3,'Service'],tech:[4,'Technology'],news:[6,'Newsroom'],team:[5,'Team'],contact:[7,'Contact'],coffeechat:[5,'Team']};
+  const ORDER=[['business','About','business.html'],['shop','Service','shop.html'],['tech','Technology','tech.html'],['store','Store','store.html'],['team','Team','team.html'],['news','Newsroom','news.html']];
   const page=()=>document.body.dataset.page||'';
-  const home=()=>(HOME_M&&matchMedia('(max-width:860px)').matches)?HOME_M:HOME;
+  const home=()=>(HOME_M&&matchMedia('(max-width:500px),(max-width:860px) and (min-height:500px)').matches)?HOME_M:HOME;
   const put=html=>document.currentScript.insertAdjacentHTML('beforebegin',html);
   const on=c=>c?' class="on" aria-current="page"':'';
   const onp=c=>c?' class="on" aria-current="true"':'';
   const ARROW_L='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>';
   const ARROW_R='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 
-  // 헤더: A안 모양 GNB (Main / About / Service / Newsroom / Team, KR | EN)
+  // 헤더: A안 모양 GNB (Main / About / Service / Team / Newsroom / Contact, KR | EN)
   VISIT.header=function(){
     const p=page(), shop=['shop','tech','store'].includes(p);
     put(`<header class="hdr" id="hdr">
@@ -28,8 +28,8 @@
           <a href="store.html"${on(p==='store')}>Store</a>
         </div>
       </div>
-      <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="team.html"${on(p==='team')}>Team</a>
+      <a href="news.html"${on(p==='news')}>Newsroom</a>
       <a href="${home()}#7">Contact</a>
     </nav>
     <div class="hright"><div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div></div>
@@ -40,9 +40,10 @@
   <a href="${home()}">Main</a>
   <a href="business.html"${on(p==='business')}>About</a>
   <div class="mgrp"><a href="shop.html"${onp(shop)}>Service</a><div class="msub"><a href="shop.html"${on(p==='shop')}>RoundPic</a><a href="tech.html"${on(p==='tech')}>Technology</a><a href="store.html"${on(p==='store')}>Store</a></div></div>
-  <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="team.html"${on(p==='team')}>Team</a>
+  <a href="news.html"${on(p==='news')}>Newsroom</a>
   <a href="${home()}#7">Contact</a>
+  <div class="lang"><b aria-current="true">KR</b><i aria-hidden="true">|</i><span>EN</span></div>
 </nav>`);
     if(shop){const dd=document.querySelector('.hdr .gnb .dd.auto');if(dd){const sc=()=>{if(scrollY>40)off();},off=()=>{dd.classList.remove('auto');removeEventListener('scroll',sc);};addEventListener('scroll',sc,{passive:true});dd.addEventListener('mouseleave',off);}}
   };
@@ -50,7 +51,7 @@
   const idx=()=>{const k=page()==='reference'?'business':page();return ORDER.findIndex(o=>o[0]===k);};
   const pad=n=>String(n).padStart(2,'0');
   // 헤더 메뉴와 같은 묶음: [이름, 주소, 속한 페이지]
-  const GNB=[['About','business.html',['business','reference']],['Service','shop.html',['shop','tech','store']],['Newsroom','news.html',['news']],['Team','team.html',['team']]];
+  const GNB=[['About','business.html',['business','reference']],['Service','shop.html',['shop','tech','store']],['Team','team.html',['team']],['Newsroom','news.html',['news']]];
   const SUBS=[['shop','RoundPic','shop.html'],['tech','Technology','tech.html'],['store','Store','store.html']];
   const gof=k=>GNB.findIndex(g=>g[2].includes(k)), gi=()=>gof(page()), gno=k=>gof(ORDER[k][0])+2, GN=GNB.length+2;
   const prevNext=()=>{const i=idx(),n=ORDER.length;return i<0?[null,ORDER[0]]:[i>0?ORDER[i-1]:null,ORDER[(i+1)%n]];};

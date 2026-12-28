@@ -52,7 +52,7 @@ window.PlanView = (function () {
 
   /* o: { k 0(도면)~1(방 안), i 들어가는 방, look 둘러본 각도, intro 0~1, hv[7] 가리킨 정도, u 현재 위치, t, px, still } */
   function draw(g, W, H, dpr, o) {
-    var k = o.k, wide = W >= 860, mix = ss(.18, .6, k), intro = o.intro, i = o.i;
+    var k = o.k, wide = W >= 860 || W > H * 1.3, mix = ss(.18, .6, k), intro = o.intro, i = o.i;
     var C = function (a, b, al) { return 'rgba(' + Math.round(lerp(a[0], b[0], mix)) + ',' + Math.round(lerp(a[1], b[1], mix)) + ',' + Math.round(lerp(a[2], b[2], mix)) + ',' + al.toFixed(3) + ')'; };
     var INK = [11, 13, 15], WHT = [255, 255, 255], NIGHT = [0, 6, 12];
     g.setTransform(dpr, 0, 0, dpr, 0, 0);

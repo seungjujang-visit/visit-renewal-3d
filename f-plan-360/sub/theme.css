@@ -318,3 +318,9 @@ body.plan-ds .phero h1,body.plan-ds .phero h1.h-code{font-size:clamp(36px,3.86vw
 @media (max-width:860px){body.plan-ds .phero h1,body.plan-ds .phero h1.h-code{font-size:clamp(28px,8.1vw,40px)!important}}
 /* 어두운 히어로 위 App Store 아이콘은 B′안처럼 흰색 */
 body.plan-ds .phero img[style*="invert"]{filter:invert(1)!important}
+/* 모바일 메뉴 맨 아래의 언어 전환 */
+.plan-ds .mnav .lang{display:flex;gap:10px;margin:20px 0 0;font:500 16px Poppins,sans-serif;color:#5B6066}
+.plan-ds .mnav .lang b,.plan-ds .mnav .lang span{display:flex;align-items:center;min-width:32px;min-height:44px;font-weight:500}
+.plan-ds .mnav .lang i{display:flex;align-items:center;font-style:normal}
+.plan-ds .mnav .lang [data-vl="on"]{color:#0B0D0F!important}
+.plan-ds .mnav .lang [data-vl="off"]{color:#5B6066!important}
