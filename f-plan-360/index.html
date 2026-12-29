@@ -74,8 +74,6 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 /* 글자와 버튼 색은 도면이 어두워지는 순간 한 번만 바뀜 */
 [data-hud] section[data-st="0"] *,header img,header button,header a,footer span,footer p{transition:color .35s ease,background-color .35s ease,filter .35s ease,opacity .35s ease}
 .pl-only{display:none}
-.pl-enter{transition:opacity .25s ease,visibility .25s ease,filter .15s ease}
-[data-mode="walk"] .pl-enter{opacity:0;visibility:hidden}
 [data-mode="plan"]{cursor:default}
 [data-mode="plan"] .pl-only{display:block}
 [data-mode="plan"] .walk-only{display:none}
@@ -105,7 +103,7 @@ header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
 @media (hover:hover){[data-mode="plan"] footer [data-nav]:hover{background:#C70039!important;border-color:#C70039!important}}
 /* 도면에서 더 갈 방이 없는 쪽 화살표는 비활성 모양으로 자리만 지킴 */
 [data-mode="plan"] footer [data-nav][aria-disabled="true"],[data-mode="plan"] footer [data-nav][aria-disabled="true"]:hover{opacity:1;background:rgba(255,255,255,.6)!important;border-color:rgba(11,13,15,.14)!important;color:rgba(11,13,15,.3);cursor:default}
-@media (prefers-reduced-motion:reduce){[data-hud] section *,header *,footer *,.pl-mini,.pl-tag,.pl-enter{transition:none!important}}
+@media (prefers-reduced-motion:reduce){[data-hud] section *,header *,footer *,.pl-mini,.pl-tag{transition:none!important}}
 /* 모바일 */
 [data-walk-m] section[data-st="0"]{transition:translate .7s ease}
 [data-walk-m][data-mode="plan"] section[data-st="0"]{translate:0 -205px}
@@ -258,7 +256,7 @@ header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
       <p style="margin: 0; font-family: Poppins, sans-serif; font-weight: 600; font-size: 26px; line-height: 1.4; color: {{accent}}">Indoor · Outdoor · 360°</p>
       <h1 class="v-t" style="margin: 0; font-size: 72px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
       <p class="v-b" style="margin: 0; max-width: 560px; font-size: 25px; line-height: 1.55; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
-      <div style="display: flex; gap: 14px"><a class="w-cta w-cta-l" href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 72px; padding: 0 38px; border-radius: 10px; background: #ffffff; color: #212324; font-weight: 700; font-size: 25px"><span style="color: #D6003F">360VR</span> 서비스 보러가기<span class="w-sr"> (새 창에서 열림)</span></a><button type="button" class="w-cta pl-enter" onClick="{{ enter }}" style="border: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 72px; padding: 0 38px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 25px">360 공간 걷기</button></div>
+      <div style="display: flex; gap: 14px"><a class="w-cta w-cta-l" href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 72px; padding: 0 38px; border-radius: 10px; background: #ffffff; color: #212324; font-weight: 700; font-size: 25px"><span style="color: #D6003F">360VR</span> 서비스 보러가기<span class="w-sr"> (새 창에서 열림)</span></a></div>
     </section>
     <section data-st="1" class="w-flat" style="width: 660px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(-480px, -40px) translate(-50%, -50%)">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">We're</h2>
