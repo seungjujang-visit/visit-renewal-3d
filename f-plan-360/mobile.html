@@ -111,7 +111,7 @@ header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
 [data-walk-m][data-mode="plan"] section[data-st="0"]{transform:translate(0,var(--yp,-305px)) translate(-50%,-50%) scale(var(--sp,1))!important}
 @media (prefers-reduced-motion:reduce){[data-walk-m] section[data-st="0"]{transition:none}}
 [data-news="2"] .v-news3,[data-short] [data-mode="plan"] .m-lead{display:none!important}
-.m-hint{position:absolute;z-index:4;left:20px;right:138px;bottom:86px;font-size:13px;line-height:18px;color:#B8BCC2;pointer-events:none}
+.m-hint{position:absolute;z-index:4;left:20px;right:20px;bottom:80px;font-size:13px;line-height:18px;color:#B8BCC2;pointer-events:none}
 [data-mode="plan"] .m-hint{color:#5B6066}
 /* 방 안에서는 로고 줄 아래 가운데. 이동 안내는 여기 하나만 두고 문 아래 안내는 숨김 */
 [data-mode="walk"] .m-hint{left:20px;right:20px;top:84px;bottom:auto;text-align:center}
@@ -121,9 +121,12 @@ header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
 [data-walk-m] .pl-tag{min-height:32px;padding:0 9px;gap:6px;font-size:12px;border-radius:8px}
 [data-walk-m] .pl-tag b{font-size:11px}
 [data-walk-m] .pl-tag::after{content:"";position:absolute;inset:-6px 0}
-[data-walk-m] .pl-mini{right:20px;bottom:82px;width:106px;gap:5px}
+/* 모바일은 밀기와 문 앞 버튼으로 이동하므로 화살표를 빼고, 방 번호와 Top view를 한 줄에 둠 */
+[data-walk-m] footer [data-nav]{display:none!important}
+[data-walk-m] footer{min-height:72px;box-sizing:border-box}
+[data-walk-m] .pl-mini{right:20px;bottom:24px;width:106px;gap:5px}
 [data-walk-m] .pl-mini canvas{width:32px;height:32px}
-@media (max-height:700px){[data-walk-m] .pl-mini{width:98px;bottom:80px;gap:3px;padding:0 3px}}
+@media (max-height:700px){[data-walk-m] .pl-mini{width:98px;gap:3px;padding:0 3px}}
 [data-walk-m] .pl-mini span{font-size:12px;line-height:16px}
 /* 언어 표시: 번역 스크립트가 처음 색을 고정하므로 화면에 맞춰 다시 지정 */
 [data-mode="walk"] header a[data-vl="on"]{color:#fff!important}
@@ -913,7 +916,7 @@ class Walk extends DCLogic {
       });
     }
     if (this.rest > 0.01) {
-      const dg = g.createLinearGradient(0, 0, W, 0), da = 0.62 * this.rest;
+      const dg = g.createLinearGradient(0, 0, W, 0), da = 0.82 * this.rest; // 모바일은 글이 배경 바로 위에 있어 PC(0.62)보다 더 가라앉힘. 밀거나 둘러보면 다시 밝아짐
       dg.addColorStop(0, 'rgba(0,6,12,' + da.toFixed(3) + ')'); dg.addColorStop(0.5, 'rgba(0,6,12,' + (da * 0.9).toFixed(3) + ')'); dg.addColorStop(1, 'rgba(0,6,12,' + da.toFixed(3) + ')');
       g.fillStyle = dg; g.fillRect(0, 0, W, H);
     }
