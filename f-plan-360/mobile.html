@@ -1033,6 +1033,7 @@ class Component extends Walk {
       if (m) this.go(Number(m[1]) - 1); else this.toPlan();
     };
     window.addEventListener('popstate', this.onPop);
+    window.addEventListener('visit-refit', () => { this.refit = true; }); // 관리자 미리보기가 글을 바꾼 뒤 알림
     if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.refit = true; });
     super.componentDidMount();
   }

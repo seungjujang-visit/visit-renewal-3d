@@ -79,7 +79,7 @@
     const u=ui.news,years=[...new Set(news.map(n=>n.date.slice(0,4)))].sort().reverse();
     const rows=news.filter(n=>(!u.year||n.date.startsWith(u.year))&&(!u.q||n.title.toLowerCase().includes(u.q.toLowerCase()))&&(!u.show||(u.show==='main'?n.main:u.show==='open'?n.open:!n.open)));
     const mainN=news.filter(n=>n.main).length;
-    return `<div class="head"><div><h1>뉴스</h1><p>Newsroom 페이지와 메인 05 Newsroom 공간에 나오는 기사입니다. 메인에는 최대 3건이 나옵니다.</p></div>
+    return `<div class="head"><div><h1>뉴스</h1><p>Newsroom 페이지와 메인 05 Newsroom 공간에 나오는 기사입니다. 메인에는 최대 3건이 나오고, 화면이 낮은 휴대폰에서는 앞의 2건만 나옵니다.</p></div>
       <div class="acts"><button type="button" class="btn" data-act="news-pv">화면 미리보기</button><button type="button" class="btn pri" data-act="news-new">뉴스 등록</button></div></div>
     <div class="bar">
       <div class="grow"><label class="sr" for="q-news">제목 검색</label><input class="field" id="q-news" type="search" placeholder="제목으로 검색" value="${esc(u.q)}"></div>
@@ -423,6 +423,7 @@
         const sp=a.querySelectorAll(':scope > span');
         a.href=n.url;sp[0].firstChild.nodeValue=n.date;sp[1].textContent=n.title;
       });
+      w.dispatchEvent(new w.Event('visit-refit'));  // 제목 길이가 바뀌었으니 모바일 글자 크기를 다시 맞춤
     }else if(s.view==='list'){
       w.__pv=s.data.filter(n=>n.open).map(n=>[n.date,n.title,n.url,n.thumb]);
       w.eval("NEWS.length=0;NEWS.push(...window.__pv);year='전체';shown=STEP;"
