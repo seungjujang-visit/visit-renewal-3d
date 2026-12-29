@@ -239,10 +239,13 @@ body[data-page="coffeechat"] .phero+.sec::before,body[data-page="coffeechat"] .p
 .plan-ds .gnb>a.on::before,.plan-ds .gnb .dd>a.on::before{display:none}
 .plan-ds .hdr .wrap{transition:height .25s ease}
 .plan-ds .hdr.solid .wrap{height:64px}
-.plan-ds .logo img{filter:invert(1) hue-rotate(180deg)}
+.plan-ds .logo{position:relative}
+.plan-ds .logo img{opacity:0}
+.plan-ds .logo .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:1}
 .plan-ds:is(.dk,.on-dark:not(.menu-open)) .hdr{--g-mbg:#00060C;--g-mbd:rgba(255,255,255,.3)}
 .plan-ds:is(.dk,.on-dark:not(.menu-open)) .hdr.solid{background:rgba(0,6,12,.82);border-bottom-color:rgba(255,255,255,.16)}
-.plan-ds:is(.dk,.on-dark:not(.menu-open)) .logo img{filter:none}
+.plan-ds:is(.dk,.on-dark:not(.menu-open)) .logo img{opacity:1}
+.plan-ds:is(.dk,.on-dark:not(.menu-open)) .logo .lg-b{opacity:0}
 .plan-ds:is(.dk,.on-dark:not(.menu-open)) .gnb a{color:#979797}
 .plan-ds:is(.dk,.on-dark:not(.menu-open)) .gnb a:hover,.plan-ds:is(.dk,.on-dark:not(.menu-open)) .gnb .dd:focus-within>a{color:#fff}
 .plan-ds:is(.dk,.on-dark:not(.menu-open)) .gnb a.on{color:#FF004D}

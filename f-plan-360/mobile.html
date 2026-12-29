@@ -5,7 +5,7 @@
 <title>VISIT — 도면에서 걸어 들어가는 360 공간</title>
 <meta name="viewport" content="width=device-width, initial-scale=1"><script>(function(){/* 가로로 돌린 휴대폰은 PC 배치로 */var low=matchMedia('(min-width:501px) and (max-height:499px)'),wide=matchMedia('(min-width:861px)');function go(){location.replace('index.html'+location.search+location.hash);}if(low.matches)go();[low,wide].forEach(function(q){q.addEventListener('change',function(){if(q.matches)go();});});})();</script><script src="./plan-view.js?v=3418713e"></script>
 <script src="./dc-lite.js?v=8d7e279e"></script>
-<script src="./i18n.js?v=e1a48ce0" defer></script>
+<script src="./i18n.js?v=f8fb1994" defer></script>
 </head>
 <body>
 <x-dc>
@@ -83,7 +83,10 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 /* 호버: 흰 CTA 버튼(.w-cta-l)과 같게 바탕만 살짝 어둡게 */
 [data-mode="plan"] .pl-mini:hover{border-color:rgba(11,13,15,.22);filter:brightness(.9)}
 .pl-mini:active{transform:scale(.97)}
-[data-mode="plan"] header img{filter:invert(1) hue-rotate(180deg)}
+/* 로고: 어두운 화면은 흰 글자, 밝은 화면은 검은 글자 파일 */
+header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
+[data-mode="plan"] header img{opacity:0}
+[data-mode="plan"] header .lg-b{opacity:1}
 [data-mode="plan"] header button[data-rail-i],[data-mode="plan"] header a{color:#5B6066!important}
 [data-mode="plan"] header button[data-rail-i]:hover,[data-mode="plan"] header a:hover,[data-mode="plan"] header a[aria-current]{color:#0B0D0F!important}
 [data-mode="plan"] header span{color:#8A8F95!important}
@@ -104,8 +107,15 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 [data-mode="plan"] footer [data-nav][aria-disabled="true"],[data-mode="plan"] footer [data-nav][aria-disabled="true"]:hover{opacity:1;background:rgba(255,255,255,.6)!important;border-color:rgba(11,13,15,.14)!important;color:rgba(11,13,15,.3);cursor:default}
 @media (prefers-reduced-motion:reduce){[data-hud] section *,header *,footer *,.pl-mini,.pl-tag,.pl-enter{transition:none!important}}
 /* 모바일 */
-[data-walk-m] section[data-st="0"]{transition:translate .7s ease}
-[data-walk-m][data-mode="plan"] section[data-st="0"]{translate:0 -205px}
+[data-walk-m] section[data-st="0"]{transition:transform .7s ease}
+[data-walk-m][data-mode="plan"] section[data-st="0"]{transform:translate(0,var(--yp,-305px)) translate(-50%,-50%) scale(var(--sp,1))!important}
+@media (prefers-reduced-motion:reduce){[data-walk-m] section[data-st="0"]{transition:none}}
+[data-news="2"] .v-news3,[data-short] [data-mode="plan"] .m-lead{display:none!important}
+.m-hint{position:absolute;z-index:4;left:20px;right:138px;bottom:86px;font-size:13px;line-height:18px;color:#B8BCC2;pointer-events:none}
+[data-mode="plan"] .m-hint{color:#5B6066}
+@media (max-width:340px),(max-height:599px){[data-mode="walk"] .m-hint{display:none}}
+/* 왼쪽 아래 안내가 보이는 크기에서는 문 아래 안내를 숨김 (겹침 방지) */
+@media (min-width:341px) and (min-height:600px){.w-leaf [data-hint]{display:none}}
 [data-walk-m] .pl-tag{min-height:32px;padding:0 9px;gap:6px;font-size:12px;border-radius:8px}
 [data-walk-m] .pl-tag b{font-size:11px}
 [data-walk-m] .pl-tag::after{content:"";position:absolute;inset:-6px 0}
@@ -142,7 +152,8 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 .m-sub button,.m-sub a{padding:9px 0;border-bottom:0;font-weight:600;font-size:18px;color:#5B6066}
 .m-nav [aria-current]{color:#C70039}
 .m-nav :focus-visible{outline-color:#0B0D0F}
-[data-menu="1"] header img{filter:invert(1) hue-rotate(180deg)}
+[data-menu="1"] header img{opacity:0}
+[data-menu="1"] header .lg-b{opacity:1}
 [data-menu="1"] header a[data-vl="on"]{color:#0B0D0F!important}
 [data-menu="1"] header a[data-vl="off"],[data-menu="1"] header div>span{color:#5B6066!important}
 @media (prefers-reduced-motion:reduce){.m-nav,.m-burger span,.m-burger span::before,.m-burger span::after{transition:none}}
@@ -152,8 +163,8 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 
   <!-- 로고·언어 -->
   <header style="z-index: 2; position: absolute; left: 0; right: 0; top: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 20px; pointer-events: none">
-    <a href="#" aria-label="VISIT 홈 (01 Main)" onClick="{{ home }}" style="display: flex; align-items: center; min-height: 44px; pointer-events: auto">
-      <img src="./visit-logo-white.svg" alt="VISIT" style="height: 24px; width: auto; display: block">
+    <a href="#" aria-label="VISIT 홈 (01 Main)" onClick="{{ home }}" style="position: relative; display: flex; align-items: center; min-height: 44px; pointer-events: auto">
+      <img src="./visit-logo-white.svg" alt="VISIT" style="height: 24px; width: auto; display: block"><img class="lg-b" src="./visit-logo-black.png" alt="" style="height: 24px; width: auto; display: block">
     </a>
     <div style="display: flex; align-items: center; gap: 8px; font-family: Poppins, sans-serif; font-weight: 500; font-size: 15px; pointer-events: auto">
       <a href="#" aria-current="true" style="min-width: 32px; min-height: 44px; display: flex; align-items: center; justify-content: center">KR</a>
@@ -261,25 +272,25 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
 
   <!-- 읽는 글은 공간 밖, 화면에 평평하게 고정 -->
   <div data-hud style="position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform: scale(0.77); pointer-events: none">
-    <section data-st="0" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 26px; transform: translate(0px, -100px) translate(-50%, -50%)">
+    <section data-st="0" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 26px; transform: translate(0px, var(--y0, -100px)) translate(-50%, -50%) scale(var(--s0, 1))">
       <p style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Indoor · Outdoor · 360°</p>
       <h1 style="margin: 0; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">당신의 모든 이동이<br>정보가 되는 곳, <span style="color: {{accent}}">VISIT</span></h1>
-      <p style="margin: 0; font-size: 27px; line-height: 1.55; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
+      <p class="m-lead" style="margin: 0; font-size: 27px; line-height: 1.55; color: rgba(255,255,255,0.82)">전 세계 실내외 어디든, 내 걸음이 닿는 모든 공간을 실시간으로 빠르게, 360도로 다채롭게.</p>
       <div style="display: flex; gap: 14px"><a class="w-cta w-cta-l" href="https://roundpic.io/" target="_blank" rel="noopener" style="display: inline-flex; align-items: center; gap: 8px; min-height: 76px; padding: 0 34px; border-radius: 10px; background: #ffffff; color: #212324; font-weight: 700; font-size: 26px"><span style="color: #D6003F">360VR</span> 서비스 보러가기<span class="w-sr"> (새 창에서 열림)</span></a><button type="button" class="w-cta pl-enter" onClick="{{ enter }}" style="border: 0; white-space: nowrap; display: inline-flex; align-items: center; gap: 8px; min-height: 76px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 26px">360 공간 걷기</button></div>
     </section>
-    <section data-st="1" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, -60px) translate(-50%, -50%)">
+    <section data-st="1" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, var(--y1, -60px)) translate(-50%, -50%) scale(var(--s1, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">We're</h2>
       <p style="margin: 0; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">공간과 데이터가<br>만나다.</p>
       <p style="margin: 0; font-size: 27px; line-height: 1.55; color: rgba(255,255,255,0.82)">비지트는 공간을 다양한 데이터와 연계하여 새로운 공간정보의 가치를 창출해 내고자 합니다. 실내와 실외, 공간에 대한 경계를 허물어 다양한 정보를 제공할 수 있도록 도와주는 지도 제작 플랫폼을 제공합니다.</p>
       <div><a class="w-cta" aria-label="About 더보기" href="sub/business.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <section data-st="2" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, 27px) translate(-50%, -50%)">
+    <section data-st="2" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, var(--y2, 27px)) translate(-50%, -50%) scale(var(--s2, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Service</h2>
       <p style="margin: 0; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">스마트폰만으로 제작 가능한<br>지도 제작 플랫폼</p>
       <p style="margin: 0; font-size: 27px; line-height: 1.55; color: rgba(255,255,255,0.82)">스마트폰 하나만으로 누구나 360VR 촬영이 가능한 ‘라운드픽’ 서비스를 제공합니다. 한국, 싱가포르, 태국 3개국에 서비스를 런칭하였으며 다국어를 지원합니다.</p>
       <div><a class="w-cta" aria-label="Service 더보기" href="sub/shop.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <section data-st="3" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, -70px) translate(-50%, -50%)">
+    <section data-st="3" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, var(--y3, -70px)) translate(-50%, -50%) scale(var(--s3, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Technology</h2>
       <p style="margin: 0; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">특허 개발과 기술 확보를 위한<br>끊임없는 노력</p>
       <p style="margin: 0; font-size: 27px; line-height: 1.55; color: rgba(255,255,255,0.82)">국내외 특허를 다량 보유하고 있는 비지트는 기업부설연구소의 전문 연구개발자들과 함께 AI 및 360 VR 기술을 개발하고 있습니다.</p>
@@ -289,7 +300,7 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
       </div>
       <div><a class="w-cta" aria-label="Technology 더보기" href="sub/tech.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <section data-st="4" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 20px; opacity: 0; transform: translate(0px, -164px) translate(-50%, -50%)">
+    <section data-st="4" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 20px; opacity: 0; transform: translate(0px, var(--y4, -164px)) translate(-50%, -50%) scale(var(--s4, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Team</h2>
       <p style="margin: 0; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">우리는 매일<br>새로운 내일을 만들어갑니다.</p>
       <dl style="margin: 12px 0 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px">
@@ -312,17 +323,17 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
       </dl>
       <div style="margin-top: 8px"><a class="w-cta" aria-label="Team 더보기" href="sub/team.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <section data-st="5" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 18px; opacity: 0; transform: translate(0px, -365px) translate(-50%, -50%)">
+    <section data-st="5" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 18px; opacity: 0; transform: translate(0px, var(--y5, -365px)) translate(-50%, -50%) scale(var(--s5, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Newsroom</h2>
       <p style="margin: 0; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 700; letter-spacing: -0.01em">VISIT의 최신 소식을<br>공유합니다.</p>
       <div><a class="w-cta" aria-label="Newsroom 더보기" href="sub/news.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px">더보기</a></div>
     </section>
-    <div data-st="5" class="w-flat v-news" style="width: 640px; display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translate(0px, 57px) translate(-50%, -50%)">
-      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250201" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.20<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span><span class="w-sr"> (새 창에서 열림)</span></a>
-      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=249282" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.11.06<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span><span class="w-sr"> (새 창에서 열림)</span></a>
-      <a class="v-news3" href="https://www.bizwnews.com/news/articleView.html?idxno=145645" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 21px; color: #979797">2026.09.08<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span><span class="w-sr"> (새 창에서 열림)</span></a>
+    <div data-st="5" class="w-flat v-news" style="width: 640px; display: flex; flex-direction: column; gap: 14px; opacity: 0; transform: translate(0px, var(--y5b, 57px)) translate(-50%, -50%) scale(var(--s5, 1))">
+      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=250201" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 23px; color: #979797">2026.11.20<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">비지트, 싱가포르 전시 디자인 기업 MANMANHAN과 MOU 체결</span><span class="w-sr"> (새 창에서 열림)</span></a>
+      <a href="https://www.sisunnews.co.kr/news/articleView.html?idxno=249282" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 23px; color: #979797">2026.11.06<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">싱가포르 ‘ITB Asia 2026’ 참가… 360VR·로봇 기반 공간정보 기술 선보여</span><span class="w-sr"> (새 창에서 열림)</span></a>
+      <a class="v-news3" href="https://www.bizwnews.com/news/articleView.html?idxno=145645" target="_blank" rel="noopener" style="width: 640px; box-sizing: border-box; display: flex; flex-direction: column; gap: 8px; padding: 18px 28px; border: 2px solid rgba(255,255,255,0.4); background: rgba(0,6,12,0.72);"><span style="display: flex; align-items: center; justify-content: space-between; font-family: Poppins, sans-serif; font-weight: 500; font-size: 23px; color: #979797">2026.09.08<svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" style="flex: none"><path d="M7 17L17 7"></path><path d="M9 7h8v8"></path></svg></span><span style="font-size: 27px; line-height: 1.45; font-weight: 500">강원대기술지주·트리거투자파트너스 등과 시리즈A 투자 계약</span><span class="w-sr"> (새 창에서 열림)</span></a>
     </div>
-    <section data-st="6" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, -55px) translate(-50%, -50%)">
+    <section data-st="6" class="w-flat" style="width: 640px; display: flex; flex-direction: column; gap: 24px; opacity: 0; transform: translate(0px, var(--y6, -55px)) translate(-50%, -50%) scale(var(--s6, 1))">
       <h2 style="margin: 0; font-family: Poppins, sans-serif; font-size: 26px; line-height: 1.4; font-weight: 600; color: {{accent}}">Contact</h2>
       <p style="margin: 0; font-family: Poppins, sans-serif; word-break: keep-all; font-size: 56px; line-height: 1.22; font-weight: 600"><a href="mailto:info@visitinc.kr">info@visitinc.kr</a></p>
       <div style="display: flex; align-items: center; gap: 26px"><a class="w-cta" href="sub/contact.html" style="display: inline-flex; align-items: center; min-height: 68px; padding: 0 34px; border-radius: 10px; background: {{accent}}; color: #ffffff; font-weight: 700; font-size: 24px; gap: 10px">1:1 문의하기</a><button type="button" class="w-copy" onClick="{{ copyMail }}" style="display: inline-flex; align-items: center; gap: 10px; min-height: 48px; padding: 0 4px; border: 0; background: none; font-size: 22px; line-height: 1.4; color: rgba(255,255,255,0.82)"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="11" height="11" rx="2"></rect><path d="M5 15V6a2 2 0 0 1 2-2h9"></path></svg><span data-copy-t aria-live="polite">메일 주소 복사</span></button></div>
@@ -333,6 +344,9 @@ canvas[data-stage="plan"]{position:absolute;inset:0;width:100%;height:100%;displ
       </address>
     </section>
   </div>
+
+  <!-- 이동 방법: 한 번 밀어 보거나 몇 번 이동하면 사라짐 -->
+  <div class="m-hint" data-hint><span class="pl-only">위로 밀거나 방을 눌러 들어가세요</span><span class="walk-only">위아래로 밀어 이동, 옆으로 둘러보기</span></div>
 
   <!-- 화면 고정 UI는 위치 표시와 이동 -->
   <footer style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 0 20px 24px; pointer-events: none">
@@ -502,7 +516,7 @@ class Walk extends DCLogic {
 
   cur() { return this.turnTo != null ? this.turnTo : (this.cutTo != null ? this.cutTo : (this.t0 >= 0 ? this.a1 : this.u)); }
 
-  mark(i) { if (i > 0) { document.documentElement.setAttribute('data-moved', ''); } try { if (/^https?:$/.test(window.location.protocol)) window.history.replaceState(null, '', '#' + (i + 1)); document.title = '0' + this.NUM[i] + ' ' + this.NAME[i] + ' · ' + this.title0; } catch (e) { /* not allowed here */ } }
+  mark(i) { if ((this.hops = (this.hops || 0) + 1) > 3) document.documentElement.setAttribute('data-moved', ''); try { if (/^https?:$/.test(window.location.protocol)) if (window.location.hash !== '#' + (i + 1)) window.history.pushState(null, '', '#' + (i + 1)); document.title = '0' + this.NUM[i] + ' ' + this.NAME[i] + ' · ' + this.title0; } catch (e) { /* not allowed here */ } }
 
   go(i, walk) {
     const n = this.ST.length - 1;
@@ -942,14 +956,28 @@ class Walk extends DCLogic {
         };
         try { if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(MAIL).then(() => done(true), older); else older(); } catch (e) { older(); }
       },
-      onDown: (ev) => { this.drag = [ev.clientX, ev.clientY, this.lookY, this.lookP]; this.moved = false; this.vy = 0; this.vp = 0; ev.currentTarget.style.cursor = 'grabbing'; },
+      onDown: (ev) => { if (ev.isPrimary === false) { this.drag = null; return; } this.axis = ''; this.drag = [ev.clientX, ev.clientY, this.lookY, this.lookP]; this.moved = false; this.vy = 0; this.vp = 0; ev.currentTarget.style.cursor = 'grabbing'; },
       onMove: (ev) => {
-        const b = ev.currentTarget.getBoundingClientRect();
+        const b = ev.currentTarget.getBoundingClientRect(); if (!b.width) return; // 방이 바뀌며 사라진 옛 요소
         this.px = ((ev.clientX - b.left) / b.width - 0.5) * 2;
         this.py = ((ev.clientY - b.top) / b.height - 0.5) * 2;
         if (!this.drag) return;
-        const dx = ev.clientX - this.drag[0], dy = ev.clientY - this.drag[1];
+        const touch = ev.pointerType === 'touch', dx = ev.clientX - this.drag[0];
+        let dy = ev.clientY - this.drag[1];
         if (Math.abs(dx) + Math.abs(dy) > 6) this.moved = true;
+        // 손가락: 위아래로 밀면 방 이동 (위로 = 다음 방, 스크롤과 같은 방향), 옆으로 밀면 둘러보기
+        if (touch) {
+          if (!this.moved) return;
+          if (!this.axis) this.axis = Math.abs(dy) > Math.abs(dx) ? 'y' : 'x';
+          if (this.axis === 'y') {
+            if (Math.abs(dy) < 36) return;
+            this.drag = null;
+            document.documentElement.setAttribute('data-moved', '');
+            this.go(Math.round(this.cur()) + (dy < 0 ? 1 : -1));
+            return;
+          }
+          dy = 0;
+        }
         if (this.moved && this.t0 < 0) {
           const ny = this.drag[2] - dx * 0.16, np = Math.max(-40, Math.min(40, this.drag[3] + dy * 0.12));
           // remember the speed of the hand so the view glides on after letting go
@@ -994,9 +1022,18 @@ class Component extends Walk {
       else if (ev.key === 'Enter' && !(ev.target.closest && ev.target.closest('a,button'))) { ev.preventDefault(); this.enter(this.spot()); }
     };
     window.addEventListener('keydown', this.onKey2, true);
+    // 뒤로·앞으로 가기: 주소에 적힌 방(없으면 도면)으로 이동
+    this.onPop = () => {
+      if (this.menu) this.setMenu(false);
+      if (this.pT != null) { this.pk = this.pTo; this.pT = null; }
+      const m = /^#([1-7])$/.exec(window.location.hash || '');
+      if (m) this.go(Number(m[1]) - 1); else this.toPlan();
+    };
+    window.addEventListener('popstate', this.onPop);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { this.refit = true; });
     super.componentDidMount();
   }
-  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('keydown', this.onKey2, true); }
+  componentWillUnmount() { super.componentWillUnmount(); window.removeEventListener('keydown', this.onKey2, true); window.removeEventListener('popstate', this.onPop); }
 
   // 메뉴는 다시 그리지 않고 여닫음 (움직임이 끊기지 않게)
   setMenu(open) {
@@ -1033,7 +1070,7 @@ class Component extends Walk {
   toPlan() {
     if (this.pTo === 0) return;
     this.settle(); this.sel = -1; this.visited = true; this.pi = 1; this.fly(0, 1500);
-    try { if (/^https?:$/.test(window.location.protocol)) window.history.replaceState(null, '', window.location.pathname + window.location.search); } catch (e) { /* not allowed here */ }
+    try { if (/^https?:$/.test(window.location.protocol) && window.location.hash) window.history.pushState(null, '', window.location.pathname + window.location.search); } catch (e) { /* not allowed here */ }
     document.title = this.title0; this.setState({ scene: this.u, plan: true });
   }
   go(i, walk) {
@@ -1041,6 +1078,27 @@ class Component extends Walk {
     if (this.pT != null) return;
     if (i < 0) return this.toPlan();
     super.go(i, walk);
+  }
+
+  // 글자 크기는 화면 너비에 맞추고, 낮은 화면에서는 로고와 문 표지 사이에 들어가는 만큼만 줄임
+  fit(W, H) {
+    const f = Math.min(W * 1.623, H * 0.75), hk = f / 1120, kw = W * 1.623 / 1120, doc = document.documentElement;
+    const lo = 92, hi = H / 2 + f * 0.3293 - 14, set = (n, v) => doc.style.setProperty(n, v);
+    doc.removeAttribute('data-short');
+    const place = (c, h, a, b) => { const k = Math.min(kw, (b - a) / h), y = Math.max(a + h * k / 2, Math.min(b - h * k / 2, H / 2 + c * k)); return [k / hk, (y - H / 2) / hk]; };
+    const one = (n, y, a, b) => place(y, this.r2.querySelector('section[data-st="' + n + '"]').offsetHeight, a, b);
+    [[0, -100], [1, -60], [2, 27], [3, -70], [4, -164], [6, -55]].forEach((q) => { const r = one(q[0], q[1], lo, hi); set('--s' + q[0], r[0].toFixed(4)); set('--y' + q[0], r[1].toFixed(1) + 'px'); });
+    // 도면 화면: 도면 위에 들어가는 만큼. 글자가 12px보다 작아지는 낮은 화면에서는 설명 문단을 접음 (방 안에서는 그대로 보임)
+    const end = Math.min(H * 0.452, H * 0.5 - 36), s0 = this.r2.querySelector('section[data-st="0"]'), h0 = s0.offsetHeight;
+    let p = place(-305, h0, 84, end);
+    if (p[0] * hk * 27 < 12) { p = place(-305, h0 - s0.querySelector('.m-lead').offsetHeight - 26, 84, end); doc.setAttribute('data-short', ''); }
+    set('--sp', p[0].toFixed(4)); set('--yp', p[1].toFixed(1) + 'px');
+    // 뉴스룸: 제목과 목록을 한 묶음으로. 세 개를 다 넣으면 글자가 작아지는 화면에서는 두 개만
+    const a = this.r2.querySelector('section[data-st="5"]'), b = this.r2.querySelector('.v-news'), gap = 40;
+    doc.removeAttribute('data-news');
+    if ((hi - lo) / (a.offsetHeight + gap + b.offsetHeight) < kw * 0.95) doc.setAttribute('data-news', '2');
+    const h1 = a.offsetHeight, h2 = b.offsetHeight, h = h1 + gap + h2, r = place(-105, h, lo, hi), s = r[0], top = r[1] - h * s / 2;
+    set('--s5', s.toFixed(4)); set('--y5', (top + h1 * s / 2).toFixed(1) + 'px'); set('--y5b', (top + (h1 + gap + h2 / 2) * s).toFixed(1) + 'px');
   }
 
   frame(t) {
@@ -1066,6 +1124,7 @@ class Component extends Walk {
     // 도면만 보일 때도 창 크기가 바뀌면 글자 크기를 다시 맞춤
     const size = root.clientWidth + 'x' + root.clientHeight, resized = size !== this.size0; this.size0 = size;
     if (vis > 0 || fresh || resized) super.frame(t);
+    if (fresh || resized || this.refit) { this.refit = false; this.fit(root.clientWidth, root.clientHeight); }
     this.scn.style.display = vis > 0 ? '' : 'none';
     // 오른쪽 아래 작은 그림: 360 공간에서는 지도, 탑뷰에서는 도는 360 구
     if (this.mcv) {
@@ -1122,8 +1181,13 @@ class Component extends Walk {
     const wrap = (name, fn) => { const old = v[name]; v[name] = (ev) => { if (this.menu) return; if (plan()) fn(ev); else if (this.pT == null) old(ev); }; };
     wrap('onDown', (ev) => { this.moved = false; this.dn = [ev.clientX, ev.clientY]; });
     wrap('onMove', (ev) => {
-      const b = ev.currentTarget.getBoundingClientRect(); this.px = ((ev.clientX - b.left) / b.width - 0.5) * 2;
-      if (ev.pointerType === 'touch') return;
+      const b = ev.currentTarget.getBoundingClientRect(); if (!b.width) return; this.px = ((ev.clientX - b.left) / b.width - 0.5) * 2;
+      if (ev.pointerType === 'touch') { // 도면에서 위로 밀면 들어감
+        const d = this.dn; if (!d || this.pT != null) return;
+        const dx = ev.clientX - d[0], dy = ev.clientY - d[1];
+        if (dy < -36 && -dy > Math.abs(dx)) { this.dn = null; this.enter(this.spot()); }
+        return;
+      }
       this.hov = this.pT == null ? this.pick(ev) : -1; ev.currentTarget.style.cursor = this.hov >= 0 ? 'pointer' : 'default';
     });
     wrap('onUp', (ev) => {

@@ -16,7 +16,7 @@
     const p=page(), shop=['shop','tech','store'].includes(p);
     put(`<header class="hdr" id="hdr">
   <div class="wrap">
-    <a href="${home()}" class="logo" aria-label="VISIT 홈"><img src="img/${LOGO}" alt="VISIT"></a>
+    <a href="${home()}" class="logo" aria-label="VISIT 홈"><img src="img/${LOGO}" alt="VISIT"><img class="lg-b" src="../visit-logo-black.png" alt=""></a>
     <nav class="gnb" aria-label="주 메뉴">
       <a href="${home()}">Main</a>
       <a href="business.html"${on(p==='business'||p==='reference')}>About</a>
