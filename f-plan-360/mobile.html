@@ -113,9 +113,9 @@ header .lg-b{position:absolute;left:0;top:0;bottom:0;margin:auto 0;opacity:0}
 [data-news="2"] .v-news3,[data-short] [data-mode="plan"] .m-lead{display:none!important}
 .m-hint{position:absolute;z-index:4;left:20px;right:138px;bottom:86px;font-size:13px;line-height:18px;color:#B8BCC2;pointer-events:none}
 [data-mode="plan"] .m-hint{color:#5B6066}
-@media (max-width:340px),(max-height:599px){[data-mode="walk"] .m-hint{display:none}}
-/* 왼쪽 아래 안내가 보이는 크기에서는 문 아래 안내를 숨김 (겹침 방지) */
-@media (min-width:341px) and (min-height:600px){.w-leaf [data-hint]{display:none}}
+/* 방 안에서는 로고 줄 아래 가운데. 이동 안내는 여기 하나만 두고 문 아래 안내는 숨김 */
+[data-mode="walk"] .m-hint{left:20px;right:20px;top:68px;bottom:auto;text-align:center}
+.w-leaf [data-hint]{display:none}
 [data-walk-m] .pl-tag{min-height:32px;padding:0 9px;gap:6px;font-size:12px;border-radius:8px}
 [data-walk-m] .pl-tag b{font-size:11px}
 [data-walk-m] .pl-tag::after{content:"";position:absolute;inset:-6px 0}
@@ -1087,7 +1087,7 @@ class Component extends Walk {
   // 글자 크기는 화면 너비에 맞추고, 낮은 화면에서는 로고와 문 표지 사이에 들어가는 만큼만 줄임
   fit(W, H) {
     const f = Math.min(W * 1.623, H * 0.75), hk = f / 1120, kw = W * 1.623 / 1120, doc = document.documentElement;
-    const lo = 92, hi = H / 2 + f * 0.3293 - 14, set = (n, v) => doc.style.setProperty(n, v);
+    const lo = H < 600 ? 92 : 106, hi = H / 2 + f * 0.3293 - 14, set = (n, v) => doc.style.setProperty(n, v);
     doc.removeAttribute('data-short');
     const place = (c, h, a, b) => { const k = Math.min(kw, (b - a) / h), y = Math.max(a + h * k / 2, Math.min(b - h * k / 2, H / 2 + c * k)); return [k / hk, (y - H / 2) / hk]; };
     const one = (n, y, a, b) => place(y, this.r2.querySelector('section[data-st="' + n + '"]').offsetHeight, a, b);
